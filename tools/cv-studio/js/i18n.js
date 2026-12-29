@@ -116,7 +116,7 @@
 
     const backLink = document.getElementById('cv-back-tools');
     if (backLink) {
-      backLink.setAttribute('href', `../../${currentLang}/tools/`);
+      backLink.setAttribute('href', `../../${currentLang}/tools/index.html`);
     }
 
     document.querySelectorAll('[data-cv-lang-btn]').forEach((btn) => {

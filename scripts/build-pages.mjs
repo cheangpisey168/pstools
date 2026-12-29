@@ -64,11 +64,22 @@ function writeOut(relPath, content) {
   fs.writeFileSync(full, content, 'utf8');
 }
 
-function renderLangSwitch(lang, enPath, kmPath, t) {
+function pageHref(relRoot, routePath) {
+  // Converts canonical route like '/en/tools/' into an exact relative path with index.html
+  // so every link works identically on file:// (double-click), HTTP, GitHub Pages, and Cloudflare Pages.
+  const trimmed = String(routePath || '/').replace(/^\/+/, '');
+  if (!trimmed) return `${relRoot}index.html`;
+  if (trimmed.endsWith('/')) return `${relRoot}${trimmed}index.html`;
+  return `${relRoot}${trimmed}`;
+}
+
+function renderLangSwitch(lang, enPath, kmPath, t, relRoot) {
+  const enHref = pageHref(relRoot, enPath);
+  const kmHref = pageHref(relRoot, kmPath);
   return `
     <div class="pt-lang-switch" role="group" aria-label="${esc(t.nav.languageLabel)}">
-      <a class="pt-lang-btn ${lang === 'en' ? 'is-active' : ''}" href="${esc(enPath)}" data-lang-link="en" ${lang === 'en' ? 'aria-current="true"' : ''} lang="en">English</a>
-      <a class="pt-lang-btn pt-lang-btn-km ${lang === 'km' ? 'is-active' : ''}" href="${esc(kmPath)}" data-lang-link="km" ${lang === 'km' ? 'aria-current="true"' : ''} lang="km">ខ្មែរ</a>
+      <a class="pt-lang-btn ${lang === 'en' ? 'is-active' : ''}" href="${esc(enHref)}" data-lang-link="en" ${lang === 'en' ? 'aria-current="true"' : ''} lang="en">English</a>
+      <a class="pt-lang-btn pt-lang-btn-km ${lang === 'km' ? 'is-active' : ''}" href="${esc(kmHref)}" data-lang-link="km" ${lang === 'km' ? 'aria-current="true"' : ''} lang="km">ខ្មែរ</a>
     </div>`;
 }
 
@@ -88,6 +99,7 @@ function renderThemeDropdown(t, idSuffix) {
 
 function renderLayout({
   lang,
+  relRoot = '',
   title,
   description,
   canonicalPath,
@@ -101,12 +113,12 @@ function renderLayout({
   bodyHtml
 }) {
   const t = LOCALES[lang];
-  const prefix = `/${lang}`;
+  const p = (route) => pageHref(relRoot, route);
   const navItems = [
-    { key: 'home', label: t.nav.home, href: `${prefix}/` },
-    { key: 'tools', label: t.nav.tools, href: `${prefix}/tools/` },
-    { key: 'guides', label: t.nav.guides, href: `${prefix}/guides/` },
-    { key: 'about', label: t.nav.about, href: `${prefix}/about/` }
+    { key: 'home', label: t.nav.home, href: p(`/${lang}/`) },
+    { key: 'tools', label: t.nav.tools, href: p(`/${lang}/tools/`) },
+    { key: 'guides', label: t.nav.guides, href: p(`/${lang}/guides/`) },
+    { key: 'about', label: t.nav.about, href: p(`/${lang}/about/`) }
   ];
 
   const navLinks = navItems
@@ -132,7 +144,7 @@ function renderLayout({
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script src="/shared/theme.js"></script>
+  <script src="${relRoot}shared/theme.js"></script>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   ${noindex ? '<meta name="robots" content="noindex, nofollow" />' : `<link rel="canonical" href="${esc(canonicalUrl)}" />`}
@@ -156,13 +168,13 @@ function renderLayout({
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${esc(ogImage)}" />
 
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="${relRoot}assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/shared/design-system.css" />
-  <script src="/shared/analytics.js" defer></script>
-  <script src="/shared/adsense.js" defer></script>
+  <link rel="stylesheet" href="${relRoot}shared/design-system.css" />
+  <script src="${relRoot}shared/analytics.js" defer></script>
+  <script src="${relRoot}shared/adsense.js" defer></script>
   ${ldScript}
 </head>
 <body>
@@ -171,7 +183,7 @@ function renderLayout({
   <header class="pt-header" role="banner">
     <div class="pt-container">
       <div class="pt-header-inner">
-        <a class="pt-brand" href="${prefix}/">
+        <a class="pt-brand" href="${p(`/${lang}/`)}">
           ${ICONS.logo}
           <span class="pt-brand-name">ProTools Studio</span>
         </a>
@@ -181,7 +193,7 @@ function renderLayout({
         </nav>
 
         <div class="pt-header-controls">
-          ${renderLangSwitch(lang, enPath, kmPath, t)}
+          ${renderLangSwitch(lang, enPath, kmPath, t, relRoot)}
           ${renderThemeDropdown(t, 'desktop')}
           <button type="button" class="pt-icon-btn pt-mobile-toggle" id="pt-mobile-toggle" aria-expanded="false" aria-controls="pt-mobile-drawer" aria-label="${esc(t.nav.openMenu)}">
             ${ICONS.menu}
@@ -198,7 +210,7 @@ function renderLayout({
         ${navLinks}
       </nav>
       <div class="pt-mobile-controls">
-        ${renderLangSwitch(lang, enPath, kmPath, t)}
+        ${renderLangSwitch(lang, enPath, kmPath, t, relRoot)}
         ${renderThemeDropdown(t, 'mobile')}
       </div>
     </div>
@@ -212,7 +224,7 @@ function renderLayout({
     <div class="pt-container">
       <div class="pt-footer-grid">
         <div class="pt-footer-brand">
-          <a class="pt-brand" href="${prefix}/">
+          <a class="pt-brand" href="${p(`/${lang}/`)}">
             ${ICONS.logo}
             <span class="pt-brand-name">ProTools Studio</span>
           </a>
@@ -222,39 +234,39 @@ function renderLayout({
         <div class="pt-footer-col">
           <h4>${esc(t.footer.toolsHeading)}</h4>
           <ul>
-            <li><a href="${prefix}/tools/cv-builder/">${esc(t.footer.cvBuilder)}</a></li>
-            <li><a href="${prefix}/tools/">${esc(t.footer.allTools)}</a></li>
+            <li><a href="${p(`/${lang}/tools/cv-builder/`)}">${esc(t.footer.cvBuilder)}</a></li>
+            <li><a href="${p(`/${lang}/tools/`)}">${esc(t.footer.allTools)}</a></li>
           </ul>
         </div>
 
         <div class="pt-footer-col">
           <h4>${esc(t.footer.resourcesHeading)}</h4>
           <ul>
-            <li><a href="${prefix}/guides/">${esc(t.footer.guides)}</a></li>
-            <li><a href="${prefix}/about/">${esc(t.footer.about)}</a></li>
-            <li><a href="${prefix}/contact/">${esc(t.footer.contact)}</a></li>
+            <li><a href="${p(`/${lang}/guides/`)}">${esc(t.footer.guides)}</a></li>
+            <li><a href="${p(`/${lang}/about/`)}">${esc(t.footer.about)}</a></li>
+            <li><a href="${p(`/${lang}/contact/`)}">${esc(t.footer.contact)}</a></li>
           </ul>
         </div>
 
         <div class="pt-footer-col">
           <h4>${esc(t.footer.legalHeading)}</h4>
           <ul>
-            <li><a href="${prefix}/privacy-policy/">${esc(t.footer.privacy)}</a></li>
-            <li><a href="${prefix}/terms-of-use/">${esc(t.footer.terms)}</a></li>
-            <li><a href="${prefix}/cookie-policy/">${esc(t.footer.cookies)}</a></li>
-            <li><a href="${prefix}/disclaimer/">${esc(t.footer.disclaimer)}</a></li>
+            <li><a href="${p(`/${lang}/privacy-policy/`)}">${esc(t.footer.privacy)}</a></li>
+            <li><a href="${p(`/${lang}/terms-of-use/`)}">${esc(t.footer.terms)}</a></li>
+            <li><a href="${p(`/${lang}/cookie-policy/`)}">${esc(t.footer.cookies)}</a></li>
+            <li><a href="${p(`/${lang}/disclaimer/`)}">${esc(t.footer.disclaimer)}</a></li>
           </ul>
         </div>
       </div>
 
       <div class="pt-footer-bottom">
         <span>&copy; <span data-copyright-year>2026</span> ${esc(t.site.copyright)}</span>
-        ${renderLangSwitch(lang, enPath, kmPath, t)}
+        ${renderLangSwitch(lang, enPath, kmPath, t, relRoot)}
       </div>
     </div>
   </footer>
 
-  <script src="/shared/site.js" defer></script>
+  <script src="${relRoot}shared/site.js" defer></script>
 </body>
 </html>`;
 }
@@ -378,10 +390,10 @@ function renderTemplateTrio(lang) {
     </div>`;
 }
 
-function renderHomepage(lang, canonicalPath = `/${lang}/`) {
+function renderHomepage(lang, canonicalPath = `/${lang}/`, relRoot = '../') {
   const t = LOCALES[lang];
-  const prefix = `/${lang}`;
-  const editorHref = `/tools/cv-studio/?lang=${lang}`;
+  const p = (route) => pageHref(relRoot, route);
+  const editorHref = `${relRoot}tools/cv-studio/index.html?lang=${lang}`;
   const upcomingIcons = {
     'cover-letter': ICONS.fileText,
     'invoice-maker': ICONS.receipt,
@@ -418,7 +430,7 @@ function renderHomepage(lang, canonicalPath = `/${lang}/`) {
               <a class="pt-btn pt-btn-primary" href="${editorHref}" data-track-event="hero_create_cv" data-track-target="cv-studio">
                 ${esc(t.hero.primaryCta)} ${ICONS.arrowRight}
               </a>
-              <a class="pt-btn pt-btn-secondary" href="${prefix}/tools/">
+              <a class="pt-btn pt-btn-secondary" href="${p(`/${lang}/tools/`)}">
                 ${esc(t.hero.secondaryCta)}
               </a>
             </div>
@@ -453,7 +465,7 @@ function renderHomepage(lang, canonicalPath = `/${lang}/`) {
               <a class="pt-btn pt-btn-primary" href="${editorHref}" data-track-event="open_tool" data-track-target="cv-studio">
                 ${esc(t.featured.openCta)} ${ICONS.arrowRight}
               </a>
-              <a class="pt-btn pt-btn-secondary" href="${prefix}/tools/cv-builder/">
+              <a class="pt-btn pt-btn-secondary" href="${p(`/${lang}/tools/cv-builder/`)}">
                 ${esc(t.featured.learnMoreCta)}
               </a>
             </div>
@@ -516,14 +528,14 @@ function renderHomepage(lang, canonicalPath = `/${lang}/`) {
             <h2>${esc(t.guidesSection.title)}</h2>
             <p>${esc(t.guidesSection.description)}</p>
           </div>
-          <a class="pt-btn pt-btn-secondary pt-btn-sm" href="${prefix}/guides/">${esc(t.guidesSection.viewAll)} ${ICONS.arrowRight}</a>
+          <a class="pt-btn pt-btn-secondary pt-btn-sm" href="${p(`/${lang}/guides/`)}">${esc(t.guidesSection.viewAll)} ${ICONS.arrowRight}</a>
         </div>
 
         <div class="pt-grid-3">
           ${GUIDES.map((g) => {
             const gd = g[lang];
             return `
-              <a class="pt-card is-interactive" href="${prefix}/guides/${g.slug}/">
+              <a class="pt-card is-interactive" href="${p(`/${lang}/guides/${g.slug}/`)}">
                 <div class="pt-guide-cat">${esc(g.category[lang])}</div>
                 <h3>${esc(gd.title)}</h3>
                 <p>${esc(gd.excerpt)}</p>
@@ -591,6 +603,7 @@ function renderHomepage(lang, canonicalPath = `/${lang}/`) {
 
   return renderLayout({
     lang,
+    relRoot,
     title: `${t.site.name} — ${t.site.tagline}`,
     description: t.site.description,
     canonicalPath,
@@ -605,9 +618,10 @@ function renderHomepage(lang, canonicalPath = `/${lang}/`) {
 }
 
 function renderToolsDirectory(lang) {
+  const relRoot = '../../';
   const t = LOCALES[lang];
-  const prefix = `/${lang}`;
-  const editorHref = `/tools/cv-studio/?lang=${lang}`;
+  const p = (route) => pageHref(relRoot, route);
+  const editorHref = `${relRoot}tools/cv-studio/index.html?lang=${lang}`;
   const upcomingIcons = {
     'cover-letter': ICONS.fileText,
     'invoice-maker': ICONS.receipt,
@@ -618,7 +632,7 @@ function renderToolsDirectory(lang) {
     <section class="pt-page-hero">
       <div class="pt-container">
         <nav class="pt-breadcrumb" aria-label="Breadcrumb">
-          <a href="${prefix}/">${esc(t.nav.home)}</a>
+          <a href="${p(`/${lang}/`)}">${esc(t.nav.home)}</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">${esc(t.nav.tools)}</span>
         </nav>
@@ -658,7 +672,7 @@ function renderToolsDirectory(lang) {
               <a class="pt-btn pt-btn-primary" href="${editorHref}" data-track-event="open_tool" data-track-target="cv-studio">
                 ${esc(t.featured.openCta)} ${ICONS.arrowRight}
               </a>
-              <a class="pt-btn pt-btn-secondary" href="${prefix}/tools/cv-builder/">
+              <a class="pt-btn pt-btn-secondary" href="${p(`/${lang}/tools/cv-builder/`)}">
                 ${esc(t.featured.learnMoreCta)}
               </a>
             </div>
@@ -701,9 +715,10 @@ function renderToolsDirectory(lang) {
 
   return renderLayout({
     lang,
+    relRoot,
     title: `${t.toolsPage.title} — ${t.site.name}`,
     description: t.toolsPage.description,
-    canonicalPath: `${prefix}/tools/`,
+    canonicalPath: `/${lang}/tools/`,
     enPath: '/en/tools/',
     kmPath: '/km/tools/',
     activeNav: 'tools',
@@ -714,9 +729,10 @@ function renderToolsDirectory(lang) {
 }
 
 function renderCvBuilderOverview(lang) {
+  const relRoot = '../../../';
   const t = LOCALES[lang];
-  const prefix = `/${lang}`;
-  const editorHref = `/tools/cv-studio/?lang=${lang}`;
+  const p = (route) => pageHref(relRoot, route);
+  const editorHref = `${relRoot}tools/cv-studio/index.html?lang=${lang}`;
   const isKm = lang === 'km';
 
   const appSchema = {
@@ -746,9 +762,9 @@ function renderCvBuilderOverview(lang) {
     <section class="pt-page-hero">
       <div class="pt-container">
         <nav class="pt-breadcrumb" aria-label="Breadcrumb">
-          <a href="${prefix}/">${esc(t.nav.home)}</a>
+          <a href="${p(`/${lang}/`)}">${esc(t.nav.home)}</a>
           <span aria-hidden="true">/</span>
-          <a href="${prefix}/tools/">${esc(t.nav.tools)}</a>
+          <a href="${p(`/${lang}/tools/`)}">${esc(t.nav.tools)}</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">${esc(t.featured.title)}</span>
         </nav>
@@ -758,7 +774,7 @@ function renderCvBuilderOverview(lang) {
           <a class="pt-btn pt-btn-primary" href="${editorHref}" data-track-event="open_tool" data-track-target="cv-studio">
             ${esc(t.featured.openCta)} ${ICONS.arrowRight}
           </a>
-          <a class="pt-btn pt-btn-secondary" href="${prefix}/guides/how-to-write-a-professional-cv/">
+          <a class="pt-btn pt-btn-secondary" href="${p(`/${lang}/guides/how-to-write-a-professional-cv/`)}">
             ${isKm ? 'អានមគ្គុទ្ទេសក៍សរសេរ CV' : 'Read CV Writing Guide'}
           </a>
         </div>
@@ -796,7 +812,7 @@ function renderCvBuilderOverview(lang) {
             <a class="pt-btn pt-btn-primary" style="width:100%" href="${editorHref}">${esc(t.featured.openCta)}</a>
             <ul class="pt-aside-links">
               ${GUIDES.slice(0, 4)
-                .map((g) => `<li><a href="${prefix}/guides/${g.slug}/">${esc(g[lang].title)}</a></li>`)
+                .map((g) => `<li><a href="${p(`/${lang}/guides/${g.slug}/`)}">${esc(g[lang].title)}</a></li>`)
                 .join('')}
             </ul>
           </aside>
@@ -807,11 +823,12 @@ function renderCvBuilderOverview(lang) {
 
   return renderLayout({
     lang,
+    relRoot,
     title: isKm
       ? 'Executive CV Studio — ឧបករណ៍បង្កើត CV ខ្នាត A4 (PDF & Word) | ProTools Studio'
       : 'Executive CV Studio — Free A4 CV Builder (PDF & Word Export) | ProTools Studio',
     description: t.featured.description,
-    canonicalPath: `${prefix}/tools/cv-builder/`,
+    canonicalPath: `/${lang}/tools/cv-builder/`,
     enPath: '/en/tools/cv-builder/',
     kmPath: '/km/tools/cv-builder/',
     activeNav: 'tools',
@@ -823,13 +840,14 @@ function renderCvBuilderOverview(lang) {
 }
 
 function renderGuidesIndex(lang) {
+  const relRoot = '../../';
   const t = LOCALES[lang];
-  const prefix = `/${lang}`;
+  const p = (route) => pageHref(relRoot, route);
   const bodyHtml = `
     <section class="pt-page-hero">
       <div class="pt-container">
         <nav class="pt-breadcrumb" aria-label="Breadcrumb">
-          <a href="${prefix}/">${esc(t.nav.home)}</a>
+          <a href="${p(`/${lang}/`)}">${esc(t.nav.home)}</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">${esc(t.nav.guides)}</span>
         </nav>
@@ -844,7 +862,7 @@ function renderGuidesIndex(lang) {
           ${GUIDES.map((g) => {
             const gd = g[lang];
             return `
-              <a class="pt-card is-interactive" href="${prefix}/guides/${g.slug}/">
+              <a class="pt-card is-interactive" href="${p(`/${lang}/guides/${g.slug}/`)}">
                 <div class="pt-guide-cat">${esc(g.category[lang])}</div>
                 <h3>${esc(gd.title)}</h3>
                 <p>${esc(gd.excerpt)}</p>
@@ -860,9 +878,10 @@ function renderGuidesIndex(lang) {
 
   return renderLayout({
     lang,
+    relRoot,
     title: `${t.guidesSection.title} — ${t.site.name}`,
     description: t.guidesSection.description,
-    canonicalPath: `${prefix}/guides/`,
+    canonicalPath: `/${lang}/guides/`,
     enPath: '/en/guides/',
     kmPath: '/km/guides/',
     activeNav: 'guides',
@@ -873,10 +892,11 @@ function renderGuidesIndex(lang) {
 }
 
 function renderGuideArticle(lang, guide) {
+  const relRoot = '../../../';
   const t = LOCALES[lang];
-  const prefix = `/${lang}`;
+  const p = (route) => pageHref(relRoot, route);
   const gd = guide[lang];
-  const editorHref = `/tools/cv-studio/?lang=${lang}`;
+  const editorHref = `${relRoot}tools/cv-studio/index.html?lang=${lang}`;
   const related = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 4);
 
   const articleSchema = {
@@ -892,9 +912,9 @@ function renderGuideArticle(lang, guide) {
     <section class="pt-page-hero">
       <div class="pt-container">
         <nav class="pt-breadcrumb" aria-label="Breadcrumb">
-          <a href="${prefix}/">${esc(t.nav.home)}</a>
+          <a href="${p(`/${lang}/`)}">${esc(t.nav.home)}</a>
           <span aria-hidden="true">/</span>
-          <a href="${prefix}/guides/">${esc(t.nav.guides)}</a>
+          <a href="${p(`/${lang}/guides/`)}">${esc(t.nav.guides)}</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">${esc(guide.category[lang])}</span>
         </nav>
@@ -911,7 +931,7 @@ function renderGuideArticle(lang, guide) {
               .map(
                 (sec) => `
               <h2>${esc(sec.heading)}</h2>
-              ${sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
+              ${sec.paragraphs.map((para) => `<p>${esc(para)}</p>`).join('')}
               ${sec.bullets ? `<ul>${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
             `
               )
@@ -936,7 +956,7 @@ function renderGuideArticle(lang, guide) {
               ${esc(t.featured.openCta)} ${ICONS.arrowRight}
             </a>
             <ul class="pt-aside-links">
-              ${related.map((r) => `<li><a href="${prefix}/guides/${r.slug}/">${esc(r[lang].title)}</a></li>`).join('')}
+              ${related.map((r) => `<li><a href="${p(`/${lang}/guides/${r.slug}/`)}">${esc(r[lang].title)}</a></li>`).join('')}
             </ul>
           </aside>
         </div>
@@ -946,9 +966,10 @@ function renderGuideArticle(lang, guide) {
 
   return renderLayout({
     lang,
+    relRoot,
     title: `${gd.title} | ${t.site.name}`,
     description: gd.description,
-    canonicalPath: `${prefix}/guides/${guide.slug}/`,
+    canonicalPath: `/${lang}/guides/${guide.slug}/`,
     enPath: `/en/guides/${guide.slug}/`,
     kmPath: `/km/guides/${guide.slug}/`,
     activeNav: 'guides',
@@ -960,15 +981,16 @@ function renderGuideArticle(lang, guide) {
 }
 
 function renderStaticInfoPage(lang, slug, spec) {
+  const relRoot = '../../';
   const t = LOCALES[lang];
-  const prefix = `/${lang}`;
+  const p = (route) => pageHref(relRoot, route);
   const pd = spec[lang];
 
   const bodyHtml = `
     <section class="pt-page-hero">
       <div class="pt-container">
         <nav class="pt-breadcrumb" aria-label="Breadcrumb">
-          <a href="${prefix}/">${esc(t.nav.home)}</a>
+          <a href="${p(`/${lang}/`)}">${esc(t.nav.home)}</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">${esc(pd.title)}</span>
         </nav>
@@ -985,7 +1007,7 @@ function renderStaticInfoPage(lang, slug, spec) {
               .map(
                 (sec) => `
               <h2>${esc(sec.heading)}</h2>
-              ${sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
+              ${sec.paragraphs.map((para) => `<p>${esc(para)}</p>`).join('')}
             `
               )
               .join('')}
@@ -993,7 +1015,7 @@ function renderStaticInfoPage(lang, slug, spec) {
           <aside class="pt-aside-box">
             <h3>${esc(t.featured.title)}</h3>
             <p>${lang === 'km' ? 'បង្កើត CV ខ្នាត A4 ឥតគិតថ្លៃជាមួយគំរូ ១០ ប្រភេទ ទាំងភាសាខ្មែរ និងអង់គ្លេស។' : 'Create a clean A4 CV with 10 templates in English and Khmer, free in your browser.'}</p>
-            <a class="pt-btn pt-btn-primary" style="width:100%" href="/tools/cv-studio/?lang=${lang}">${esc(t.featured.openCta)}</a>
+            <a class="pt-btn pt-btn-primary" style="width:100%" href="${relRoot}tools/cv-studio/index.html?lang=${lang}">${esc(t.featured.openCta)}</a>
           </aside>
         </div>
       </div>
@@ -1002,9 +1024,10 @@ function renderStaticInfoPage(lang, slug, spec) {
 
   return renderLayout({
     lang,
+    relRoot,
     title: `${pd.title} | ${t.site.name}`,
     description: pd.description,
-    canonicalPath: `${prefix}/${slug}/`,
+    canonicalPath: `/${lang}/${slug}/`,
     enPath: `/en/${slug}/`,
     kmPath: `/km/${slug}/`,
     activeNav: slug === 'about' ? 'about' : '',
@@ -1015,7 +1038,7 @@ function renderStaticInfoPage(lang, slug, spec) {
 }
 
 function render404Page() {
-  const t = LOCALES.en;
+  const relRoot = '/';
   const bodyHtml = `
     <section class="pt-section" style="padding:96px 0">
       <div class="pt-container" style="max-width:640px;text-align:center">
@@ -1035,6 +1058,7 @@ function render404Page() {
 
   return renderLayout({
     lang: 'en',
+    relRoot,
     title: 'Page Not Found (404) — ProTools Studio',
     description: 'The requested page could not be found on ProTools Studio.',
     canonicalPath: '/404.html',
@@ -1053,11 +1077,11 @@ function render404Page() {
 // ============================================================================
 const sitemapPairs = [];
 
-// Root / serves English homepage with canonical /en/
-writeOut('index.html', renderHomepage('en', '/en/'));
+// Root / serves English homepage with canonical /en/ and depth-0 relative paths
+writeOut('index.html', renderHomepage('en', '/en/', ''));
 
 for (const lang of ['en', 'km']) {
-  writeOut(`${lang}/index.html`, renderHomepage(lang, `/${lang}/`));
+  writeOut(`${lang}/index.html`, renderHomepage(lang, `/${lang}/`, '../'));
   writeOut(`${lang}/tools/index.html`, renderToolsDirectory(lang));
   writeOut(`${lang}/tools/cv-builder/index.html`, renderCvBuilderOverview(lang));
   writeOut(`${lang}/guides/index.html`, renderGuidesIndex(lang));
