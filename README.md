@@ -1,59 +1,39 @@
-# ProTools Studio — Free Multi-Tool Web Platform
+# ProTools Studio
 
-A 100% client-side, static multi-tool web workspace built for **free global hosting on GitHub + Cloudflare Pages**, with built-in **Google Analytics 4 (GA4)** visitor & action tracking and a modular structure ready to scale into new tools and monetized features.
+A modern, minimal, bilingual (**English** & **Khmer Unicode**) browser-based productivity and document tools platform designed for zero-cost static hosting on **GitHub + Cloudflare Pages** and structured for future **Google AdSense** compliance.
 
-## Project Structure
+## Live Tools
+- **Executive CV Studio** (`/tools/cv-studio/`, overview at `/en/tools/cv-builder/` & `/km/tools/cv-builder/`):
+  - 10 structured A4 executive & ATS-friendly templates
+  - English & Khmer Unicode typography (`Inter`, `Kantumruy Pro`, `Noto Sans Khmer`, `Noto Serif Khmer`, `Battambang`)
+  - Real-time A4 auto-pagination (210 × 297 mm)
+  - Print A4, high-resolution PDF export (`html2canvas` + `jsPDF`), and native editable Microsoft Word (`.docx`) export
+  - 100% browser-local storage + JSON backup/restore — no backend required
 
-```text
-├── index.html                  # Multi-Tool Hub (tool selector, search & category filters)
-├── shared/
-│   ├── analytics.js            # Shared GA4 + optional Microsoft Clarity tracking
-│   ├── tools-registry.js       # Central list of all tools (add 1 entry to publish a new tool)
-│   ├── theme.js                # Synchronized dark/light theme across hub & tools
-│   └── hub.css                 # Hub styling matching the tool design system
-└── tools/
-    └── cv-studio/              # Executive CV Studio (10 templates, A4 PDF & Word .docx export)
-```
+## Key Platform Features
+- **Modern Minimal SaaS Design System:** Light Mode default (`#F8FAFC` / `#FFFFFF` / `#2563EB`), Dark Mode (`#0B1120` / `#151E30` / `#60A5FA`), and System preference with zero FOUC.
+- **Complete Bilingual Architecture:** Pre-rendered crawlable static HTML at `/en/*` and `/km/*`, backed by `locales/en.json` and `locales/km.json`, plus in-place bilingual UI switching inside Executive CV Studio without modifying user CV content.
+- **Original Educational Content:** 6 practical English & Khmer CV/document guides under `/en/guides/` and `/km/guides/`.
+- **Policy-Aware AdSense Readiness:** Strict feature flag (`ADS_ENABLED = false`) in `shared/adsense.js`, automatically blocking ad scripts on Khmer pages, the CV editor, export/print flows, error pages, and non-production environments.
+- **Zero-Cost Static Deployment:** No build command required on Cloudflare Pages (`Build output directory: /`).
 
----
+## Quick Commands
+- **Regenerate static bilingual pages** after editing `locales/*.json` or `content/*.mjs`:
+  ```powershell
+  node scripts/build-pages.mjs
+  ```
+- **Preview locally:**
+  ```powershell
+  python -m http.server 4173
+  ```
+  Then open `http://127.0.0.1:4173/en/` or `http://127.0.0.1:4173/km/`.
 
-## 1. Enable Free Visitor & Action Tracking (GA4)
-
-1. Go to [analytics.google.com](https://analytics.google.com/) and create a free **Web** data stream.
-2. Copy your **Measurement ID** (looks like `G-XXXXXXXXXX`).
-3. Open `shared/analytics.js` and paste it into `ga4MeasurementId`:
-   ```js
-   ga4MeasurementId: 'G-XXXXXXXXXX',
-   ```
-4. *(Optional)* Create a free project at [clarity.microsoft.com](https://clarity.microsoft.com/) and paste the ID into `clarityProjectId` for heatmaps and anonymized session replays.
-
-Tracked anonymous events include:
-- Hub: `open_tool`, `filter_category`, `vote_coming_soon`, `toggle_theme`
-- CV Studio: `export_pdf`, `export_docx`, `print_a4`, `select_template`, `save_snapshot`, `upload_photo`, `export_json`, `import_json`, `select_theme_color`
-
----
-
-## 2. Deploy Free with GitHub + Cloudflare Pages ($0 Forever)
-
-1. Create a new repository on [github.com](https://github.com/new) (Public or Private — Cloudflare Pages supports both for free).
-2. Push this local Git repository to GitHub:
-   ```powershell
-   git remote add origin https://github.com/<YOUR-USERNAME>/<YOUR-REPO>.git
-   git push -u origin main
-   ```
-3. Sign in to [dash.cloudflare.com](https://dash.cloudflare.com/) → **Workers & Pages → Create → Pages → Connect to Git**.
-4. Select your GitHub repository with these settings:
-   - **Production branch:** `main`
-   - **Framework preset:** `None`
-   - **Build command:** *(leave empty)*
-   - **Build output directory:** `/` *(root)*
-5. Click **Save and Deploy** — your site goes live on `https://<project>.pages.dev`, and every future `git push` updates it automatically!
-
----
-
-## 3. How to Add a New Tool Later
-
-1. Create a new folder inside `tools/` (for example, `tools/invoice-maker/index.html`).
-2. Load `../../shared/analytics.js` and set `data-tool-id="invoice-maker"` on `<html>`.
-3. Add or update its entry in `shared/tools-registry.js` with `status: 'live'` and `url: 'tools/invoice-maker/'`.
-4. Commit and `git push` — Cloudflare Pages deploys it automatically.
+## Documentation Index
+- [AI_CONTEXT.md](AI_CONTEXT.md) — Compact AI onboarding & architecture map
+- [PROJECT_PLAN.md](PROJECT_PLAN.md) — Audit findings, architecture plan & rollback checkpoint
+- [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) — Colors, spacing, Khmer typography & component tokens
+- [DEPLOYMENT.md](DEPLOYMENT.md) — GitHub + Cloudflare Pages setup & branch workflow
+- [ADSENSE_CHECKLIST.md](ADSENSE_CHECKLIST.md) — Google Publisher Policy & activation guardrails
+- [SEO_CHECKLIST.md](SEO_CHECKLIST.md) — SEO, hreflang, sitemap, structured data & WCAG 2.2 AA
+- [PROGRESS.md](PROGRESS.md) — Completed work, real browser verification results & remaining items
+- [CONTINUE.md](CONTINUE.md) — How to continue development cleanly in future sessions

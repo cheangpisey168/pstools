@@ -1,0 +1,20 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/shared/*
+  Cache-Control: public, max-age=86400
+
+/locales/*
+  Cache-Control: public, max-age=86400
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/tools/cv-studio/vendor/*
+  Cache-Control: public, max-age=2592000
+
+/tools/cv-studio/*
+  X-Robots-Tag: noindex, nofollow

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://protools-studio.pages.dev/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/" />
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/" />
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/tools/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/tools/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/tools/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/tools/" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/tools/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/tools/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/tools/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/tools/" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/tools/cv-builder/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/tools/cv-builder/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/tools/cv-builder/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/tools/cv-builder/" />
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/tools/cv-builder/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/tools/cv-builder/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/tools/cv-builder/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/tools/cv-builder/" />
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/guides/how-to-write-a-professional-cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/how-to-write-a-professional-cv/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/how-to-write-a-professional-cv/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/how-to-write-a-professional-cv/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/guides/how-to-write-a-professional-cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/how-to-write-a-professional-cv/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/how-to-write-a-professional-cv/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/how-to-write-a-professional-cv/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/guides/how-to-write-a-cv-for-your-first-job/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/how-to-write-a-cv-for-your-first-job/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/how-to-write-a-cv-for-your-first-job/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/how-to-write-a-cv-for-your-first-job/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/guides/how-to-write-a-cv-for-your-first-job/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/how-to-write-a-cv-for-your-first-job/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/how-to-write-a-cv-for-your-first-job/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/how-to-write-a-cv-for-your-first-job/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/guides/how-to-create-a-khmer-unicode-cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/how-to-create-a-khmer-unicode-cv/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/how-to-create-a-khmer-unicode-cv/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/how-to-create-a-khmer-unicode-cv/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/guides/how-to-create-a-khmer-unicode-cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/how-to-create-a-khmer-unicode-cv/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/how-to-create-a-khmer-unicode-cv/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/how-to-create-a-khmer-unicode-cv/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/guides/common-cv-mistakes-to-avoid/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/common-cv-mistakes-to-avoid/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/common-cv-mistakes-to-avoid/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/common-cv-mistakes-to-avoid/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/guides/common-cv-mistakes-to-avoid/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/common-cv-mistakes-to-avoid/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/common-cv-mistakes-to-avoid/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/common-cv-mistakes-to-avoid/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/guides/pdf-vs-word-cv-formats/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/pdf-vs-word-cv-formats/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/pdf-vs-word-cv-formats/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/pdf-vs-word-cv-formats/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/guides/pdf-vs-word-cv-formats/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/pdf-vs-word-cv-formats/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/pdf-vs-word-cv-formats/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/pdf-vs-word-cv-formats/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/guides/how-to-write-work-experience-and-cover-letter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/how-to-write-work-experience-and-cover-letter/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/how-to-write-work-experience-and-cover-letter/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/how-to-write-work-experience-and-cover-letter/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/guides/how-to-write-work-experience-and-cover-letter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/guides/how-to-write-work-experience-and-cover-letter/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/guides/how-to-write-work-experience-and-cover-letter/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/guides/how-to-write-work-experience-and-cover-letter/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/about/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/about/" />
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/about/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/about/" />
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/contact/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/contact/" />
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/contact/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/contact/" />
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/privacy-policy/" />
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/privacy-policy/" />
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/terms-of-use/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/terms-of-use/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/terms-of-use/" />
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/terms-of-use/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/terms-of-use/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/terms-of-use/" />
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/cookie-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/cookie-policy/" />
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/cookie-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/cookie-policy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/cookie-policy/" />
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/en/disclaimer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/disclaimer/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/disclaimer/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/disclaimer/" />
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://protools-studio.pages.dev/km/disclaimer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/disclaimer/" />
+    <xhtml:link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/disclaimer/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/disclaimer/" />
+    <priority>0.4</priority>
+  </url>
+</urlset>

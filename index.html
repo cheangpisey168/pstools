@@ -1,230 +1,575 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-tool-id="hub">
+<html lang="en" data-theme="light" data-tool-id="protools-home" data-page-type="home" data-ads-eligible="true">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script src="shared/theme.js"></script>
-  <script src="shared/analytics.js"></script>
+  <script src="/shared/theme.js"></script>
   <title>ProTools Studio — Free Online Document &amp; Productivity Tools</title>
-  <meta name="description" content="Free browser-based tools including Executive CV Studio (A4 PDF & Word export, English & Khmer support) and more productivity utilities." />
+  <meta name="description" content="Build professional CVs and handle everyday document tasks directly in your browser, in English or Khmer." />
+  <link rel="canonical" href="https://protools-studio.pages.dev/en/" />
+  <link rel="alternate" hreflang="en" href="https://protools-studio.pages.dev/en/" />
+  <link rel="alternate" hreflang="km" href="https://protools-studio.pages.dev/km/" />
+  <link rel="alternate" hreflang="x-default" href="https://protools-studio.pages.dev/en/" />
 
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ProTools Studio" />
+  <meta property="og:title" content="ProTools Studio — Free Online Document &amp; Productivity Tools" />
+  <meta property="og:description" content="Build professional CVs and handle everyday document tasks directly in your browser, in English or Khmer." />
+  <meta property="og:url" content="https://protools-studio.pages.dev/en/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://protools-studio.pages.dev/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ProTools Studio — Free Online Document &amp; Productivity Tools" />
+  <meta name="twitter:description" content="Build professional CVs and handle everyday document tasks directly in your browser, in English or Khmer." />
+  <meta name="twitter:image" content="https://protools-studio.pages.dev/assets/og-cover.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="shared/hub.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/design-system.css" />
+  <script src="/shared/analytics.js" defer></script>
+  <script src="/shared/adsense.js" defer></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"ProTools Studio","url":"https://protools-studio.pages.dev/en/","inLanguage":"en"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is ProTools Studio free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. Executive CV Studio and all currently published guides are free to access without creating an account."}},{"@type":"Question","name":"Do I need to create an account to save my CV?","acceptedAnswer":{"@type":"Answer","text":"No. Your edits auto-save directly inside your browser's local storage, and you can export or import a JSON backup file anytime to move your CV between devices."}},{"@type":"Question","name":"Does Executive CV Studio support Khmer Unicode?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both the interface and the CV document editor support Khmer and English Unicode, including Kantumruy Pro, Noto Sans Khmer, Noto Serif Khmer, and Battambang font presets."}},{"@type":"Question","name":"Where is my personal CV data stored?","acceptedAnswer":{"@type":"Answer","text":"Your CV information and uploaded profile photo remain locally in your browser. ProTools Studio does not upload your CV text or personal photos to an external backend database."}},{"@type":"Question","name":"Can I export both PDF and Microsoft Word (.docx)?","acceptedAnswer":{"@type":"Answer","text":"Yes. Executive CV Studio generates multi-page A4 PDF files, editable Microsoft Word (.docx) documents, and print-ready A4 output directly inside your browser."}},{"@type":"Question","name":"Does it work on mobile phones?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both the website and Executive CV Studio adapt to mobile screens, with a dedicated Edit CV and Live A4 Preview switcher on smaller viewports."}},{"@type":"Question","name":"Will switching the website language translate my CV text?","acceptedAnswer":{"@type":"Answer","text":"No. Switching between English and Khmer updates only the interface labels and menus—your own CV content, unsaved edits, and chosen template remain completely untouched."}}]}]</script>
 </head>
 <body>
-  <header class="hub-topbar" role="banner">
-    <a class="hub-brand" href="./">
-      <div class="hub-brand-mark" id="brand-mark" aria-hidden="true">PT</div>
-      <div>
-        <h1 class="hub-brand-title" id="brand-name">ProTools Studio</h1>
-        <span class="hub-brand-sub" id="brand-tagline">Free Online Document &amp; Productivity Tools</span>
-      </div>
-    </a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <div class="hub-topbar-right">
-      <span class="hub-pill" id="live-count-pill">1 Live Tool • Free Forever</span>
-      <button type="button" class="hub-icon-btn" id="btn-theme" aria-label="Switch to light mode" title="Switch to light mode">
-        <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
-        </svg>
-        <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-          <path d="M21 13A9 9 0 1 1 11 3a9 9 0 1 0 10 10Z"/>
-        </svg>
+  <header class="pt-header" role="banner">
+    <div class="pt-container">
+      <div class="pt-header-inner">
+        <a class="pt-brand" href="/en/">
+          <svg class="pt-logo-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="36" height="36" rx="10" fill="var(--pt-primary)"/>
+    <rect x="9" y="8" width="14" height="18" rx="3" stroke="var(--pt-on-primary)" stroke-width="2.2"/>
+    <path d="M13 14h6M13 18h6M13 22h4" stroke="var(--pt-on-primary)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="25" cy="24" r="5" fill="var(--pt-surface)" stroke="var(--pt-primary)" stroke-width="2"/>
+    <path d="M23.3 24l1.1 1.2 2.4-2.5" stroke="var(--pt-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+          <span class="pt-brand-name">ProTools Studio</span>
+        </a>
+
+        <nav class="pt-nav" aria-label="Main navigation">
+          <a class="pt-nav-link" href="/en/" aria-current="page">Home</a><a class="pt-nav-link" href="/en/tools/">Tools</a><a class="pt-nav-link" href="/en/guides/">Guides</a><a class="pt-nav-link" href="/en/about/">About</a>
+        </nav>
+
+        <div class="pt-header-controls">
+          
+    <div class="pt-lang-switch" role="group" aria-label="Language selection">
+      <a class="pt-lang-btn is-active" href="/en/" data-lang-link="en" aria-current="true" lang="en">English</a>
+      <a class="pt-lang-btn pt-lang-btn-km " href="/km/" data-lang-link="km"  lang="km">ខ្មែរ</a>
+    </div>
+          
+    <div class="pt-theme-wrap" data-theme-wrap>
+      <button type="button" class="pt-icon-btn" data-theme-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="pt-theme-menu-desktop" aria-label="Theme appearance" title="Theme appearance">
+        <svg data-theme-icon="light" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg data-theme-icon="dark" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a9 9 0 1 0 10 10Z"/></svg>
       </button>
+      <div class="pt-theme-menu" id="pt-theme-menu-desktop" data-theme-menu role="menu" aria-label="Theme appearance">
+        <button type="button" class="pt-theme-option" role="menuitemradio" aria-checked="false" data-theme-option="light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Light</span></button>
+        <button type="button" class="pt-theme-option" role="menuitemradio" aria-checked="false" data-theme-option="dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a9 9 0 1 0 10 10Z"/></svg><span>Dark</span></button>
+        <button type="button" class="pt-theme-option" role="menuitemradio" aria-checked="false" data-theme-option="system"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>System</span></button>
+      </div>
+    </div>
+          <button type="button" class="pt-icon-btn pt-mobile-toggle" id="pt-mobile-toggle" aria-expanded="false" aria-controls="pt-mobile-drawer" aria-label="Open navigation menu">
+            <svg data-icon-menu viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg data-icon-close style="display:none" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="hub-container">
-    <section class="hub-hero">
-      <div class="hub-hero-eyebrow">All-in-One Workspace</div>
-      <h2>Select a Tool to Get Started</h2>
-      <p id="brand-description">
-        Fast, privacy-first browser tools you can use immediately for free. Choose a tool below to get started—all processing runs locally on your device.
-      </p>
+  <div class="pt-mobile-drawer" id="pt-mobile-drawer">
+    <div class="pt-container">
+      <nav class="pt-mobile-nav" aria-label="Mobile navigation">
+        <a class="pt-nav-link" href="/en/" aria-current="page">Home</a><a class="pt-nav-link" href="/en/tools/">Tools</a><a class="pt-nav-link" href="/en/guides/">Guides</a><a class="pt-nav-link" href="/en/about/">About</a>
+      </nav>
+      <div class="pt-mobile-controls">
+        
+    <div class="pt-lang-switch" role="group" aria-label="Language selection">
+      <a class="pt-lang-btn is-active" href="/en/" data-lang-link="en" aria-current="true" lang="en">English</a>
+      <a class="pt-lang-btn pt-lang-btn-km " href="/km/" data-lang-link="km"  lang="km">ខ្មែរ</a>
+    </div>
+        
+    <div class="pt-theme-wrap" data-theme-wrap>
+      <button type="button" class="pt-icon-btn" data-theme-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="pt-theme-menu-mobile" aria-label="Theme appearance" title="Theme appearance">
+        <svg data-theme-icon="light" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg data-theme-icon="dark" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+      </button>
+      <div class="pt-theme-menu" id="pt-theme-menu-mobile" data-theme-menu role="menu" aria-label="Theme appearance">
+        <button type="button" class="pt-theme-option" role="menuitemradio" aria-checked="false" data-theme-option="light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Light</span></button>
+        <button type="button" class="pt-theme-option" role="menuitemradio" aria-checked="false" data-theme-option="dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a9 9 0 1 0 10 10Z"/></svg><span>Dark</span></button>
+        <button type="button" class="pt-theme-option" role="menuitemradio" aria-checked="false" data-theme-option="system"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>System</span></button>
+      </div>
+    </div>
+      </div>
+    </div>
+  </div>
 
-      <div class="hub-controls">
-        <div class="hub-search-wrap">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <input type="search" id="hub-search" class="hub-search" placeholder="Search tools (e.g. CV, PDF, Word, Invoice)..." aria-label="Search tools" />
+  <main id="main-content">
+    
+    <section class="pt-hero">
+      <div class="pt-container">
+        <div class="pt-hero-grid">
+          <div class="pt-hero-copy">
+            <div class="pt-eyebrow">Browser-Based Productivity Suite</div>
+            <h1>Create professional documents with ease.</h1>
+            <p class="pt-hero-desc">Build your CV and prepare clean, print-ready A4 documents directly in your browser—in English or Khmer, with no sign-up required.</p>
+            <div class="pt-hero-actions">
+              <a class="pt-btn pt-btn-primary" href="/tools/cv-studio/?lang=en" data-track-event="hero_create_cv" data-track-target="cv-studio">
+                Create My CV <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a class="pt-btn pt-btn-secondary" href="/en/tools/">
+                Explore Tools
+              </a>
+            </div>
+            <ul class="pt-hero-facts">
+              <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Free to use with no account required</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>English &amp; Khmer Unicode ready</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Files stay private in your browser</span></li>
+            </ul>
+          </div>
+          
+    <div class="pt-hero-visual" aria-label="Executive CV Studio — Live A4 Preview">
+      <div class="pt-doc-window">
+        <div class="pt-doc-bar">
+          <div class="pt-doc-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span>Executive CV Studio — Live A4 Preview</span>
+        </div>
+        <div class="pt-doc-sheet">
+          <div class="pt-doc-banner">
+            <div>
+              <div class="pt-doc-name">Alex Morgan</div>
+              <div class="pt-doc-role">Senior Full-Stack Software Engineer</div>
+            </div>
+            <div class="pt-doc-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          </div>
+
+          <div class="pt-doc-cols">
+            <div>
+              <div class="pt-doc-sec-title">Work Experience</div>
+              <div class="pt-doc-item-title">Senior Software Engineer</div>
+              <div class="pt-doc-item-meta">Horizon Digital Systems • 2023 – Present</div>
+              <div class="pt-doc-line w-90"></div>
+              <div class="pt-doc-line w-75"></div>
+              <div class="pt-doc-item-title" style="margin-top:10px">Web Application Developer</div>
+              <div class="pt-doc-item-meta">CloudBridge Solutions • 2020 – 2023</div>
+              <div class="pt-doc-line w-90"></div>
+              <div class="pt-doc-line w-60"></div>
+            </div>
+
+            <div>
+              <div class="pt-doc-sec-title">Technical Skills</div>
+              <div class="pt-doc-pills">
+                <span>JavaScript</span>
+                <span>TypeScript</span>
+                <span>PHP</span>
+                <span>SQL</span>
+                <span>Figma</span>
+              </div>
+              <div class="pt-doc-sec-title">Languages</div>
+              <div class="pt-doc-item-meta" style="margin-bottom:4px">English • Fluent</div>
+              <div class="pt-doc-item-meta">Khmer (ភាសាខ្មែរ) • Native</div>
+            </div>
+          </div>
+
+          <div class="pt-doc-footer">
+            <span>A4 (210 × 297 mm) • PDF &amp; Word (.docx)</span>
+            <span>10 Templates</span>
+          </div>
+        </div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-section pt-section-alt" id="featured-tool">
+      <div class="pt-container">
+        <div class="pt-section-head">
+          <div class="pt-eyebrow">Available Now</div>
+          <h2>Featured Productivity Tool</h2>
         </div>
 
-        <nav class="hub-filters" id="hub-filters" aria-label="Filter tools by category"></nav>
+        <article class="pt-featured-card">
+          <div>
+            <div class="pt-featured-meta">
+              <div class="pt-tool-icon-box"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="12" cy="13" r="2.2"/><path d="M8.5 19a3.5 3.5 0 0 1 7 0"/></svg></div>
+              <span class="pt-status-pill">Available Free</span>
+            </div>
+            <h3>Executive CV Studio</h3>
+            <p class="pt-featured-desc">Create polished international and Cambodian A4 resumes with live auto-pagination, 10 professionally structured templates, Khmer and English Unicode font pairings, and one-click PDF or editable Word (.docx) export.</p>
+            <ul class="pt-feature-checklist">
+              <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>10 executive and ATS-friendly templates</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>English &amp; Khmer Unicode typography</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Exact A4 live preview &amp; auto-pagination</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>High-resolution PDF export</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Editable Microsoft Word (.docx) export</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Auto-saved locally in your browser</span></li>
+            </ul>
+            <div class="pt-featured-actions">
+              <a class="pt-btn pt-btn-primary" href="/tools/cv-studio/?lang=en" data-track-event="open_tool" data-track-target="cv-studio">
+                Open CV Studio <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a class="pt-btn pt-btn-secondary" href="/en/tools/cv-builder/">
+                Learn More
+              </a>
+            </div>
+          </div>
+          
+    <div class="pt-template-gallery" aria-label="Sample Executive CV Studio template layouts">
+      <div class="pt-mini-tpl">
+        <div class="pt-mini-tpl-canvas">
+          <div style="height:26%;background:#1B365D;padding:8px">
+            <div style="height:6px;width:55%;background:#fff;border-radius:3px;margin-bottom:4px"></div>
+            <div style="height:4px;width:38%;background:#93C5FD;border-radius:2px"></div>
+          </div>
+          <div style="padding:8px;display:flex;flex-direction:column;gap:5px">
+            <div style="height:4px;width:40%;background:#1B365D;border-radius:2px"></div>
+            <div style="height:4px;width:90%;background:#E2E8F0;border-radius:2px"></div>
+            <div style="height:4px;width:78%;background:#E2E8F0;border-radius:2px"></div>
+            <div style="height:4px;width:42%;background:#1B365D;border-radius:2px;margin-top:4px"></div>
+            <div style="height:4px;width:86%;background:#E2E8F0;border-radius:2px"></div>
+            <div style="height:4px;width:70%;background:#E2E8F0;border-radius:2px"></div>
+          </div>
+        </div>
+        <div class="pt-mini-tpl-label">Modern Corporate</div>
+      </div>
+
+      <div class="pt-mini-tpl">
+        <div class="pt-mini-tpl-canvas" style="padding:9px;gap:5px">
+          <div style="height:6px;width:58%;background:#0F172A;border-radius:2px;margin:0 auto"></div>
+          <div style="height:3px;width:70%;background:#94A3B8;border-radius:2px;margin:0 auto 4px"></div>
+          <div style="height:1px;background:#CBD5E1;margin-bottom:2px"></div>
+          <div style="height:4px;width:36%;background:#1E3A5F;border-radius:2px"></div>
+          <div style="height:4px;width:94%;background:#E2E8F0;border-radius:2px"></div>
+          <div style="height:4px;width:82%;background:#E2E8F0;border-radius:2px"></div>
+          <div style="height:4px;width:38%;background:#1E3A5F;border-radius:2px;margin-top:4px"></div>
+          <div style="height:4px;width:90%;background:#E2E8F0;border-radius:2px"></div>
+          <div style="height:4px;width:74%;background:#E2E8F0;border-radius:2px"></div>
+        </div>
+        <div class="pt-mini-tpl-label">Minimalist ATS</div>
+      </div>
+
+      <div class="pt-mini-tpl">
+        <div class="pt-mini-tpl-canvas" style="flex-direction:row">
+          <div style="width:34%;background:#0F2544;padding:7px;display:flex;flex-direction:column;gap:5px">
+            <div style="width:20px;height:20px;border-radius:5px;background:#334155;margin-bottom:4px"></div>
+            <div style="height:3px;width:85%;background:#94A3B8;border-radius:2px"></div>
+            <div style="height:3px;width:65%;background:#64748B;border-radius:2px"></div>
+            <div style="height:3px;width:80%;background:#94A3B8;border-radius:2px;margin-top:6px"></div>
+            <div style="height:3px;width:70%;background:#64748B;border-radius:2px"></div>
+          </div>
+          <div style="flex:1;padding:8px;display:flex;flex-direction:column;gap:5px">
+            <div style="height:5px;width:60%;background:#0F172A;border-radius:2px"></div>
+            <div style="height:4px;width:90%;background:#E2E8F0;border-radius:2px"></div>
+            <div style="height:4px;width:76%;background:#E2E8F0;border-radius:2px"></div>
+            <div style="height:4px;width:50%;background:#1B365D;border-radius:2px;margin-top:4px"></div>
+            <div style="height:4px;width:88%;background:#E2E8F0;border-radius:2px"></div>
+            <div style="height:4px;width:72%;background:#E2E8F0;border-radius:2px"></div>
+          </div>
+        </div>
+        <div class="pt-mini-tpl-label">Navy Sidebar</div>
+      </div>
+    </div>
+        </article>
       </div>
     </section>
 
-    <section class="hub-grid" id="hub-grid" aria-live="polite"></section>
+    <section class="pt-section">
+      <div class="pt-container">
+        <div class="pt-section-head is-centered">
+          <div class="pt-eyebrow">Simple Workflow</div>
+          <h2>From blank page to finished document in three steps</h2>
+          <p>No software installation or account setup—start immediately from desktop or mobile.</p>
+        </div>
 
-    <section class="hub-trust" aria-label="Platform highlights">
-      <div class="trust-item">
-        <strong>100% Free to Access</strong>
-        <span>Open any live tool right away—no sign-up or payment required to start.</span>
-      </div>
-      <div class="trust-item">
-        <strong>Private by Design</strong>
-        <span>Your documents and edits stay in your own browser storage, never uploaded to unknown servers.</span>
-      </div>
-      <div class="trust-item">
-        <strong>Growing Tool Suite</strong>
-        <span>New career, business, and document utilities are added continuously under one roof.</span>
+        <div class="pt-grid-3">
+          
+            <div class="pt-card">
+              <div class="pt-step-num" aria-hidden="true">1</div>
+              <h3>Choose a template</h3>
+              <p>Pick from 10 clean corporate, technical, executive, or ATS-friendly A4 layouts.</p>
+            </div>
+            <div class="pt-card">
+              <div class="pt-step-num" aria-hidden="true">2</div>
+              <h3>Enter your information</h3>
+              <p>Edit sections live in English or Khmer with instant pagination and typography controls.</p>
+            </div>
+            <div class="pt-card">
+              <div class="pt-step-num" aria-hidden="true">3</div>
+              <h3>Download your document</h3>
+              <p>Export a crisp A4 PDF, editable Word (.docx) file, or print directly from your browser.</p>
+            </div>
+        </div>
       </div>
     </section>
+
+    <section class="pt-section pt-section-alt">
+      <div class="pt-container">
+        <div class="pt-section-head">
+          <div class="pt-eyebrow">Built for Real Work</div>
+          <h2>Why choose ProTools Studio</h2>
+          <p>Designed to respect your time, your language, and your privacy.</p>
+        </div>
+
+        <div class="pt-grid-3">
+          
+            <div class="pt-card">
+              <h3>Free access</h3>
+              <p>Use our available document tools without paywalls or mandatory registration.</p>
+            </div>
+            <div class="pt-card">
+              <h3>Private browser processing</h3>
+              <p>Your CV text, photos, and exports are generated locally on your own device.</p>
+            </div>
+            <div class="pt-card">
+              <h3>Khmer Unicode support</h3>
+              <p>Carefully tuned Kantumruy Pro and Noto Sans Khmer pairings prevent clipped vowels or broken lines.</p>
+            </div>
+            <div class="pt-card">
+              <h3>A4 Print, PDF &amp; Word ready</h3>
+              <p>Download clean multi-page A4 PDFs or editable .docx documents for job applications.</p>
+            </div>
+            <div class="pt-card">
+              <h3>Works across devices</h3>
+              <p>Responsive interface designed for desktops, tablets, and mobile browsers.</p>
+            </div>
+            <div class="pt-card">
+              <h3>No account required</h3>
+              <p>Open a tool, save locally in your browser, or export a JSON backup whenever you want.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-section" id="guides">
+      <div class="pt-container">
+        <div class="pt-section-head" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;max-width:none;gap:16px">
+          <div style="max-width:640px">
+            <div class="pt-eyebrow">Practical Resources</div>
+            <h2>CV &amp; Document Writing Guides</h2>
+            <p>Original, step-by-step guides covering CV structure, Khmer Unicode formatting, first-job applications, and file exports.</p>
+          </div>
+          <a class="pt-btn pt-btn-secondary pt-btn-sm" href="/en/guides/">View All Guides <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+
+        <div class="pt-grid-3">
+          
+              <a class="pt-card is-interactive" href="/en/guides/how-to-write-a-professional-cv/">
+                <div class="pt-guide-cat">CV Writing</div>
+                <h3>How to Write a Professional CV (Cambodia &amp; International Standard)</h3>
+                <p>Learn how to structure your header, professional summary, work experience bullets, skills, and education cleanly on A4 pages.</p>
+                <div class="pt-card-footer">
+                  <span class="pt-card-link">Read guide <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                </div>
+              </a>
+              <a class="pt-card is-interactive" href="/en/guides/how-to-write-a-cv-for-your-first-job/">
+                <div class="pt-guide-cat">Early Career</div>
+                <h3>How to Write a CV Without Work Experience (For Students &amp; First-Time Applicants)</h3>
+                <p>Turn university coursework, personal projects, internships, volunteering, and practical skills into a strong first-job CV.</p>
+                <div class="pt-card-footer">
+                  <span class="pt-card-link">Read guide <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                </div>
+              </a>
+              <a class="pt-card is-interactive" href="/en/guides/how-to-create-a-khmer-unicode-cv/">
+                <div class="pt-guide-cat">Khmer Typography</div>
+                <h3>How to Create a Clean CV in Khmer and English (Unicode &amp; Layout Guide)</h3>
+                <p>Choose reliable Khmer Unicode fonts, tune line height properly, mix Khmer and English cleanly, and verify PDF/Word exports.</p>
+                <div class="pt-card-footer">
+                  <span class="pt-card-link">Read guide <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                </div>
+              </a>
+              <a class="pt-card is-interactive" href="/en/guides/common-cv-mistakes-to-avoid/">
+                <div class="pt-guide-cat">Job Applications</div>
+                <h3>Common CV Mistakes to Avoid Before Submitting Your Application</h3>
+                <p>Catch dense paragraphs, inconsistent dates, broken page breaks, overly decorative layouts, and missing contact checks before applying.</p>
+                <div class="pt-card-footer">
+                  <span class="pt-card-link">Read guide <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                </div>
+              </a>
+              <a class="pt-card is-interactive" href="/en/guides/pdf-vs-word-cv-formats/">
+                <div class="pt-guide-cat">Export &amp; Formats</div>
+                <h3>PDF vs Word (.docx) CV Formats: When to Use Each and How to Export Cleanly</h3>
+                <p>Know when to submit an A4 PDF versus an editable .docx file, and how to use Print A4 for crisp vector text.</p>
+                <div class="pt-card-footer">
+                  <span class="pt-card-link">Read guide <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                </div>
+              </a>
+              <a class="pt-card is-interactive" href="/en/guides/how-to-write-work-experience-and-cover-letter/">
+                <div class="pt-guide-cat">Career Strategy</div>
+                <h3>How to Write a Strong Work Experience Section and Matching Cover Letter</h3>
+                <p>Use the Action + Scope + Result method for experience bullets and follow a simple four-paragraph cover letter framework.</p>
+                <div class="pt-card-footer">
+                  <span class="pt-card-link">Read guide <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                </div>
+              </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-section pt-section-alt" id="upcoming">
+      <div class="pt-container">
+        <div class="pt-section-head">
+          <div class="pt-eyebrow">In Development</div>
+          <h2>Upcoming Tools</h2>
+          <p>We are expanding ProTools Studio carefully—releasing each tool only when it meets our quality and formatting standards.</p>
+        </div>
+
+        <div class="pt-upcoming-list">
+          
+            <div class="pt-upcoming-item">
+              <div class="pt-upcoming-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></div>
+              <div>
+                <h3>Cover Letter Builder</h3>
+                <p>Write structured cover letters styled to match your CV templates with A4 PDF and Word export.</p>
+              </div>
+            </div>
+            <div class="pt-upcoming-item">
+              <div class="pt-upcoming-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg></div>
+              <div>
+                <h3>Invoice &amp; Quotation Maker</h3>
+                <p>Prepare clean USD and KHR invoices, quotations, and receipts directly in your browser.</p>
+              </div>
+            </div>
+            <div class="pt-upcoming-item">
+              <div class="pt-upcoming-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M5 6H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"/></svg></div>
+              <div>
+                <h3>PDF &amp; Image Tools</h3>
+                <p>Browser-based document utilities for everyday file preparation without server uploads.</p>
+              </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-section" id="faq">
+      <div class="pt-container">
+        <div class="pt-section-head is-centered">
+          <div class="pt-eyebrow">Frequently Asked Questions</div>
+          <h2>Common questions about ProTools Studio</h2>
+          <p>Clear, honest answers about pricing, privacy, Khmer support, and exports.</p>
+        </div>
+
+        <div class="pt-faq-list">
+          
+            <div class="pt-faq-item">
+              <button type="button" class="pt-faq-trigger" data-faq-trigger aria-expanded="true" aria-controls="faq-panel-0">
+                <span>Is ProTools Studio free to use?</span>
+                <svg class="pt-faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="pt-faq-panel" id="faq-panel-0" >
+                <p>Yes. Executive CV Studio and all currently published guides are free to access without creating an account.</p>
+              </div>
+            </div>
+            <div class="pt-faq-item">
+              <button type="button" class="pt-faq-trigger" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-1">
+                <span>Do I need to create an account to save my CV?</span>
+                <svg class="pt-faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="pt-faq-panel" id="faq-panel-1" hidden>
+                <p>No. Your edits auto-save directly inside your browser's local storage, and you can export or import a JSON backup file anytime to move your CV between devices.</p>
+              </div>
+            </div>
+            <div class="pt-faq-item">
+              <button type="button" class="pt-faq-trigger" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-2">
+                <span>Does Executive CV Studio support Khmer Unicode?</span>
+                <svg class="pt-faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="pt-faq-panel" id="faq-panel-2" hidden>
+                <p>Yes. Both the interface and the CV document editor support Khmer and English Unicode, including Kantumruy Pro, Noto Sans Khmer, Noto Serif Khmer, and Battambang font presets.</p>
+              </div>
+            </div>
+            <div class="pt-faq-item">
+              <button type="button" class="pt-faq-trigger" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-3">
+                <span>Where is my personal CV data stored?</span>
+                <svg class="pt-faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="pt-faq-panel" id="faq-panel-3" hidden>
+                <p>Your CV information and uploaded profile photo remain locally in your browser. ProTools Studio does not upload your CV text or personal photos to an external backend database.</p>
+              </div>
+            </div>
+            <div class="pt-faq-item">
+              <button type="button" class="pt-faq-trigger" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-4">
+                <span>Can I export both PDF and Microsoft Word (.docx)?</span>
+                <svg class="pt-faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="pt-faq-panel" id="faq-panel-4" hidden>
+                <p>Yes. Executive CV Studio generates multi-page A4 PDF files, editable Microsoft Word (.docx) documents, and print-ready A4 output directly inside your browser.</p>
+              </div>
+            </div>
+            <div class="pt-faq-item">
+              <button type="button" class="pt-faq-trigger" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-5">
+                <span>Does it work on mobile phones?</span>
+                <svg class="pt-faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="pt-faq-panel" id="faq-panel-5" hidden>
+                <p>Yes. Both the website and Executive CV Studio adapt to mobile screens, with a dedicated Edit CV and Live A4 Preview switcher on smaller viewports.</p>
+              </div>
+            </div>
+            <div class="pt-faq-item">
+              <button type="button" class="pt-faq-trigger" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-6">
+                <span>Will switching the website language translate my CV text?</span>
+                <svg class="pt-faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="pt-faq-panel" id="faq-panel-6" hidden>
+                <p>No. Switching between English and Khmer updates only the interface labels and menus—your own CV content, unsaved edits, and chosen template remain completely untouched.</p>
+              </div>
+            </div>
+        </div>
+      </div>
+    </section>
+  
   </main>
 
-  <footer class="hub-footer">
-    <span id="footer-brand">ProTools Studio</span>
-    <span>Runs locally in your browser • English &amp; Khmer Unicode Ready</span>
+  <footer class="pt-footer" role="contentinfo">
+    <div class="pt-container">
+      <div class="pt-footer-grid">
+        <div class="pt-footer-brand">
+          <a class="pt-brand" href="/en/">
+            <svg class="pt-logo-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="36" height="36" rx="10" fill="var(--pt-primary)"/>
+    <rect x="9" y="8" width="14" height="18" rx="3" stroke="var(--pt-on-primary)" stroke-width="2.2"/>
+    <path d="M13 14h6M13 18h6M13 22h4" stroke="var(--pt-on-primary)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="25" cy="24" r="5" fill="var(--pt-surface)" stroke="var(--pt-primary)" stroke-width="2"/>
+    <path d="M23.3 24l1.1 1.2 2.4-2.5" stroke="var(--pt-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+            <span class="pt-brand-name">ProTools Studio</span>
+          </a>
+          <p>Build professional CVs and handle everyday document tasks directly in your browser, in English or Khmer.</p>
+        </div>
+
+        <div class="pt-footer-col">
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="/en/tools/cv-builder/">Executive CV Studio</a></li>
+            <li><a href="/en/tools/">All Tools</a></li>
+          </ul>
+        </div>
+
+        <div class="pt-footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/en/guides/">Guides</a></li>
+            <li><a href="/en/about/">About Us</a></li>
+            <li><a href="/en/contact/">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="pt-footer-col">
+          <h4>Legal &amp; Privacy</h4>
+          <ul>
+            <li><a href="/en/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/en/terms-of-use/">Terms of Use</a></li>
+            <li><a href="/en/cookie-policy/">Cookie Policy</a></li>
+            <li><a href="/en/disclaimer/">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-footer-bottom">
+        <span>&copy; <span data-copyright-year>2026</span> ProTools Studio. All rights reserved.</span>
+        
+    <div class="pt-lang-switch" role="group" aria-label="Language selection">
+      <a class="pt-lang-btn is-active" href="/en/" data-lang-link="en" aria-current="true" lang="en">English</a>
+      <a class="pt-lang-btn pt-lang-btn-km " href="/km/" data-lang-link="km"  lang="km">ខ្មែរ</a>
+    </div>
+      </div>
+    </div>
   </footer>
 
-  <div class="hub-toast" id="hub-toast" role="status" aria-live="polite"></div>
-
-  <script src="shared/tools-registry.js"></script>
-  <script>
-    (function () {
-      const registry = window.TOOLHUB_REGISTRY;
-      if (!registry) return;
-
-      const els = {
-        brandMark: document.getElementById('brand-mark'),
-        brandName: document.getElementById('brand-name'),
-        brandTagline: document.getElementById('brand-tagline'),
-        brandDesc: document.getElementById('brand-description'),
-        footerBrand: document.getElementById('footer-brand'),
-        liveCountPill: document.getElementById('live-count-pill'),
-        filters: document.getElementById('hub-filters'),
-        search: document.getElementById('hub-search'),
-        grid: document.getElementById('hub-grid'),
-        toast: document.getElementById('hub-toast')
-      };
-
-      els.brandMark.textContent = registry.brand.shortMark;
-      els.brandName.textContent = registry.brand.name;
-      els.brandTagline.textContent = registry.brand.tagline;
-      els.brandDesc.textContent = registry.brand.description;
-      els.footerBrand.textContent = registry.brand.name;
-      document.title = registry.brand.name + ' — ' + registry.brand.tagline;
-
-      const liveCount = registry.tools.filter((t) => t.status === 'live').length;
-      els.liveCountPill.textContent = liveCount + (liveCount === 1 ? ' Live Tool' : ' Live Tools') + ' • Free Access';
-
-      let activeCategory = 'all';
-      let searchQuery = '';
-      let toastTimer = null;
-
-      function showToast(msg) {
-        els.toast.textContent = msg;
-        els.toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2600);
-      }
-
-      function esc(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function renderFilters() {
-        els.filters.innerHTML = registry.categories
-          .map(
-            (cat) =>
-              `<button type="button" class="hub-filter-btn ${cat.id === activeCategory ? 'active' : ''}" data-category="${esc(cat.id)}">${esc(cat.label)}</button>`
-          )
-          .join('');
-      }
-
-      function renderTools() {
-        const q = searchQuery.trim().toLowerCase();
-        const filtered = registry.tools.filter((tool) => {
-          const matchCat = activeCategory === 'all' || tool.category === activeCategory;
-          if (!matchCat) return false;
-          if (!q) return true;
-          const haystack = [tool.name, tool.summary, tool.category, ...(tool.features || [])].join(' ').toLowerCase();
-          return haystack.includes(q);
-        });
-
-        if (!filtered.length) {
-          els.grid.innerHTML = '<div class="hub-empty">No tools match your search. Try clearing the search filter.</div>';
-          return;
-        }
-
-        els.grid.innerHTML = filtered
-          .map((tool) => {
-            const isLive = tool.status === 'live';
-            const tagHtml = (tool.features || []).map((f) => `<span class="tool-tag">${esc(f)}</span>`).join('');
-            const inner = `
-              <div class="tool-card-head">
-                <div class="tool-icon" style="background:${esc(tool.accent || '#1b365d')}">${esc(tool.icon)}</div>
-                <span class="tool-badge">${esc(tool.badge)}</span>
-              </div>
-              <h3>${esc(tool.name)}</h3>
-              <p>${esc(tool.summary)}</p>
-              <div class="tool-tags">${tagHtml}</div>
-              <span class="tool-cta">${isLive ? 'Open Tool →' : 'Vote / Coming Soon'}</span>
-            `;
-
-            if (isLive) {
-              return `<a class="tool-card is-live" href="${esc(tool.url)}" data-open-tool="${esc(tool.id)}">${inner}</a>`;
-            }
-            return `<div class="tool-card is-upcoming" role="button" tabindex="0" data-upcoming-tool="${esc(tool.id)}" data-upcoming-name="${esc(tool.name)}">${inner}</div>`;
-          })
-          .join('');
-      }
-
-      els.filters.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-category]');
-        if (!btn) return;
-        activeCategory = btn.dataset.category;
-        renderFilters();
-        renderTools();
-        if (window.ToolHubAnalytics) {
-          window.ToolHubAnalytics.track('filter_category', { category: activeCategory });
-        }
-      });
-
-      els.search.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        renderTools();
-      });
-
-      els.grid.addEventListener('click', (e) => {
-        const liveCard = e.target.closest('[data-open-tool]');
-        if (liveCard && window.ToolHubAnalytics) {
-          window.ToolHubAnalytics.track('open_tool', { target_tool: liveCard.dataset.openTool });
-          return;
-        }
-        const upcomingCard = e.target.closest('[data-upcoming-tool]');
-        if (upcomingCard) {
-          const toolId = upcomingCard.dataset.upcomingTool;
-          const toolName = upcomingCard.dataset.upcomingName;
-          if (window.ToolHubAnalytics) {
-            window.ToolHubAnalytics.track('vote_coming_soon', { target_tool: toolId });
-          }
-          showToast(`Thanks! Your interest in "${toolName}" has been noted.`);
-        }
-      });
-
-      els.grid.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          const upcomingCard = e.target.closest('[data-upcoming-tool]');
-          if (upcomingCard) {
-            e.preventDefault();
-            upcomingCard.click();
-          }
-        }
-      });
-
-      renderFilters();
-      renderTools();
-    })();
-  </script>
+  <script src="/shared/site.js" defer></script>
 </body>
 </html>

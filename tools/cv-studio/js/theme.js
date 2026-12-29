@@ -1,32 +1,25 @@
-// Apply the workspace preference before the styles load, independently of CV data.
+// Synchronizes CV Studio's topbar theme button with ProToolsTheme (Light / Dark / System).
 (function () {
-  const key = 'executive_cv_studio_theme';
-  const root = document.documentElement;
-  try {
-    if (localStorage.getItem(key) === 'light') root.dataset.theme = 'light';
-  } catch {
-    // Keep the default when browser storage is disabled.
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.getElementById('btn-theme');
+    if (!button) return;
+    const root = document.documentElement;
+
     function updateLabel() {
-      button.title = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      const isDark = root.dataset.theme === 'dark';
+      button.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
       button.setAttribute('aria-label', button.title);
     }
 
     updateLabel();
     button.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      if (window.ProToolsTheme) {
+        window.ProToolsTheme.setMode(next);
+      } else {
+        root.dataset.theme = next;
+      }
       updateLabel();
-      try {
-        localStorage.setItem(key, root.dataset.theme);
-      } catch {
-        // The switch still works for this session.
-      }
-      if (window.ToolHubAnalytics) {
-        window.ToolHubAnalytics.track('toggle_theme', { theme: root.dataset.theme });
-      }
     });
   });
 })();

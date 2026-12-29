@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-tool-id="cv-studio">
+<html lang="en" data-theme="light" data-tool-id="cv-studio" data-page-type="cv-editor" data-ads-eligible="false">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <script src="../../shared/theme.js"></script>
   <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="../../shared/analytics.js"></script>
-  <title>Executive CV Studio — Free A4 Resume Builder (PDF &amp; Word Export)</title>
+  <script src="../../shared/adsense.js"></script>
+  <title>Executive CV Studio — ProTools Studio</title>
   <meta name="description" content="International corporate A4 CV designer and builder with 10 popular executive templates, Khmer & English Unicode typography, live preview, A4 print, PDF export, and native Microsoft Word (.docx) export." />
 
   <!-- English & Khmer Unicode Google Fonts (gracefully falls back to system fonts offline) -->
@@ -24,16 +29,22 @@
   <!-- Top Studio Header Bar (hidden in print) -->
   <header class="studio-topbar no-print" role="banner">
     <div class="topbar-left">
-      <a class="hub-back-link" href="../../" title="Back to All Tools" aria-label="Back to All Tools">
+      <a class="hub-back-link" id="cv-back-tools" href="../../en/tools/" title="Back to All Tools" aria-label="Back to All Tools">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>Tools</span>
+        <span data-cv-i18n="backToTools">Tools</span>
       </a>
-      <div class="brand-mark" aria-hidden="true">CV</div>
-      <div class="brand-copy">
-        <h1 class="brand-title">Executive CV Studio</h1>
-        <span class="save-status" id="save-status" aria-live="polite">Saved locally</span>
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="12" cy="13" r="2"/><path d="M8.5 19a3.5 3.5 0 0 1 7 0"/></svg>
       </div>
-      <button type="button" class="btn-icon theme-toggle" id="btn-theme" aria-label="Switch to light mode" title="Switch to light mode">
+      <div class="brand-copy">
+        <h1 class="brand-title" data-cv-i18n="appTitle">Executive CV Studio</h1>
+        <span class="save-status" id="save-status" aria-live="polite" data-cv-i18n="savedLocally">Saved locally</span>
+      </div>
+      <div class="cv-lang-switch" role="group" aria-label="Interface language">
+        <button type="button" class="cv-lang-btn is-active" data-cv-lang-btn="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" class="cv-lang-btn cv-lang-btn-km" data-cv-lang-btn="km" aria-pressed="false" lang="km">ខ្មែរ</button>
+      </div>
+      <button type="button" class="btn-icon theme-toggle" id="btn-theme" aria-label="Switch theme" title="Switch theme">
         <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
         </svg>
@@ -48,27 +59,27 @@
     <div class="topbar-actions">
       <button type="button" class="btn btn-ghost btn-sm" id="btn-save-now" title="Save CV data to browser storage">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-        <span>Save</span>
+        <span data-cv-i18n="btnSave">Save</span>
       </button>
       <button type="button" class="btn btn-secondary btn-sm" id="btn-print" title="Print in exact A4 format or Save Vector ATS PDF">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-        <span>Print A4</span>
+        <span data-cv-i18n="btnPrint">Print A4</span>
       </button>
       <button type="button" class="btn btn-primary btn-sm" id="btn-export-pdf" title="Download high-resolution A4 PDF">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-        <span>Export PDF</span>
+        <span data-cv-i18n="btnExportPdf">Export PDF</span>
       </button>
       <button type="button" class="btn btn-accent btn-sm" id="btn-export-docx" title="Export editable Microsoft Word (.docx) document">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13l1.5 5L12 14l1.5 4L15 13"/></svg>
-        <span>Export Word (.docx)</span>
+        <span data-cv-i18n="btnExportDocx">Export Word (.docx)</span>
       </button>
     </div>
   </header>
 
   <!-- Mobile Mode Switcher -->
   <div class="mobile-view-bar no-print" role="tablist" aria-label="Workspace View">
-    <button type="button" class="mobile-tab active" data-mobile-view="editor" role="tab" aria-selected="true">Edit CV</button>
-    <button type="button" class="mobile-tab" data-mobile-view="preview" role="tab" aria-selected="false">Live A4 Preview</button>
+    <button type="button" class="mobile-tab active" data-mobile-view="editor" role="tab" aria-selected="true" data-cv-i18n="mobileEdit">Edit CV</button>
+    <button type="button" class="mobile-tab" data-mobile-view="preview" role="tab" aria-selected="false" data-cv-i18n="mobilePreview">Live A4 Preview</button>
   </div>
 
   <!-- Main Workspace -->
@@ -76,9 +87,9 @@
     <!-- Left Editor Sidebar (hidden in print) -->
     <aside class="editor-panel no-print" id="editor-panel" aria-label="CV Editor">
       <div class="editor-tabs" role="tablist">
-        <button type="button" class="editor-tab active" data-tab="profile" role="tab" aria-selected="true">Profile</button>
-        <button type="button" class="editor-tab" data-tab="sections" role="tab" aria-selected="false">Sections</button>
-        <button type="button" class="editor-tab" data-tab="design" role="tab" aria-selected="false">Design</button>
+        <button type="button" class="editor-tab active" data-tab="profile" role="tab" aria-selected="true" data-cv-i18n="tabProfile">Profile</button>
+        <button type="button" class="editor-tab" data-tab="sections" role="tab" aria-selected="false" data-cv-i18n="tabSections">Sections</button>
+        <button type="button" class="editor-tab" data-tab="design" role="tab" aria-selected="false" data-cv-i18n="tabDesign">Design</button>
       </div>
 
       <div class="editor-scroll" id="editor-scroll">
@@ -97,18 +108,18 @@
     <section class="preview-stage" aria-label="Live A4 CV Preview">
       <div class="preview-toolbar no-print">
         <div class="preview-meta">
-          <button type="button" class="btn-icon" id="btn-toggle-sidebar" title="Toggle Editor Panel" aria-label="Toggle Editor Panel">
+          <button type="button" class="btn-icon" id="btn-toggle-sidebar" data-cv-i18n-title="toggleSidebar" title="Toggle Editor Panel" aria-label="Toggle Editor Panel">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
           </button>
           <span class="meta-pill" id="page-count-badge">A4 (210 × 297 mm) • 1 Page</span>
-          <span class="meta-pill meta-pill-ats" id="ats-status-badge">ATS-Ready Text</span>
+          <span class="meta-pill meta-pill-ats" id="ats-status-badge" data-cv-i18n="atsReady">ATS-Ready Text</span>
         </div>
 
         <div class="zoom-controls" aria-label="Preview Zoom">
-          <button type="button" class="btn-icon" id="btn-zoom-out" title="Zoom Out" aria-label="Zoom Out">−</button>
+          <button type="button" class="btn-icon" id="btn-zoom-out" data-cv-i18n-title="zoomOut" title="Zoom Out" aria-label="Zoom Out">−</button>
           <span class="zoom-label" id="zoom-label">100%</span>
-          <button type="button" class="btn-icon" id="btn-zoom-in" title="Zoom In" aria-label="Zoom In">+</button>
-          <button type="button" class="btn-chip" id="btn-zoom-fit" title="Fit A4 page to window">Fit</button>
+          <button type="button" class="btn-icon" id="btn-zoom-in" data-cv-i18n-title="zoomIn" title="Zoom In" aria-label="Zoom In">+</button>
+          <button type="button" class="btn-chip" id="btn-zoom-fit" data-cv-i18n-title="zoomFit" title="Fit A4 page to window" data-cv-i18n="fit">Fit</button>
         </div>
       </div>
 

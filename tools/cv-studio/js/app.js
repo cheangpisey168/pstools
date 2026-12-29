@@ -1298,11 +1298,18 @@
       }
 
       if (e.target.id === 'btn-reset-default') {
-        if (window.confirm('Reset all fields and design settings back to the default sample CV?')) {
+        const confirmMsg =
+          window.CVStudioI18n && window.CVStudioI18n.t
+            ? window.CVStudioI18n.t('confirmReset', 'Reset all fields and design settings back to the default sample CV?')
+            : 'Reset all fields and design settings back to the default sample CV?';
+        if (window.confirm(confirmMsg)) {
           state = window.CV_CONFIG.createDefaultData();
           persistState(true);
           refreshAll();
-          showToast('CV reset to default profile.', 'success');
+          showToast(
+            window.CVStudioI18n ? window.CVStudioI18n.t('toastReset', 'CV reset to default profile.') : 'CV reset to default profile.',
+            'success'
+          );
           trackEvent('reset_default');
         }
       }
