@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-tool-id="hub">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="shared/theme.js"></script>
+  <script src="shared/analytics.js"></script>
+  <title>ProTools Studio — Free Online Document &amp; Productivity Tools</title>
+  <meta name="description" content="Free browser-based tools including Executive CV Studio (A4 PDF & Word export, English & Khmer support) and more productivity utilities." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="shared/hub.css" />
+</head>
+<body>
+  <header class="hub-topbar" role="banner">
+    <a class="hub-brand" href="./">
+      <div class="hub-brand-mark" id="brand-mark" aria-hidden="true">PT</div>
+      <div>
+        <h1 class="hub-brand-title" id="brand-name">ProTools Studio</h1>
+        <span class="hub-brand-sub" id="brand-tagline">Free Online Document &amp; Productivity Tools</span>
+      </div>
+    </a>
+
+    <div class="hub-topbar-right">
+      <span class="hub-pill" id="live-count-pill">1 Live Tool • Free Forever</span>
+      <button type="button" class="hub-icon-btn" id="btn-theme" aria-label="Switch to light mode" title="Switch to light mode">
+        <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+        <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M21 13A9 9 0 1 1 11 3a9 9 0 1 0 10 10Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="hub-container">
+    <section class="hub-hero">
+      <div class="hub-hero-eyebrow">All-in-One Workspace</div>
+      <h2>Select a Tool to Get Started</h2>
+      <p id="brand-description">
+        Fast, privacy-first browser tools you can use immediately for free. Choose a tool below to get started—all processing runs locally on your device.
+      </p>
+
+      <div class="hub-controls">
+        <div class="hub-search-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="hub-search" class="hub-search" placeholder="Search tools (e.g. CV, PDF, Word, Invoice)..." aria-label="Search tools" />
+        </div>
+
+        <nav class="hub-filters" id="hub-filters" aria-label="Filter tools by category"></nav>
+      </div>
+    </section>
+
+    <section class="hub-grid" id="hub-grid" aria-live="polite"></section>
+
+    <section class="hub-trust" aria-label="Platform highlights">
+      <div class="trust-item">
+        <strong>100% Free to Access</strong>
+        <span>Open any live tool right away—no sign-up or payment required to start.</span>
+      </div>
+      <div class="trust-item">
+        <strong>Private by Design</strong>
+        <span>Your documents and edits stay in your own browser storage, never uploaded to unknown servers.</span>
+      </div>
+      <div class="trust-item">
+        <strong>Growing Tool Suite</strong>
+        <span>New career, business, and document utilities are added continuously under one roof.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <span id="footer-brand">ProTools Studio</span>
+    <span>Runs locally in your browser • English &amp; Khmer Unicode Ready</span>
+  </footer>
+
+  <div class="hub-toast" id="hub-toast" role="status" aria-live="polite"></div>
+
+  <script src="shared/tools-registry.js"></script>
+  <script>
+    (function () {
+      const registry = window.TOOLHUB_REGISTRY;
+      if (!registry) return;
+
+      const els = {
+        brandMark: document.getElementById('brand-mark'),
+        brandName: document.getElementById('brand-name'),
+        brandTagline: document.getElementById('brand-tagline'),
+        brandDesc: document.getElementById('brand-description'),
+        footerBrand: document.getElementById('footer-brand'),
+        liveCountPill: document.getElementById('live-count-pill'),
+        filters: document.getElementById('hub-filters'),
+        search: document.getElementById('hub-search'),
+        grid: document.getElementById('hub-grid'),
+        toast: document.getElementById('hub-toast')
+      };
+
+      els.brandMark.textContent = registry.brand.shortMark;
+      els.brandName.textContent = registry.brand.name;
+      els.brandTagline.textContent = registry.brand.tagline;
+      els.brandDesc.textContent = registry.brand.description;
+      els.footerBrand.textContent = registry.brand.name;
+      document.title = registry.brand.name + ' — ' + registry.brand.tagline;
+
+      const liveCount = registry.tools.filter((t) => t.status === 'live').length;
+      els.liveCountPill.textContent = liveCount + (liveCount === 1 ? ' Live Tool' : ' Live Tools') + ' • Free Access';
+
+      let activeCategory = 'all';
+      let searchQuery = '';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2600);
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderFilters() {
+        els.filters.innerHTML = registry.categories
+          .map(
+            (cat) =>
+              `<button type="button" class="hub-filter-btn ${cat.id === activeCategory ? 'active' : ''}" data-category="${esc(cat.id)}">${esc(cat.label)}</button>`
+          )
+          .join('');
+      }
+
+      function renderTools() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = registry.tools.filter((tool) => {
+          const matchCat = activeCategory === 'all' || tool.category === activeCategory;
+          if (!matchCat) return false;
+          if (!q) return true;
+          const haystack = [tool.name, tool.summary, tool.category, ...(tool.features || [])].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (!filtered.length) {
+          els.grid.innerHTML = '<div class="hub-empty">No tools match your search. Try clearing the search filter.</div>';
+          return;
+        }
+
+        els.grid.innerHTML = filtered
+          .map((tool) => {
+            const isLive = tool.status === 'live';
+            const tagHtml = (tool.features || []).map((f) => `<span class="tool-tag">${esc(f)}</span>`).join('');
+            const inner = `
+              <div class="tool-card-head">
+                <div class="tool-icon" style="background:${esc(tool.accent || '#1b365d')}">${esc(tool.icon)}</div>
+                <span class="tool-badge">${esc(tool.badge)}</span>
+              </div>
+              <h3>${esc(tool.name)}</h3>
+              <p>${esc(tool.summary)}</p>
+              <div class="tool-tags">${tagHtml}</div>
+              <span class="tool-cta">${isLive ? 'Open Tool →' : 'Vote / Coming Soon'}</span>
+            `;
+
+            if (isLive) {
+              return `<a class="tool-card is-live" href="${esc(tool.url)}" data-open-tool="${esc(tool.id)}">${inner}</a>`;
+            }
+            return `<div class="tool-card is-upcoming" role="button" tabindex="0" data-upcoming-tool="${esc(tool.id)}" data-upcoming-name="${esc(tool.name)}">${inner}</div>`;
+          })
+          .join('');
+      }
+
+      els.filters.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-category]');
+        if (!btn) return;
+        activeCategory = btn.dataset.category;
+        renderFilters();
+        renderTools();
+        if (window.ToolHubAnalytics) {
+          window.ToolHubAnalytics.track('filter_category', { category: activeCategory });
+        }
+      });
+
+      els.search.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderTools();
+      });
+
+      els.grid.addEventListener('click', (e) => {
+        const liveCard = e.target.closest('[data-open-tool]');
+        if (liveCard && window.ToolHubAnalytics) {
+          window.ToolHubAnalytics.track('open_tool', { target_tool: liveCard.dataset.openTool });
+          return;
+        }
+        const upcomingCard = e.target.closest('[data-upcoming-tool]');
+        if (upcomingCard) {
+          const toolId = upcomingCard.dataset.upcomingTool;
+          const toolName = upcomingCard.dataset.upcomingName;
+          if (window.ToolHubAnalytics) {
+            window.ToolHubAnalytics.track('vote_coming_soon', { target_tool: toolId });
+          }
+          showToast(`Thanks! Your interest in "${toolName}" has been noted.`);
+        }
+      });
+
+      els.grid.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const upcomingCard = e.target.closest('[data-upcoming-tool]');
+          if (upcomingCard) {
+            e.preventDefault();
+            upcomingCard.click();
+          }
+        }
+      });
+
+      renderFilters();
+      renderTools();
+    })();
+  </script>
+</body>
+</html>

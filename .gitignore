@@ -1,0 +1,10 @@
+# Local-only personal backup (never commit personal CV data or photos)
+_private_backup/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
