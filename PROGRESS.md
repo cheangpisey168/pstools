@@ -1,50 +1,23 @@
-# PROGRESS.md — Implementation Report & Verification Results
+# PROGRESS.md — ProTools Studio V2.0
 
-## 1. Completed Work
-- **Phase 1 — Project Audit & Recovery Checkpoint:**
-  - Audited entire workspace, verified Executive CV Studio templates/exporters/storage keys, and created local Git checkpoint tag `checkpoint/pre-redesign` (`18f17d8`).
-  - Captured real headless Chrome BEFORE screenshots.
-- **Phase 2 — Modern Minimal SaaS Design System:**
-  - Built `shared/design-system.css` (Light default `#F8FAFC` / `#FFFFFF` / `#2563EB`, Dark `#0B1120` / `#151E30` / `#60A5FA`, 8px spacing scale, 1200px container, 44px touch targets, Khmer Unicode typography rules).
-  - Upgraded `shared/theme.js` to support **Light / Dark / System** modes with persistent storage (`protools_theme_mode` synced with `executive_cv_studio_theme`) and zero FOUC.
-- **Phase 3 & 4 — Bilingual Redesign & Static Localized Routes:**
-  - Created `locales/en.json` and `locales/km.json` with complete, natural English and Cambodian Khmer translations.
-  - Created `scripts/build-pages.mjs` generating **34 crawlable static HTML pages** (`/`, `/en/`, `/km/`, `/en/tools/`, `/km/tools/`, `/en/tools/cv-builder/`, `/km/tools/cv-builder/`, `/en/guides/`, `/km/guides/`, 6 original guides × 2 languages, 6 company/legal pages × 2 languages, and `/404.html`).
-  - Replaced letter badges (`CV`, `CL`, `IN`, `PF`) with semantic Lucide-style inline SVG icons; removed unnecessary live tool counter pill from header; moved upcoming tools into a compact non-deceptive roadmap section.
-  - Added in-place bilingual UI switcher (`EN | ខ្មែរ`) to Executive CV Studio (`tools/cv-studio/js/i18n.js`) without altering or losing user CV data.
-- **Phase 5, 6 & 7 — AdSense Readiness, SEO, Accessibility & Cloudflare Config:**
-  - Added `shared/adsense.js` (`ADS_ENABLED = false`, strict Khmer exclusion, CV editor/export/404 exclusion, consent hook).
-  - Generated `sitemap.xml` (with `hreflang` alternates), `robots.txt`, `_headers`, `_redirects`, `assets/favicon.svg`, `assets/og-cover.svg`, and `assets/og-cover.png`.
+## Current Status
+**Branch:** `feature/protools-v2-migration`  
+**Phase:** All 12 migration phases completed and verified locally (not pushed or deployed).
 
-## 2. Preserved Existing Functionality
-- All 10 Executive CV Studio templates (`modern-corporate`, `minimalist-ats`, `software-engineer`, `executive-professional`, `elegant-two-column`, `harvard-classic`, `swiss-clean-grid`, `navy-sidebar`, `right-sidebar`, `nordic-timeline`)
-- English & Khmer Unicode font presets and 5 color presets + custom color picker
-- Auto-pagination A4 preview (`210 × 297 mm`), Print A4, PDF export (`html2canvas` + `jsPDF`), and native Microsoft Word (`.docx`) export
-- Local storage keys (`executive_cv_studio_data_v2`, `executive_cv_studio_manual_snapshot_v2`), JSON backup/import, and photo upload/remove/restore
+## Completed Phases
+- [x] **Phase 0:** Audited V1, tagged `checkpoint/v1-before-astro-migration`, branched `feature/protools-v2-migration`, documented `MIGRATION_PLAN.md`.
+- [x] **Phase 1:** Scaffolded Astro 7 (`output: 'static'`), React 19, TypeScript strict, Tailwind CSS v4, Lucide React, Zustand, React Hook Form, Zod, Dexie.js, Vitest, Playwright, ESLint, Prettier.
+- [x] **Phase 2:** Implemented Light/Dark/System semantic design system (`src/styles/`) with zero FOUC and WCAG 2.2 AA focus states.
+- [x] **Phase 3:** Redesigned bilingual homepage, tools directory, interactive Hero CV template preview, 4-column footer, mobile drawer, and FAQ accordion.
+- [x] **Phase 4:** Built complete English & Khmer i18n (`src/i18n/en.json`, `src/i18n/km.json`) and localized static routes (`/en/*`, `/km/*`).
+- [x] **Phase 5 & 6:** Migrated Executive CV Studio to React + TS + Zustand + React Hook Form + Zod + Dexie IndexedDB with non-destructive V1 `localStorage` migration, all 10 templates, A4 auto-pagination, Print A4, lazy-loaded PDF & `.docx` exports, and in-place EN/KM UI switching.
+- [x] **Phase 7:** Implemented strict AdSense readiness (`src/config/advertising.ts`, `AdSlot.tsx`, `ADS_ENABLED = false`).
+- [x] **Phase 8:** Authored 8 original bilingual educational guides + About, Contact, Privacy, Terms, Cookie, Disclaimer pages + `SEOHead.astro` + `@astrojs/sitemap` + `404.astro`.
+- [x] **Phase 9 & 10:** Verified `astro check` (0 errors), `eslint` (0 errors), Vitest (10/10), `astro build` (38 pages in 949ms), and Playwright E2E (4/4 suites across 9 viewports 320–1920px, EN/KM, Light/Dark, V1 migration, PDF & DOCX exports).
+- [x] **Phase 11 & 12:** Added `.env.example`, `.nvmrc`, `public/_headers`, `public/_redirects`, `DEPLOYMENT_KHMER.md`, and complete handover docs.
 
-## 3. Actual Automated Verification Results (Headless Chrome CDP)
-- **Static HTML & Link Crawl:** 35 HTML pages checked → **0 broken internal links**, **0 SEO metadata issues**
-- **Responsive Overflow Test (18 combinations — `320, 375, 390, 430, 768, 1024, 1280, 1440, 1920px` × `EN` & `KM`):** **0 horizontal overflows**
-- **Browser Console Errors:** **0**
-- **Failed Local HTTP Requests:** **0**
-- **Unintended Google AdSense Requests:** **0**
-- **Mobile Navigation Drawer (`390px`):** Open & close verified (`true`)
-- **Tools Directory Search & Filter:** Filter, empty state, and reset verified (`true`)
-- **AdSense Eligibility Gate (`window.ProToolsAds.checkEligibility()`):**
-  - `/en/`: `eligible: false` (`adsOptIn: true`; blocked by `feature_flag_disabled`, `missing_client_id`, `non_production_environment`, `consent_not_granted`)
-  - `/km/`: `eligible: false` (`adsOptIn: false`; explicitly blocked by `unsupported_language_km`)
-  - `/tools/cv-studio/`: `eligible: false` (`adsOptIn: false`; explicitly blocked by `forbidden_page_type_cv-editor`)
-- **Executive CV Studio Live Verification:**
-  - All `10` templates rendered cleanly (`templatesOk: true`, initial `2` A4 sheets)
-  - Switching UI language `EN → KM` translated studio controls (`"ទាញយក PDF"`) while preserving user-entered CV text (`cvDataPreserved: true`)
-  - Native Word export generated `Test_Candidate_Preserved_CV_modern_corporate.docx`
-  - PDF export generated `Test_Candidate_Preserved_CV_modern_corporate.pdf`
-
-## 4. Known Limitations & Remaining User Tasks
-- **Fonts:** Web fonts (`Inter`, `Kantumruy Pro`, `Noto Sans Khmer`) load from Google Fonts with graceful system fallbacks; self-hosted WOFF2 files can be dropped into `assets/fonts/` later if fully offline custom webfonts are desired.
-- **Lighthouse CLI Audit:** Live Lighthouse scores should be measured against the deployed HTTPS Cloudflare Pages URL once published (local HTTP without production gzip/HTTP2 does not reflect live CDN Core Web Vitals).
-- **Remaining Owner Inputs:**
-  1. Set final domain in `scripts/build-pages.mjs` (`SITE_ORIGIN`) and rebuild once your Cloudflare Pages URL or custom domain is known.
-  2. Paste real GA4 Measurement ID in `shared/analytics.js`.
-  3. Add real contact email / support channel in `content/pages.mjs`.
-  4. Push to GitHub and connect Cloudflare Pages when ready (not pushed automatically).
+## Remaining User-Controlled Tasks
+- [ ] Review V2.0 locally (`npm run dev` or `npm run preview`).
+- [ ] Fill in verified contact details in `src/content/pages.ts`.
+- [ ] Merge `feature/protools-v2-migration` to `main`, push to GitHub, and connect Cloudflare Pages following `DEPLOYMENT_KHMER.md`.
+- [ ] Run live Lighthouse & Core Web Vitals checks against the deployed HTTPS domain.

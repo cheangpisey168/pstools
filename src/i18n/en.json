@@ -1,0 +1,248 @@
+{
+  "site": {
+    "name": "ProTools Studio",
+    "tagline": "Free Online Document & Productivity Tools",
+    "description": "Create your CV and prepare professional documents directly in your browser, in English or Khmer.",
+    "skipToContent": "Skip to main content",
+    "copyright": "ProTools Studio. All rights reserved."
+  },
+  "nav": {
+    "home": "Home",
+    "tools": "Tools",
+    "guides": "Guides",
+    "about": "About",
+    "createCv": "Create CV",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "languageLabel": "Select language",
+    "themeLabel": "Select theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System"
+  },
+  "hero": {
+    "eyebrow": "Browser-Based Productivity Platform",
+    "title": "Create professional documents with ease.",
+    "description": "Create your CV and prepare professional documents directly in your browser, in English or Khmer—free with no account required.",
+    "primaryCta": "Create My CV",
+    "secondaryCta": "Explore Tools",
+    "highlights": [
+      "Free to use with no registration",
+      "English & Khmer Unicode ready",
+      "Saved privately in your browser"
+    ],
+    "previewTitle": "Executive CV Studio — A4 Live Preview",
+    "previewBadge": "A4 (210 × 297 mm) • PDF & Word (.docx)"
+  },
+  "featured": {
+    "eyebrow": "Available Now",
+    "heading": "Featured Productivity Tool",
+    "status": "Available Free",
+    "openCta": "Open Executive CV Studio",
+    "learnMore": "View All Tools",
+    "languagesLabel": "Supported languages: English & Khmer"
+  },
+  "tools": {
+    "cvBuilder": {
+      "name": "Executive CV Studio",
+      "description": "Build polished A4 resumes in English or Khmer Unicode with 10 executive and ATS-friendly templates, live auto-pagination, Print A4, high-resolution PDF export, and editable Microsoft Word (.docx) export."
+    },
+    "directoryTitle": "All Productivity Tools",
+    "directoryDesc": "Browser-based document tools designed for clean formatting, bilingual typography, and private local processing.",
+    "availableHeading": "Available Tools",
+    "openTool": "Open Tool"
+  },
+  "upcoming": {
+    "eyebrow": "Roadmap",
+    "heading": "Coming Soon",
+    "description": "Additional browser-based tools currently planned for future releases. Each tool launches only once formatting, privacy, and exports are fully verified.",
+    "badge": "Planned",
+    "coverLetter": {
+      "name": "Cover Letter Builder",
+      "description": "Write structured cover letters matched to your CV template with clean A4 PDF and Word export."
+    },
+    "invoiceMaker": {
+      "name": "Invoice & Quotation Maker",
+      "description": "Generate multi-currency USD and KHR invoices, quotations, and receipts locally in your browser."
+    },
+    "pdfTools": {
+      "name": "PDF & Image Tools",
+      "description": "Fast, private browser utilities for everyday PDF and image preparation without uploading files."
+    }
+  },
+  "howItWorks": {
+    "eyebrow": "Simple Workflow",
+    "heading": "Three steps from draft to finished document",
+    "description": "Start right away on desktop or mobile—no software installation or sign-up required.",
+    "steps": [
+      {
+        "title": "Choose a template.",
+        "description": "Select from 10 clean corporate, technical, executive, or ATS-friendly A4 layouts."
+      },
+      {
+        "title": "Enter your information.",
+        "description": "Edit your profile, experience, skills, and education live in English or Khmer."
+      },
+      {
+        "title": "Download your document.",
+        "description": "Export a crisp A4 PDF, an editable Word (.docx) file, or print directly from your browser."
+      }
+    ]
+  },
+  "benefits": {
+    "eyebrow": "Why ProTools Studio",
+    "heading": "Built for clarity, speed, and privacy",
+    "description": "Practical document tools engineered around verified browser capabilities.",
+    "items": [
+      {
+        "title": "Free to use",
+        "description": "Access Executive CV Studio and all educational guides without subscriptions or paywalls."
+      },
+      {
+        "title": "No registration required",
+        "description": "Start working immediately and manage multiple local drafts with JSON backup anytime."
+      },
+      {
+        "title": "Browser-based processing",
+        "description": "Your CV content, photos, and PDF/Word exports stay locally on your own device."
+      },
+      {
+        "title": "Khmer Unicode support",
+        "description": "Balanced Kantumruy Pro and Noto Sans Khmer typography prevents clipped vowels or broken clusters."
+      },
+      {
+        "title": "Responsive experience",
+        "description": "Clean editing and live A4 preview layouts across desktops, tablets, and mobile phones."
+      },
+      {
+        "title": "Editable Word & A4 PDF",
+        "description": "Export multi-page A4 PDFs, print-ready vector PDFs, or editable .docx files in one click."
+      }
+    ]
+  },
+  "guides": {
+    "eyebrow": "Educational Guides",
+    "heading": "Practical CV & Document Guides",
+    "description": "Original, example-driven guides covering CV writing, Khmer Unicode formatting, first-job resumes, templates, and export formats.",
+    "viewAll": "View All Guides",
+    "readGuide": "Read guide",
+    "relatedHeading": "More Guides",
+    "ctaTitle": "Put these tips into practice",
+    "ctaDesc": "Open Executive CV Studio free in your browser with live A4 preview and PDF/Word export."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "heading": "Frequently asked questions",
+    "description": "Straightforward answers about pricing, data storage, Khmer Unicode, and exports.",
+    "items": [
+      {
+        "q": "Is ProTools Studio free to use?",
+        "a": "Yes. Executive CV Studio and all educational guides are free to use without mandatory registration or paid plans."
+      },
+      {
+        "q": "Where is my CV saved? Can I lose it if I clear my browser?",
+        "a": "Your CV drafts are stored locally inside your browser using IndexedDB (with automatic migration from earlier localStorage drafts). Because data is stored on your device and not uploaded to an external server, clearing browser site data or switching devices removes local drafts—use Export JSON regularly to keep a portable backup."
+      },
+      {
+        "q": "Does Executive CV Studio support Khmer Unicode?",
+        "a": "Yes. Both the application interface and CV templates support English and Khmer Unicode with Kantumruy Pro, Noto Sans Khmer, Noto Serif Khmer, and Battambang font pairings."
+      },
+      {
+        "q": "Does switching the website language translate my CV text?",
+        "a": "No. Switching between English and Khmer changes only the menus, labels, and buttons—your CV text, unsaved edits, and chosen template remain completely preserved."
+      },
+      {
+        "q": "Can I export both PDF and editable Microsoft Word (.docx)?",
+        "a": "Yes. You can export high-resolution multi-page A4 PDFs, editable Microsoft Word (.docx) documents, or use Print A4 to save selectable vector text PDFs for ATS portals."
+      },
+      {
+        "q": "Does it work on mobile devices?",
+        "a": "Yes. The website and Executive CV Studio adapt cleanly to mobile screens, including dedicated Edit and Live Preview tabs."
+      }
+    ]
+  },
+  "footer": {
+    "product": "Product",
+    "resources": "Resources",
+    "company": "Company",
+    "legal": "Legal",
+    "allTools": "Available Tools",
+    "cvBuilder": "CV Builder",
+    "guides": "Guides",
+    "faq": "FAQ",
+    "about": "About Us",
+    "contact": "Contact Us",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "cookies": "Cookie Policy",
+    "disclaimer": "Disclaimer"
+  },
+  "cv": {
+    "backToTools": "Tools",
+    "title": "Executive CV Studio",
+    "savedLocal": "Saved in browser",
+    "saving": "Saving…",
+    "storageNotice": "Drafts are saved locally in IndexedDB on this device. Export JSON to back up or transfer between devices.",
+    "drafts": "Drafts",
+    "newDraft": "New Draft",
+    "duplicateDraft": "Duplicate",
+    "deleteDraft": "Delete",
+    "saveSnapshot": "Save",
+    "printA4": "Print A4",
+    "exportPdf": "Export PDF",
+    "exportDocx": "Export Word (.docx)",
+    "exportingPdf": "Generating PDF…",
+    "exportingDocx": "Generating Word…",
+    "tabProfile": "Profile",
+    "tabSections": "Sections",
+    "tabDesign": "Design",
+    "mobileEdit": "Edit CV",
+    "mobilePreview": "Live Preview",
+    "atsReady": "ATS-Ready Text",
+    "fit": "Fit",
+    "pageLabel": "Page",
+    "pagesLabel": "Pages",
+    "personalHeading": "Personal & Contact Information",
+    "photoHeading": "Profile Photo",
+    "uploadPhoto": "Upload Photo",
+    "restorePhoto": "Default",
+    "removePhoto": "Remove",
+    "showPhoto": "Show Photo",
+    "fullName": "Full Name (English or Khmer)",
+    "jobTitle": "Target Job Title",
+    "phone": "Phone Number",
+    "email": "Email Address",
+    "location": "Location",
+    "linkedin": "LinkedIn Handle",
+    "github": "GitHub Handle",
+    "website": "Portfolio / Website",
+    "summary": "Professional Profile / Summary",
+    "experience": "Work Experience",
+    "technicalSkills": "Technical Skills",
+    "professionalSkills": "Professional Skills",
+    "projects": "Projects & Key Achievements",
+    "education": "Education",
+    "certifications": "Certifications & Training",
+    "languages": "Languages",
+    "references": "References",
+    "addCustomSection": "+ Add Custom Section",
+    "addItem": "+ Add Entry",
+    "remove": "Remove",
+    "templateHeading": "CV Template (10 Layouts)",
+    "colorHeading": "Accent Color",
+    "typographyHeading": "Typography & Spacing",
+    "fontPreset": "Font Pairing (English + Khmer)",
+    "fontSize": "Font Size",
+    "lineHeight": "Line Height",
+    "pageMargin": "Page Margin",
+    "backupHeading": "Local Drafts & Backup",
+    "exportJson": "Export JSON",
+    "importJson": "Import JSON",
+    "resetDefault": "Reset Sample CV",
+    "clearAllLocal": "Clear Local Data",
+    "confirmReset": "Reset the active CV back to the default sample profile?",
+    "confirmClearAll": "Delete all locally saved CV drafts from this browser? Export JSON first if you want to keep a copy.",
+    "validationEmail": "Please enter a valid email address.",
+    "validationRequired": "This field is required."
+  }
+}

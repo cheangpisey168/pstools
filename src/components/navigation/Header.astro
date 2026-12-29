@@ -1,0 +1,168 @@
+---
+import type { Locale } from '@/config/site';
+import { getMainNav } from '@/config/navigation';
+import { getDictionary } from '@/i18n';
+import { ThemeSwitcher } from './ThemeSwitcher';
+import { MobileNav } from './MobileNav';
+
+export interface Props {
+  lang: Locale;
+  activeNav?: 'home' | 'tools' | 'guides' | 'about' | '';
+  enPath: string;
+  kmPath: string;
+}
+
+const { lang, activeNav = '', enPath, kmPath } = Astro.props;
+const dict = getDictionary(lang);
+const navItems = getMainNav(lang).map((item) => ({
+  key: item.key,
+  label: dict.nav[item.key],
+  href: item.href,
+  active: activeNav === item.key
+}));
+const createCvHref = `/${lang}/tools/cv-builder/`;
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-md no-print"
+  role="banner"
+>
+  <div class="pt-container">
+    <div class="flex min-h-[68px] items-center justify-between gap-4">
+      <!-- Left: Original SVG Logo + Brand Name -->
+      <a
+        href={`/${lang}/`}
+        class="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 text-[var(--heading)] no-underline"
+      >
+        <svg
+          class="h-8 w-8 shrink-0"
+          viewBox="0 0 36 36"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <rect width="36" height="36" rx="10" fill="var(--primary)"></rect>
+          <rect
+            x="9"
+            y="8"
+            width="14"
+            height="18"
+            rx="3"
+            stroke="var(--on-primary)"
+            stroke-width="2.2"></rect>
+          <path
+            d="M13 14h6M13 18h6M13 22h4"
+            stroke="var(--on-primary)"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+          <circle cx="25" cy="24" r="5" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"
+          ></circle>
+          <path
+            d="M23.3 24l1.1 1.2 2.4-2.5"
+            stroke="var(--primary)"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+        <span class="text-[17px] font-bold tracking-tight text-[var(--heading)]">
+          ProTools Studio
+        </span>
+      </a>
+
+      <!-- Center: Desktop Navigation -->
+      <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={item.active ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-[14.5px] font-medium transition-colors',
+                item.active
+                  ? 'bg-[var(--primary-soft)] text-[var(--primary)] font-semibold'
+                  : 'text-[var(--body)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)]'
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <!-- Right: Language Switcher, Theme Switcher, Create CV CTA -->
+      <div class="flex shrink-0 items-center gap-2">
+        <div
+          role="group"
+          aria-label={dict.nav.languageLabel}
+          class="hidden items-center gap-0.5 rounded-[10px] border border-[var(--border)] bg-[var(--surface-elevated)] p-1 md:inline-flex"
+        >
+          <a
+            href={enPath}
+            lang="en"
+            aria-current={lang === 'en' ? 'true' : undefined}
+            class:list={[
+              'inline-flex min-h-[34px] items-center rounded-md px-2.5 text-[13.5px] font-semibold transition-colors',
+              lang === 'en'
+                ? 'bg-[var(--surface)] text-[var(--heading)] shadow-xs'
+                : 'text-[var(--body)] hover:text-[var(--heading)]'
+            ]}
+          >
+            English
+          </a>
+          <a
+            href={kmPath}
+            lang="km"
+            aria-current={lang === 'km' ? 'true' : undefined}
+            class:list={[
+              'inline-flex min-h-[34px] items-center rounded-md px-2.5 text-[13.5px] font-semibold transition-colors',
+              lang === 'km'
+                ? 'bg-[var(--surface)] text-[var(--heading)] shadow-xs'
+                : 'text-[var(--body)] hover:text-[var(--heading)]'
+            ]}
+            style="font-family: var(--font-kh-body);"
+          >
+            ខ្មែរ
+          </a>
+        </div>
+
+        <div class="hidden md:block">
+          <ThemeSwitcher
+            client:load
+            labels={{
+              label: dict.nav.themeLabel,
+              light: dict.nav.themeLight,
+              dark: dict.nav.themeDark,
+              system: dict.nav.themeSystem
+            }}
+          />
+        </div>
+
+        <a
+          href={createCvHref}
+          class="hidden min-h-[42px] items-center justify-center rounded-[10px] bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--on-primary)] shadow-xs transition-colors hover:bg-[var(--primary-hover)] lg:inline-flex"
+        >
+          {dict.nav.createCv}
+        </a>
+
+        <MobileNav
+          client:load
+          lang={lang}
+          items={navItems}
+          enPath={enPath}
+          kmPath={kmPath}
+          createCvHref={createCvHref}
+          labels={{
+            openMenu: dict.nav.openMenu,
+            closeMenu: dict.nav.closeMenu,
+            createCv: dict.nav.createCv,
+            languageLabel: dict.nav.languageLabel,
+            themeLabel: dict.nav.themeLabel,
+            themeLight: dict.nav.themeLight,
+            themeDark: dict.nav.themeDark,
+            themeSystem: dict.nav.themeSystem
+          }}
+        />
+      </div>
+    </div>
+  </div>
+</header>

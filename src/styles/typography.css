@@ -1,0 +1,62 @@
+/* ==========================================================================
+   ProTools Studio V2.0 — English & Khmer Unicode Typography Rules
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-kh-heading: 'Kantumruy Pro', 'Noto Sans Khmer', sans-serif;
+  --font-kh-body: 'Noto Sans Khmer', 'Kantumruy Pro', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--body);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+/* Strict Khmer Unicode Rendering Rules */
+:root[lang='km'] body {
+  font-family: var(--font-kh-body);
+  font-size: 16.5px;
+  line-height: 1.9;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+:root[lang='km'] h1,
+:root[lang='km'] h2,
+:root[lang='km'] h3,
+:root[lang='km'] h4 {
+  font-family: var(--font-kh-heading);
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1.5;
+}
+
+:root[lang='km'] button,
+:root[lang='km'] a,
+:root[lang='km'] span,
+:root[lang='km'] p,
+:root[lang='km'] li {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[lang='km'] p,
+:root[lang='km'] li {
+  line-height: 1.9;
+  text-align: left;
+}

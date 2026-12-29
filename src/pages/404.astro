@@ -1,0 +1,48 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+---
+
+<MainLayout
+  lang="en"
+  title="Page Not Found (404) — ProTools Studio"
+  description="The page you requested could not be found on ProTools Studio."
+  canonicalPath="/404.html"
+  enPath="/en/"
+  kmPath="/km/"
+  pageType="404"
+  noindex={true}
+>
+  <section class="py-24">
+    <div class="pt-container max-w-[620px] text-center">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-[var(--primary)]">404</p>
+      <h1 class="mb-4 text-3xl font-bold text-[var(--heading)] sm:text-4xl">
+        Page not found / រកមិនឃើញទំព័រនេះទេ
+      </h1>
+      <p class="mb-8 text-base text-[var(--body)]">
+        The page you requested does not exist or may have moved. Return to the homepage or launch
+        Executive CV Studio directly.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a
+          href="/en/"
+          class="inline-flex min-h-[44px] items-center rounded-[10px] bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-[var(--on-primary)] hover:bg-[var(--primary-hover)]"
+        >
+          Go to Home (English)
+        </a>
+        <a
+          href="/km/"
+          lang="km"
+          class="inline-flex min-h-[44px] items-center rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--heading)] hover:bg-[var(--surface-elevated)]"
+        >
+          ទៅទំព័រដើម (ខ្មែរ)
+        </a>
+        <a
+          href="/en/tools/cv-builder/"
+          class="inline-flex min-h-[44px] items-center rounded-[10px] px-4 py-2.5 text-sm font-semibold text-[var(--primary)] hover:bg-[var(--primary-soft)]"
+        >
+          Open Executive CV Studio
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

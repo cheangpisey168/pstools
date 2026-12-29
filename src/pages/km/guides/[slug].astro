@@ -1,0 +1,71 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { GUIDES, type GuideEntry } from '@/content/guides/data';
+import { getDictionary } from '@/i18n';
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide }
+  }));
+}
+
+interface Props {
+  guide: GuideEntry;
+}
+
+const { guide } = Astro.props;
+const lang = 'km' as const;
+const dict = getDictionary(lang);
+const content = guide[lang];
+const related = GUIDES.filter((g) => g.slug !== guide.slug)
+  .slice(0, 5)
+  .map((g) => ({ title: g[lang].title, href: `/${lang}/guides/${g.slug}/` }));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: content.title,
+  description: content.description,
+  inLanguage: lang,
+  publisher: { '@type': 'Organization', name: 'ProTools Studio' }
+};
+---
+
+<ArticleLayout
+  lang={lang}
+  title={content.title}
+  description={content.description}
+  canonicalPath={`/${lang}/guides/${guide.slug}/`}
+  enPath={`/en/guides/${guide.slug}/`}
+  kmPath={`/km/guides/${guide.slug}/`}
+  breadcrumbParent={{ label: dict.nav.guides, href: `/${lang}/guides/` }}
+  breadcrumbCurrent={guide.category[lang]}
+  activeNav="guides"
+  pageType="guide"
+  jsonLd={jsonLd}
+  relatedLinks={related}
+>
+  {
+    content.sections.map((sec) => (
+      <section class="space-y-3">
+        <h2 class="pt-2 text-2xl font-bold text-[var(--heading)]">{sec.heading}</h2>
+        {sec.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+        {sec.bullets && (
+          <ul class="list-disc space-y-2 pl-6">
+            {sec.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))
+  }
+
+  <div class="rounded-xl border border-[var(--primary-border)] bg-[var(--primary-soft)] p-5 text-[var(--heading)]">
+    <strong class="mb-1.5 block font-bold">{content.callout.title}</strong>
+    <p class="text-[var(--body)]">{content.callout.text}</p>
+  </div>
+</ArticleLayout>

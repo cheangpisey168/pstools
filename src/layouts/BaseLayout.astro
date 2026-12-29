@@ -1,0 +1,105 @@
+---
+import '@/styles/global.css';
+import SEOHead from '@/components/shared/SEOHead.astro';
+import type { Locale } from '@/config/site';
+import { ADS_ENABLED, evaluateAdEligibility, type PageType } from '@/config/advertising';
+
+export interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  enPath?: string;
+  kmPath?: string;
+  pageType: PageType;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  bodyClass?: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  canonicalPath,
+  enPath = '/en/',
+  kmPath = '/km/',
+  pageType,
+  ogType = 'website',
+  noindex = false,
+  jsonLd,
+  bodyClass = ''
+} = Astro.props;
+
+// Server-side policy evaluation (guarantees Khmer and forbidden pages never opt into ads)
+const staticAdCheck = evaluateAdEligibility({
+  adsEnabled: ADS_ENABLED,
+  language: lang,
+  pageType,
+  hasOriginalContent: true,
+  hasUserConsent: false
+});
+const pageAllowsAds =
+  lang === 'en' &&
+  !staticAdCheck.reasons.some((r) => r.startsWith('forbidden_page_type') || r.startsWith('non_editorial'));
+---
+
+<!doctype html>
+<html
+  lang={lang}
+  data-theme="light"
+  data-page-type={pageType}
+  data-ads-eligible={pageAllowsAds ? 'true' : 'false'}
+>
+  <head>
+    <!-- Synchronous pre-paint theme script: Light default + Dark + System with zero FOUC -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        let mode = 'light';
+        try {
+          const saved = localStorage.getItem('protools_theme_mode');
+          if (saved === 'light' || saved === 'dark' || saved === 'system') {
+            mode = saved;
+          } else {
+            const legacy = localStorage.getItem('executive_cv_studio_theme');
+            if (legacy === 'light' || legacy === 'dark') mode = legacy;
+          }
+        } catch {
+          // Storage unavailable
+        }
+        const resolved =
+          mode === 'system'
+            ? window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : mode;
+        root.dataset.themeMode = mode;
+        root.dataset.theme = resolved;
+        root.classList.toggle('dark', resolved === 'dark');
+        try {
+          localStorage.setItem('protools_lang', root.getAttribute('lang') || 'en');
+        } catch {
+          // Storage unavailable
+        }
+      })();
+    </script>
+
+    <SEOHead
+      lang={lang}
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      enPath={enPath}
+      kmPath={kmPath}
+      ogType={ogType}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
+    <slot name="head" />
+  </head>
+  <body class:list={['flex min-h-screen flex-col', bodyClass]}>
+    <slot />
+  </body>
+</html>

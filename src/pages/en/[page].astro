@@ -1,0 +1,43 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { STATIC_PAGES, type StaticPageEntry } from '@/content/pages';
+
+export function getStaticPaths() {
+  return Object.values(STATIC_PAGES).map((entry) => ({
+    params: { page: entry.slug },
+    props: { entry }
+  }));
+}
+
+interface Props {
+  entry: StaticPageEntry;
+}
+
+const { entry } = Astro.props;
+const lang = 'en' as const;
+const content = entry[lang];
+---
+
+<ArticleLayout
+  lang={lang}
+  title={content.title}
+  description={content.description}
+  canonicalPath={`/${lang}/${entry.slug}/`}
+  enPath={`/en/${entry.slug}/`}
+  kmPath={`/km/${entry.slug}/`}
+  breadcrumbCurrent={content.title}
+  activeNav={entry.slug === 'about' ? 'about' : ''}
+  pageType={entry.pageType}
+  ogType="website"
+>
+  {
+    content.sections.map((sec) => (
+      <section class="space-y-3">
+        <h2 class="pt-2 text-2xl font-bold text-[var(--heading)]">{sec.heading}</h2>
+        {sec.paragraphs.map((p) => (
+          <p class="leading-relaxed">{p}</p>
+        ))}
+      </section>
+    ))
+  }
+</ArticleLayout>

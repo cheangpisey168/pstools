@@ -1,0 +1,45 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '@/components/navigation/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import type { Locale } from '@/config/site';
+import type { PageType } from '@/config/advertising';
+import { getDictionary } from '@/i18n';
+
+export interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  enPath: string;
+  kmPath: string;
+  activeNav?: 'home' | 'tools' | 'guides' | 'about' | '';
+  pageType: PageType;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const props = Astro.props;
+const dict = getDictionary(props.lang);
+---
+
+<BaseLayout
+  lang={props.lang}
+  title={props.title}
+  description={props.description}
+  canonicalPath={props.canonicalPath}
+  enPath={props.enPath}
+  kmPath={props.kmPath}
+  pageType={props.pageType}
+  ogType={props.ogType}
+  noindex={props.noindex}
+  jsonLd={props.jsonLd}
+>
+  <a class="skip-link" href="#main-content">{dict.site.skipToContent}</a>
+  <Header lang={props.lang} activeNav={props.activeNav} enPath={props.enPath} kmPath={props.kmPath} />
+  <main id="main-content" class="flex-1">
+    <slot />
+  </main>
+  <Footer lang={props.lang} enPath={props.enPath} kmPath={props.kmPath} />
+</BaseLayout>

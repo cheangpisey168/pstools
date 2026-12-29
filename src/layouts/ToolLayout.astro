@@ -1,0 +1,31 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { Locale } from '@/config/site';
+
+export interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  enPath: string;
+  kmPath: string;
+  noindex?: boolean;
+}
+
+const props = Astro.props;
+---
+
+<BaseLayout
+  lang={props.lang}
+  title={props.title}
+  description={props.description}
+  canonicalPath={props.canonicalPath}
+  enPath={props.enPath}
+  kmPath={props.kmPath}
+  pageType="cv-editor"
+  noindex={props.noindex}
+  bodyClass="h-screen overflow-hidden"
+>
+  <slot name="head" slot="head" />
+  <slot />
+</BaseLayout>

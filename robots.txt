@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /_private_backup/
-Disallow: /tools/cv-studio/
-
-Sitemap: https://protools-studio.pages.dev/sitemap.xml
