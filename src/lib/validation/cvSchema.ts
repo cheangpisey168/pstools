@@ -2,6 +2,9 @@ import { z } from 'zod';
 import type { CvData } from '@/features/cv-builder/types/cv';
 import { createDefaultCvData } from '@/features/cv-builder/utils/defaultData';
 
+// Avoid Zod v4's Function('') JIT probe so strict CSP (without 'unsafe-eval') never logs violations.
+z.config({ jitless: true });
+
 export const personalFormSchema = z.object({
   fullName: z.string().trim().min(1, 'Full name is required'),
   jobTitle: z.string().trim(),
