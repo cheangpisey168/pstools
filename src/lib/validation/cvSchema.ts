@@ -42,6 +42,10 @@ const looseCvDataSchema = z.object({
       template: templateIdSchema.optional(),
       themeColor: z.string().optional(),
       fontPreset: z.string().optional(),
+      customFont: z.object({
+        family: z.string().trim().min(1).max(128),
+        source: z.string().max(7000000).regex(/^data:font\/(ttf|otf);base64,[A-Za-z0-9+/]+=*$/)
+      }).optional(),
       fontSize: z.number().min(7.5).max(12).optional(),
       lineHeight: z.number().min(1.15).max(2.0).optional(),
       pageMargin: z.number().min(8).max(22).optional(),

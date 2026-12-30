@@ -1,51 +1,29 @@
-# DEPLOYMENT.md — Free GitHub + Cloudflare Pages Setup
+# Publish ProTools Studio with Cloudflare Pages
 
-ProTools Studio is a pure static site requiring **$0 hosting**, no backend server, no paid APIs, and no remote build dependencies.
+The Astro build is static. A free pages.dev address requires no custom domain, server or database. Free plan limits and pricing can change. Check the [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) before launch.
 
-## 1. Detected Framework & Cloudflare Pages Settings
+## Connect GitHub once
+
+1. Put the reviewed site source on the production branch of a GitHub repository. This redesign was developed on `feature/protools-v2-migration`. Confirm that the production branch contains the new files before selecting it. Keep backups, personal data and local environment files out of Git.
+2. In Cloudflare Workers & Pages create a Pages project with [Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/). Give the Cloudflare GitHub app access to the selected repository.
+3. Apply the settings below, then select Save and Deploy.
 
 | Setting | Value |
-|---|---|
-| Framework preset | `None` (Static HTML/CSS/JS) |
-| Production branch | `main` |
-| Build command | *(leave empty)* |
-| Build output directory | `/` |
-| Required Node.js version | Only needed locally (`Node 20+`) if running `node scripts/build-pages.mjs` |
-| Required environment variables | None |
+| --- | --- |
+| Production branch | `main` after merging the reviewed changes |
+| Framework | Astro |
+| Root directory | Repository root |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node version | `24` from .nvmrc |
+| Automatic production deployments | Enabled |
 
-## 2. Included Cloudflare Configuration Files
-- `_headers` — Security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), static asset caching, and `X-Robots-Tag: noindex, nofollow` on `/tools/cv-studio/*`.
-- `_redirects` — Clean `301` redirects from legacy unlocalized paths (`/guides`, `/about`, `/privacy-policy`, etc.) to `/en/*`.
-- `404.html` — Custom bilingual 404 page served automatically by Cloudflare Pages.
+Publish only the generated `dist` directory. Cloudflare copies the redirect rules, headers and 404 page from the build. No GitHub Actions workflow or Cloudflare API token is needed for this integration.
 
-## 3. Recommended Git Branch Workflow
-- `main` → Production deployment (`https://<project>.pages.dev` or custom domain)
-- `develop` → Preview deployment (`https://develop.<project>.pages.dev`)
-- `feature/*` → Automatic per-branch preview URLs (note: `shared/adsense.js` automatically disables ads on preview subdomains)
+The build derives its canonical site address from `CF_PAGES_URL`. For a custom domain set `PUBLIC_SITE_URL` to the full production origin and rebuild. Set `PUBLIC_CONTACT_EMAIL` only to an address intended for public display. Never put secrets in PUBLIC_ variables.
 
-## 4. Step-by-Step Deployment Instructions (Manual Approval Required)
-1. **Review local changes & add your GA4 ID (optional):**
-   - Paste your GA4 Measurement ID (`G-XXXXXXXXXX`) in `shared/analytics.js`.
-   - Optionally update contact info in `content/pages.mjs` and re-run `node scripts/build-pages.mjs`.
-2. **Create a GitHub repository** (Public or Private — Cloudflare Pages deploys both on the free tier) at `https://github.com/new`.
-3. **Connect and push from `D:\1.My Future\CV`:**
-   ```powershell
-   git remote add origin https://github.com/<YOUR-USERNAME>/<YOUR-REPO>.git
-   git push -u origin main
-   ```
-4. **Connect Cloudflare Pages:**
-   - Open `https://dash.cloudflare.com/` → **Workers & Pages → Create → Pages → Connect to Git**.
-   - Authorize GitHub and select your repository.
-   - Set **Production branch** = `main`, **Build command** = *(empty)*, **Build output directory** = `/`.
-   - Click **Save and Deploy**.
-5. **Post-Deploy Checks:**
-   - Open `https://<your-project>.pages.dev/en/`, `/km/`, `/en/guides/`, and `/tools/cv-studio/`.
-   - Verify `https://<your-project>.pages.dev/sitemap.xml` and `/robots.txt` load cleanly.
-   - Submit `sitemap.xml` to Google Search Console once your final domain is live.
+## Validate
 
-## 5. Rollback Instructions
-- **In Cloudflare Pages:** Open **Deployments**, pick any previous successful build, and click **Rollback to this deployment**.
-- **In Git locally:**
-  ```powershell
-  git checkout checkpoint/pre-redesign
-  ```
+Check the English and Khmer homepages, tool search, guides, CV editor, sitemap-index.xml and 404 response on the published address. Check that canonical links use the production domain. Verify the next push to the production branch creates a successful deployment. Other branches can have separate preview URLs. To roll back, choose a prior successful production deployment in Pages and select Rollback.
+
+Advertising remains disabled. Review applicable platform and ad network terms separately before enabling monetization.

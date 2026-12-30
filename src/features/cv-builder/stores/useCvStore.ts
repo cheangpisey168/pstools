@@ -36,7 +36,7 @@ interface CvStoreState {
 
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 
-function scheduleSave(get: () => CvStoreState, set: (partial: Partial<CvStoreState>) => void) {
+function scheduleSave(get: () => CvStoreState, set: (partial: Partial<CvStoreState>) => void, delay = 280) {
   set({ saveState: 'saving' });
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
@@ -54,13 +54,13 @@ function scheduleSave(get: () => CvStoreState, set: (partial: Partial<CvStoreSta
     try {
       await persistDraft(updated);
       set({
-        saveState: 'saved',
-        drafts: state.drafts.map((d) => (d.id === updated.id ? updated : d))
+        ...(get().data === state.data ? { saveState: 'saved' as const } : {}),
+        drafts: get().drafts.map((d) => (d.id === updated.id ? updated : d))
       });
     } catch {
       set({ saveState: 'error' });
     }
-  }, 280);
+  }, delay);
 }
 
 export const useCvStore = create<CvStoreState>((set, get) => ({
@@ -85,9 +85,10 @@ export const useCvStore = create<CvStoreState>((set, get) => ({
   },
 
   updateData: (updater) => {
-    const next = updater(get().data);
+    const previous = get().data;
+    const next = updater(previous);
     set({ data: next });
-    scheduleSave(get, set);
+    scheduleSave(get, set, previous.settings.customFont === next.settings.customFont ? 280 : 0);
   },
 
   setTemplate: (templateId) => {

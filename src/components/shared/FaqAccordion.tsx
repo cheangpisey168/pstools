@@ -11,10 +11,10 @@ interface FaqAccordionProps {
 }
 
 export function FaqAccordion({ items }: FaqAccordionProps) {
-  const [openIndex, setOpenIndex] = React.useState<number | null>(0);
+  const [openIndex, setOpenIndex] = React.useState<number | null>(null);
 
   return (
-    <div className="mx-auto flex max-w-[820px] flex-col gap-3">
+    <div className="flex flex-col gap-3">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         const panelId = `pt-faq-panel-${idx}`;

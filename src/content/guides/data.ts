@@ -244,7 +244,7 @@ export const GUIDES: readonly GuideEntry[] = [
       ],
       callout: {
         title: 'Independent Interface Language',
-        text: 'Switching ProTools Studio between English and ខ្មែរ only changes menus and buttons—your CV text stays untouched.'
+        text: 'Switching PS Tools between English and ខ្មែរ only changes menus and buttons—your CV text stays untouched.'
       }
     },
     km: {
@@ -323,7 +323,7 @@ export const GUIDES: readonly GuideEntry[] = [
       ],
       callout: {
         title: 'Manage Multiple Tailored Drafts Locally',
-        text: 'In ProTools Studio V2, you can save multiple local CV drafts inside IndexedDB and export JSON backups anytime.'
+        text: 'In PS Tools V2, you can save multiple local CV drafts inside IndexedDB and export JSON backups anytime.'
       }
     },
     km: {
@@ -360,7 +360,7 @@ export const GUIDES: readonly GuideEntry[] = [
       ],
       callout: {
         title: 'រក្សាទុកសេចក្តីព្រាងច្រើនក្នុងឧបករណ៍',
-        text: 'ProTools Studio V2 អាចរក្សាទុកសេចក្តីព្រាង CV ច្រើនតាម IndexedDB និងទាញយក JSON បម្រុងទុកបានគ្រប់ពេល។'
+        text: 'PS Tools V2 អាចរក្សាទុកសេចក្តីព្រាង CV ច្រើនតាម IndexedDB និងទាញយក JSON បម្រុងទុកបានគ្រប់ពេល។'
       }
     }
   },

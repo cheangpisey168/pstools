@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <rect width="1200" height="630" fill="#F8FAFC"/>
   <rect x="56" y="56" width="1088" height="518" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
-  <rect x="112" y="122" width="56" height="56" rx="14" fill="#2563EB"/>
+  <rect x="112" y="122" width="56" height="56" rx="14" fill="#087C70"/>
   <rect x="126" y="135" width="22" height="28" rx="4" stroke="#FFFFFF" stroke-width="3"/>
   <path d="M132 144h10M132 150h10M132 156h6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="188" y="160" fill="#0F172A" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700">ProTools Studio</text>
-  <text x="112" y="256" fill="#0F172A" font-family="Inter, Segoe UI, sans-serif" font-size="52" font-weight="700">Create professional</text>
-  <text x="112" y="320" fill="#0F172A" font-family="Inter, Segoe UI, sans-serif" font-size="52" font-weight="700">documents with ease.</text>
+  <text x="188" y="160" fill="#0F172A" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700">PS Tools</text>
+  <text x="112" y="256" fill="#0F172A" font-family="Inter, Segoe UI, sans-serif" font-size="52" font-weight="700">Free online tools</text>
+  <text x="112" y="320" fill="#0F172A" font-family="Inter, Segoe UI, sans-serif" font-size="52" font-weight="700">for everyday work.</text>
   <text x="112" y="388" fill="#475569" font-family="Inter, Segoe UI, sans-serif" font-size="25">Free browser-based CV builder &amp; productivity tools</text>
   <text x="112" y="426" fill="#475569" font-family="Inter, Segoe UI, sans-serif" font-size="25">in English and Khmer Unicode — A4 PDF &amp; Word (.docx)</text>
-  <rect x="112" y="468" width="248" height="52" rx="12" fill="#2563EB"/>
+  <rect x="112" y="468" width="248" height="52" rx="12" fill="#087C70"/>
   <text x="150" y="502" fill="#FFFFFF" font-family="Inter, Segoe UI, sans-serif" font-size="21" font-weight="600">Executive CV Studio</text>
   <rect x="780" y="116" width="308" height="398" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
   <rect x="802" y="138" width="264" height="72" rx="10" fill="#1B365D"/>
   <rect x="820" y="158" width="136" height="14" rx="4" fill="#FFFFFF"/>
   <rect x="820" y="182" width="96" height="10" rx="4" fill="#93C5FD"/>
-  <rect x="802" y="232" width="96" height="10" rx="3" fill="#2563EB"/>
+  <rect x="802" y="232" width="96" height="10" rx="3" fill="#087C70"/>
   <rect x="802" y="254" width="252" height="10" rx="3" fill="#E2E8F0"/>
   <rect x="802" y="274" width="218" height="10" rx="3" fill="#E2E8F0"/>
   <rect x="802" y="294" width="234" height="10" rx="3" fill="#E2E8F0"/>
-  <rect x="802" y="330" width="110" height="10" rx="3" fill="#2563EB"/>
+  <rect x="802" y="330" width="110" height="10" rx="3" fill="#087C70"/>
   <rect x="802" y="352" width="248" height="10" rx="3" fill="#E2E8F0"/>
   <rect x="802" y="372" width="204" height="10" rx="3" fill="#E2E8F0"/>
-  <rect x="802" y="420" width="82" height="26" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
-  <rect x="894" y="420" width="94" height="26" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
-  <rect x="998" y="420" width="68" height="26" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <rect x="802" y="420" width="82" height="26" rx="8" fill="#E2F6F0" stroke="#BFDBFE"/>
+  <rect x="894" y="420" width="94" height="26" rx="8" fill="#E2F6F0" stroke="#BFDBFE"/>
+  <rect x="998" y="420" width="68" height="26" rx="8" fill="#E2F6F0" stroke="#BFDBFE"/>
 </svg>

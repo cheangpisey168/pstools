@@ -36,12 +36,12 @@ export const TOOLS_REGISTRY: readonly ToolDefinition[] = [
     descriptionKey: 'tools.cvBuilder.description',
     seo: {
       en: {
-        title: 'Executive CV Studio — Free A4 CV Builder (PDF & Word Export) | ProTools Studio',
+        title: 'Executive CV Studio — Free A4 CV Builder (PDF & Word Export) | PS Tools',
         description:
           'Create professional A4 resumes in English and Khmer Unicode with 10 executive templates, live pagination, PDF export, and editable Microsoft Word (.docx) export.'
       },
       km: {
-        title: 'Executive CV Studio — ឧបករណ៍បង្កើត CV ខ្នាត A4 (PDF & Word) | ProTools Studio',
+        title: 'Executive CV Studio — ឧបករណ៍បង្កើត CV ខ្នាត A4 (PDF & Word) | PS Tools',
         description:
           'បង្កើតប្រវត្តិរូបសង្ខេបខ្នាត A4 ទាំងភាសាខ្មែរ និងអង់គ្លេស ជាមួយគំរូ ១០ ប្រភេទ មើលទំព័រផ្ទាល់ និងទាញយកជា PDF ឬ Word (.docx) ដោយឥតគិតថ្លៃ។'
       }
@@ -126,3 +126,5 @@ export function getUpcomingTools(): ToolDefinition[] {
 export function getFeaturedTool(): ToolDefinition | undefined {
   return TOOLS_REGISTRY.find((t) => t.status === 'live' && t.featured) ?? getLiveTools()[0];
 }
+
+export const categories = [...new Set(TOOLS_REGISTRY.map(tool => tool.category))];

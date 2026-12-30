@@ -26,6 +26,8 @@ ProTools Studio V2.0 uses **Astro 7 (static output)** with **Islands Architectur
 2. CV drafts & snapshots → IndexedDB (`ProToolsStudioDB` via Dexie.js v1), automatically migrating existing V1 `localStorage['executive_cv_studio_data_v2']` through Zod validation on first visit.
 3. PDF & `.docx` generation → 100% in-browser; zero personal data ever leaves the user's device.
 
+The shared ToolLibrary reads localized names, descriptions, routes and availability from the registry. Search runs on the device. The library stores favorite IDs and the grid/list preference under `pt-favorites` and `pt-view`. The public navigation and responsive layout use `src/styles/workspace.css`.
+
 ## 4. Scaling to 100+ Tools
 1. Add one entry to `src/config/tools.ts` with `status: 'live'`.
 2. Create an isolated feature folder under `src/features/<new-tool>/`.

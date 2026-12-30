@@ -5,21 +5,26 @@ import {
   Download,
   FileDown,
   FileUser,
+  UserRound,
+  ListChecks,
+  Palette,
   Printer,
   Save
 } from 'lucide-react';
 import '@/features/cv-builder/templates/templates.css';
+import './studio.css';
 import '@/styles/print.css';
 import type { Locale } from '@/config/site';
 import { getDictionary } from '@/i18n';
 import { persistLanguage } from '@/lib/storage/preferences';
 import { ThemeSwitcher } from '@/components/navigation/ThemeSwitcher';
 import { useCvStore } from '@/features/cv-builder/stores/useCvStore';
-import { CV_TEMPLATES } from '@/features/cv-builder/utils/defaultData';
 import type { TemplateId } from '@/features/cv-builder/types/cv';
 import { PersonalForm } from './PersonalForm';
 import { SectionsEditor } from './SectionsEditor';
 import { DesignPanel } from './DesignPanel';
+import { ExportDialog } from './ExportDialog';
+import { EditorDivider } from './EditorDivider';
 import { A4PreviewStage } from './A4PreviewStage';
 
 interface CvStudioAppProps {
@@ -34,6 +39,7 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
   const [activeTab, setActiveTab] = React.useState<EditorTab>('profile');
   const [mobileView, setMobileView] = React.useState<MobileView>('editor');
   const [sidebarCollapsed, setSidebarCollapsed] = React.useState(false);
+  const [readyFile, setReadyFile] = React.useState<File | null>(null);
   const [exportingPdf, setExportingPdf] = React.useState(false);
   const [exportingDocx, setExportingDocx] = React.useState(false);
   const [toast, setToast] = React.useState<string>('');
@@ -45,7 +51,6 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
   const saveState = useCvStore((s) => s.saveState);
   const data = useCvStore((s) => s.data);
   const hydrate = useCvStore((s) => s.hydrate);
-  const setTemplate = useCvStore((s) => s.setTemplate);
   const saveManualSnapshot = useCvStore((s) => s.saveManualSnapshot);
 
   const dict = getDictionary(lang);
@@ -93,13 +98,6 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
     };
   }, []);
 
-  function cycleTemplate(delta: number) {
-    const idx = CV_TEMPLATES.findIndex((t) => t.id === data.settings.template);
-    const nextIdx = (idx + delta + CV_TEMPLATES.length) % CV_TEMPLATES.length;
-    const next = CV_TEMPLATES[nextIdx];
-    if (next) setTemplate(next.id);
-  }
-
   async function handleSaveSnapshot() {
     try {
       await saveManualSnapshot();
@@ -114,7 +112,12 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
     setExportingPdf(true);
     try {
       // Lazy-load html2canvas + jsPDF on demand
-      const { exportCvToPdf } = await import('@/features/cv-builder/services/pdfExporter');
+      const { exportCvToPdf, createCvPdf } =
+        await import('@/features/cv-builder/services/pdfExporter');
+      if (window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0) {
+        setReadyFile(await createCvPdf(data, pagesRef.current));
+        return;
+      }
       const file = await exportCvToPdf(data, pagesRef.current);
       showToast(`${lang === 'km' ? 'បានទាញយក' : 'Exported'} ${file}`);
     } catch (err) {
@@ -134,7 +137,12 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
     setExportingDocx(true);
     try {
       // Lazy-load native OOXML .docx builder on demand
-      const { exportCvToDocx } = await import('@/features/cv-builder/services/docxExporter');
+      const { exportCvToDocx, createCvWordFile } =
+        await import('@/features/cv-builder/services/docxExporter');
+      if (window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0) {
+        setReadyFile(await createCvWordFile(data));
+        return;
+      }
       const file = await exportCvToDocx(data);
       showToast(`${lang === 'km' ? 'បានទាញយក' : 'Exported'} ${file}`);
     } catch (err) {
@@ -146,7 +154,7 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
   }
 
   return (
-    <div className="flex h-screen flex-col bg-[var(--bg)] text-[var(--body)]">
+    <div className="cv-app flex h-dvh flex-col bg-[var(--bg)] text-[var(--body)]">
       {/* Studio Top Header Bar */}
       <header
         role="banner"
@@ -167,47 +175,23 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
             </div>
             <div className="leading-tight">
               <h1 className="text-sm font-bold text-[var(--heading)]">{cv.title}</h1>
-              <span className="text-[11px] font-medium text-[var(--success)]" aria-live="polite">
-                {saveState === 'saving' ? cv.saving : cv.savedLocal}
+              <span
+                data-save={saveState}
+                className="text-[11px] font-medium text-[var(--success)]"
+                aria-live="polite"
+              >
+                {saveState === 'saving'
+                  ? cv.saving
+                  : saveState === 'error'
+                    ? cv.unsaved
+                    : cv.savedLocal}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Quick 10-Template Switcher */}
-        <div className="hidden items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-1 xl:flex">
-          <button
-            type="button"
-            onClick={() => cycleTemplate(-1)}
-            aria-label="Previous template"
-            className="grid h-7 w-7 place-items-center rounded text-[var(--body)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)] cursor-pointer"
-          >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <select
-            aria-label={cv.templateHeading}
-            value={data.settings.template}
-            onChange={(e) => setTemplate(e.target.value as TemplateId)}
-            className="bg-transparent px-1.5 text-xs font-semibold text-[var(--heading)] focus:outline-none"
-          >
-            {CV_TEMPLATES.map((t) => (
-              <option key={t.id} value={t.id} className="bg-[var(--surface)] text-[var(--heading)]">
-                {t.name}
-              </option>
-            ))}
-          </select>
-          <button
-            type="button"
-            onClick={() => cycleTemplate(1)}
-            aria-label="Next template"
-            className="grid h-7 w-7 place-items-center rounded text-[var(--body)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)] cursor-pointer"
-          >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-
         {/* Right Controls: Language Switch (in-place!), Theme, Save, Print, PDF, Word */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 max-sm:w-full">
           <div
             role="group"
             aria-label={dict.nav.languageLabel}
@@ -275,23 +259,37 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
           <button
             type="button"
             id="btn-export-pdf"
-            disabled={exportingPdf}
+            disabled={!hydrated || exportingPdf || exportingDocx}
             onClick={handleExportPdf}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 text-xs font-semibold text-[var(--on-primary)] hover:bg-[var(--primary-hover)] disabled:opacity-60 cursor-pointer"
+            className="max-sm:flex-1 justify-center max-sm:px-1 inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 text-xs font-semibold text-[var(--on-primary)] hover:bg-[var(--primary-hover)] disabled:opacity-60 cursor-pointer"
           >
             <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{exportingPdf ? cv.exportingPdf : cv.exportPdf}</span>
+            <span aria-hidden="true" className="sm:hidden">
+              {exportingPdf ? '…' : 'PDF'}
+              <small className="block font-normal">{cv.pdfLabel}</small>
+            </span>
+            <span className="max-sm:sr-only text-left">
+              {exportingPdf ? cv.exportingPdf : cv.exportPdf}
+              <small className="block font-normal">{cv.pdfLabel}</small>
+            </span>
           </button>
 
           <button
             type="button"
             id="btn-export-docx"
-            disabled={exportingDocx}
+            disabled={!hydrated || exportingPdf || exportingDocx}
             onClick={handleExportDocx}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--primary-border)] bg-[var(--primary-soft)] px-3 text-xs font-semibold text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--on-primary)] disabled:opacity-60 cursor-pointer"
+            className="max-sm:flex-1 justify-center max-sm:px-1 inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--primary-border)] bg-[var(--primary-soft)] px-3 text-xs font-semibold text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--on-primary)] disabled:opacity-60 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{exportingDocx ? cv.exportingDocx : cv.exportDocx}</span>
+            <span aria-hidden="true" className="sm:hidden">
+              {exportingDocx ? '…' : 'Word'}
+              <small className="block font-normal">{cv.wordLabel}</small>
+            </span>
+            <span className="max-sm:sr-only text-left">
+              {exportingDocx ? cv.exportingDocx : cv.exportDocx}
+              <small className="block font-normal">{cv.wordLabel}</small>
+            </span>
           </button>
         </div>
       </header>
@@ -334,39 +332,46 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
       <main className="studio-workspace flex min-h-0 flex-1 overflow-hidden">
         {/* Left Editor Panel */}
         <aside
+          id="editor-panel"
           aria-label="CV Editor"
-          className={`editor-panel no-print flex w-full shrink-0 flex-col border-r border-[var(--border)] bg-[var(--bg)] lg:w-[410px] ${
+          className={`editor-panel no-print flex w-full shrink-0 flex-col border-r border-[var(--border)] bg-[var(--bg)] ${
             sidebarCollapsed ? 'lg:hidden' : ''
           } ${mobileView === 'preview' ? 'hidden lg:flex' : 'flex'}`}
         >
-          <div role="tablist" className="grid grid-cols-3 border-b border-[var(--border)] bg-[var(--surface)] p-1.5 gap-1">
+          <div
+            role="tablist"
+            className="grid grid-cols-3 border-b border-[var(--border)] bg-[var(--surface)] p-1.5 gap-1"
+          >
             {(
               [
-                ['profile', cv.tabProfile],
-                ['sections', cv.tabSections],
-                ['design', cv.tabDesign]
+                ['profile', cv.tabProfile, UserRound],
+                ['sections', cv.tabSections, ListChecks],
+                ['design', cv.tabDesign, Palette]
               ] as const
-            ).map(([tabId, label]) => (
+            ).map(([tabId, label, Icon]) => (
               <button
                 key={tabId}
                 type="button"
                 role="tab"
                 aria-selected={activeTab === tabId}
                 onClick={() => setActiveTab(tabId)}
-                className={`min-h-[38px] rounded-lg px-2 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`flex items-center justify-center gap-1.5 min-h-[44px] rounded-lg px-1 text-[13px] font-semibold transition-colors cursor-pointer ${
                   activeTab === tabId
                     ? 'bg-[var(--primary)] text-[var(--on-primary)]'
                     : 'text-[var(--body)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)]'
                 }`}
               >
+                <Icon size={16} aria-hidden="true" />
                 {label}
               </button>
             ))}
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4">
+          <div key={activeTab} className="editor-fields flex-1 overflow-y-auto p-4">
             {!hydrated ? (
-              <div className="py-12 text-center text-sm text-[var(--muted)]">Loading workspace…</div>
+              <div className="py-12 text-center text-sm text-[var(--muted)]">
+                Loading workspace…
+              </div>
             ) : activeTab === 'profile' ? (
               <PersonalForm lang={lang} onToast={showToast} />
             ) : activeTab === 'sections' ? (
@@ -374,12 +379,23 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
             ) : (
               <DesignPanel lang={lang} onToast={showToast} />
             )}
+            {hydrated && activeTab !== 'design' && (
+              <button
+                className="mt-4 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--primary)] text-sm font-semibold text-[var(--on-primary)]"
+                onClick={() => setActiveTab(activeTab === 'profile' ? 'sections' : 'design')}
+              >
+                {cv.next} · {activeTab === 'profile' ? cv.tabSections : cv.tabDesign}
+                <ChevronRight size={17} aria-hidden="true" />
+              </button>
+            )}
           </div>
         </aside>
 
+        {!sidebarCollapsed && <EditorDivider lang={lang} />}
+
         {/* Right Live A4 Preview Stage */}
         <div
-          className={`min-w-0 flex-1 ${
+          className={`preview-panel min-w-0 flex-1 ${
             mobileView === 'editor' ? 'hidden lg:flex' : 'flex'
           }`}
         >
@@ -393,12 +409,13 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
         </div>
       </main>
 
+      {readyFile && <ExportDialog file={readyFile} lang={lang} close={() => setReadyFile(null)} />}
       {/* Toast Notification */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="toast-container no-print fixed bottom-5 right-5 z-50 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--heading)] shadow-[var(--shadow-lg)]"
+          className="toast-container max-w-[calc(100vw-40px)] break-words no-print fixed bottom-5 right-5 z-50 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--heading)] shadow-[var(--shadow-lg)]"
         >
           {toast}
         </div>

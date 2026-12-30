@@ -15,11 +15,9 @@ interface MobileNavProps {
   items: MobileNavItem[];
   enPath: string;
   kmPath: string;
-  createCvHref: string;
   labels: {
     openMenu: string;
     closeMenu: string;
-    createCv: string;
     languageLabel: string;
     themeLabel: string;
     themeLight: string;
@@ -28,14 +26,7 @@ interface MobileNavProps {
   };
 }
 
-export function MobileNav({
-  lang,
-  items,
-  enPath,
-  kmPath,
-  createCvHref,
-  labels
-}: MobileNavProps) {
+export function MobileNav({ lang, items, enPath, kmPath, labels }: MobileNavProps) {
   const [open, setOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -64,41 +55,19 @@ export function MobileNav({
         aria-label={open ? labels.closeMenu : labels.openMenu}
         className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--surface)] text-[var(--heading)] hover:bg-[var(--surface-elevated)] cursor-pointer"
       >
-        {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+        {open ? (
+          <X className="h-5 w-5" aria-hidden="true" />
+        ) : (
+          <Menu className="h-5 w-5" aria-hidden="true" />
+        )}
       </button>
 
       {open && (
         <div
           id="pt-mobile-drawer"
-          className="fixed inset-x-0 top-[68px] z-50 border-b border-[var(--border)] bg-[var(--surface)] px-4 pb-6 pt-4 shadow-[var(--shadow-lg)]"
+          className="max-h-[calc(100dvh-68px)] overflow-y-auto fixed inset-x-0 top-[68px] z-50 border-b border-[var(--border)] bg-[var(--surface)] px-4 pb-6 pt-4 shadow-[var(--shadow-lg)]"
         >
-          <nav aria-label="Mobile navigation" className="mb-4 flex flex-col gap-1">
-            {items.map((item) => (
-              <a
-                key={item.key}
-                href={item.href}
-                aria-current={item.active ? 'page' : undefined}
-                onClick={() => setOpen(false)}
-                className={`flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors ${
-                  item.active
-                    ? 'bg-[var(--primary-soft)] text-[var(--primary)] font-semibold'
-                    : 'text-[var(--body)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)]'
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <a
-            href={createCvHref}
-            onClick={() => setOpen(false)}
-            className="mb-4 flex min-h-[44px] w-full items-center justify-center rounded-[10px] bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-[var(--on-primary)] hover:bg-[var(--primary-hover)]"
-          >
-            {labels.createCv}
-          </a>
-
-          <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
             <div
               role="group"
               aria-label={labels.languageLabel}
@@ -140,6 +109,23 @@ export function MobileNav({
               }}
             />
           </div>
+          <nav aria-label="Mobile navigation" className="mt-4 flex flex-col gap-1">
+            {items.map((item) => (
+              <a
+                key={item.key}
+                href={item.href}
+                aria-current={item.active ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+                className={`flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors ${
+                  item.active
+                    ? 'bg-[var(--primary-soft)] text-[var(--primary)] font-semibold'
+                    : 'text-[var(--body)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)]'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
       )}
     </div>

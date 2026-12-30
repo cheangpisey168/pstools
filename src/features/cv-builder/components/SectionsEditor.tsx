@@ -17,6 +17,7 @@ export function SectionsEditor({ lang }: SectionsEditorProps) {
   const dict = getDictionary(lang).cv;
   const data = useCvStore((s) => s.data);
   const updateData = useCvStore((s) => s.updateData);
+  const twoColumns = ['elegant-two-column', 'navy-sidebar', 'right-sidebar'].includes(data.settings.template);
   const [openId, setOpenId] = React.useState<string>('experience');
 
   const inputCls =
@@ -779,6 +780,7 @@ export function SectionsEditor({ lang }: SectionsEditorProps) {
 
   return (
     <div className="space-y-3">
+      <p className="text-sm text-[var(--body)]">{lang === 'km' ? 'ចុចលើផ្នែកដើម្បីកែ។ ប្រើព្រួញដើម្បីប្ដូរលំដាប់ និងរូបភ្នែកដើម្បីបង្ហាញ ឬលាក់។' : 'Open a section to edit it. Use the arrows to reorder sections and the eye to show or hide them.'}</p>
       {data.sectionsOrder.map((sec, index) => {
         const isOpen = openId === sec.id;
         return (
@@ -808,7 +810,7 @@ export function SectionsEditor({ lang }: SectionsEditorProps) {
                   onClick={() => moveSection(index, -1)}
                   disabled={index === 0}
                   aria-label="Move section up"
-                  className="rounded p-1 text-[var(--muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)] disabled:opacity-30 cursor-pointer"
+                  className="rounded p-2 text-[var(--muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)] disabled:opacity-30 cursor-pointer"
                 >
                   <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -817,7 +819,7 @@ export function SectionsEditor({ lang }: SectionsEditorProps) {
                   onClick={() => moveSection(index, 1)}
                   disabled={index === data.sectionsOrder.length - 1}
                   aria-label="Move section down"
-                  className="rounded p-1 text-[var(--muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)] disabled:opacity-30 cursor-pointer"
+                  className="rounded p-2 text-[var(--muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)] disabled:opacity-30 cursor-pointer"
                 >
                   <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -825,7 +827,7 @@ export function SectionsEditor({ lang }: SectionsEditorProps) {
                   type="button"
                   onClick={() => toggleVisibility(sec.id)}
                   aria-label={sec.visible ? 'Hide section' : 'Show section'}
-                  className="rounded p-1 text-[var(--muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)] cursor-pointer"
+                  className="rounded p-2 text-[var(--muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)] cursor-pointer"
                 >
                   {sec.visible ? <Eye className="h-3.5 w-3.5" aria-hidden="true" /> : <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />}
                 </button>
@@ -841,7 +843,7 @@ export function SectionsEditor({ lang }: SectionsEditorProps) {
                     value={sec.title}
                     onChange={(e) => updateSectionMeta(sec.id, { title: e.target.value })}
                   />
-                  <select
+                  {twoColumns && <select
                     aria-label="Column placement"
                     className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2 py-1.5 text-xs text-[var(--heading)]"
                     value={sec.placement}
@@ -849,9 +851,9 @@ export function SectionsEditor({ lang }: SectionsEditorProps) {
                       updateSectionMeta(sec.id, { placement: e.target.value as SectionPlacement })
                     }
                   >
-                    <option value="main">Main</option>
-                    <option value="sidebar">Sidebar</option>
-                  </select>
+                    <option value="main">{lang === 'km' ? 'ជួរមេ' : 'Main'}</option>
+                    <option value="sidebar">{lang === 'km' ? 'ជួរចំហៀង' : 'Sidebar'}</option>
+                  </select>}
                 </div>
                 {renderSectionBody(sec)}
               </div>

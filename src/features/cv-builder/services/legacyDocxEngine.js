@@ -231,8 +231,8 @@
     const strongHex = '0F172A';
     const mutedHex = '526277';
     const fontPreset = window.CVTemplates.getFontPreset(s.fontPreset);
-    const asciiFont = fontPreset.wordAscii || 'Calibri';
-    const khmerFont = fontPreset.wordKhmer || 'Noto Sans Khmer';
+    const asciiFont = s.customFont?.family || fontPreset.wordAscii || 'Calibri';
+    const khmerFont = s.customFont?.family || fontPreset.wordKhmer || 'Noto Sans Khmer';
     const baseHalfPt = Math.round((Number(s.fontSize) || 9.8) * 2);
     const lineRule = Math.round((Number(s.lineHeight) || 1.45) * 240);
     const templateId = s.template || 'modern-corporate';
@@ -243,7 +243,7 @@
       const bold = opts.bold ? '<w:b/><w:bCs/>' : '';
       const italic = opts.italic ? '<w:i/><w:iCs/>' : '';
       const caps = opts.caps ? '<w:caps/>' : '';
-      const fAscii = opts.font || asciiFont;
+      const fAscii = s.customFont?.family || opts.font || asciiFont;
       return `<w:r><w:rPr><w:rFonts w:ascii="${xmlEsc(fAscii)}" w:hAnsi="${xmlEsc(fAscii)}" w:eastAsia="${xmlEsc(
         khmerFont
       )}" w:cs="${xmlEsc(khmerFont)}"/>${bold}${italic}${caps}<w:color w:val="${color}"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(

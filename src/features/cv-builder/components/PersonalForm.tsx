@@ -186,9 +186,9 @@ export function PersonalForm({ lang, onToast }: PersonalFormProps) {
                 }
                 className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-xs text-[var(--heading)]"
               >
-                <option value="rounded">Rounded</option>
-                <option value="circle">Circle</option>
-                <option value="square">Square</option>
+                <option value="rounded">{lang === 'km' ? 'ជ្រុងមូល' : 'Rounded'}</option>
+                <option value="circle">{lang === 'km' ? 'រង្វង់' : 'Circle'}</option>
+                <option value="square">{lang === 'km' ? 'ការ៉េ' : 'Square'}</option>
               </select>
             </div>
           </div>
@@ -251,6 +251,8 @@ export function PersonalForm({ lang, onToast }: PersonalFormProps) {
             )}
           </div>
 
+          <details className="space-y-3 border-t border-[var(--border)] pt-3">
+            <summary className="cursor-pointer text-sm font-semibold text-[var(--heading)]">{dict.links}</summary>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label htmlFor="f-linkedin" className={labelCls}>
@@ -272,6 +274,7 @@ export function PersonalForm({ lang, onToast }: PersonalFormProps) {
             </label>
             <input id="f-website" type="text" className={inputCls} placeholder="https://portfolio.example.com" {...bindField('website')} />
           </div>
+          </details>
         </div>
       </div>
     </div>

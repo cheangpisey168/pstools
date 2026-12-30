@@ -146,16 +146,11 @@ export async function loadOrInitDrafts(): Promise<{
 export async function persistDraft(record: CvDraftRecord): Promise<void> {
   const db = getDb();
   if (!db) return;
+  await db.drafts.put(record);
   try {
-    await db.drafts.put(record);
-    // Keep legacy key mirrored so users never lose compatibility
-    try {
-      window.localStorage.setItem(LEGACY_STORAGE_KEYS.activeData, JSON.stringify(record.data));
-    } catch {
-      // Ignore quota overflow on legacy mirror; IndexedDB holds full data safely
-    }
+    window.localStorage.setItem(LEGACY_STORAGE_KEYS.activeData, JSON.stringify(record.data));
   } catch {
-    // Handled gracefully in caller
+    // Larger drafts can exceed the legacy mirror quota. IndexedDB is authoritative.
   }
 }
 

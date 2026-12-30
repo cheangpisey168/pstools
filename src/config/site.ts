@@ -4,7 +4,7 @@ export const SUPPORTED_LOCALES: readonly Locale[] = ['en', 'km'] as const;
 export const DEFAULT_LOCALE: Locale = 'en';
 
 export const SITE_CONFIG = {
-  name: 'ProTools Studio',
+  name: 'PS Tools',
   defaultUrl: import.meta.env.PUBLIC_SITE_URL || 'https://example.pages.dev',
   ogImagePath: '/images/og-cover.png',
   faviconPath: '/favicon.svg',

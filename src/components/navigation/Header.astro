@@ -20,77 +20,21 @@ const navItems = getMainNav(lang).map((item) => ({
   href: item.href,
   active: activeNav === item.key
 }));
-const createCvHref = `/${lang}/tools/cv-builder/`;
+const items = [...navItems, { key: 'faq', label: dict.footer.faq, href: `/${lang}/#faq`, active: false }];
 ---
 
-<header
-  class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-md no-print"
-  role="banner"
->
-  <div class="pt-container">
-    <div class="flex min-h-[68px] items-center justify-between gap-4">
-      <!-- Left: Original SVG Logo + Brand Name -->
-      <a
-        href={`/${lang}/`}
-        class="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 text-[var(--heading)] no-underline"
-      >
-        <svg
-          class="h-8 w-8 shrink-0"
-          viewBox="0 0 36 36"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <rect width="36" height="36" rx="10" fill="var(--primary)"></rect>
-          <rect
-            x="9"
-            y="8"
-            width="14"
-            height="18"
-            rx="3"
-            stroke="var(--on-primary)"
-            stroke-width="2.2"></rect>
-          <path
-            d="M13 14h6M13 18h6M13 22h4"
-            stroke="var(--on-primary)"
-            stroke-width="2"
-            stroke-linecap="round"></path>
-          <circle cx="25" cy="24" r="5" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"
-          ></circle>
-          <path
-            d="M23.3 24l1.1 1.2 2.4-2.5"
-            stroke="var(--primary)"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"></path>
-        </svg>
-        <span class="text-[17px] font-bold tracking-tight text-[var(--heading)]">
-          ProTools Studio
-        </span>
-      </a>
-
-      <!-- Center: Desktop Navigation -->
-      <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
-        {
-          navItems.map((item) => (
-            <a
-              href={item.href}
-              aria-current={item.active ? 'page' : undefined}
-              class:list={[
-                'inline-flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-[14.5px] font-medium transition-colors',
-                item.active
-                  ? 'bg-[var(--primary-soft)] text-[var(--primary)] font-semibold'
-                  : 'text-[var(--body)] hover:bg-[var(--surface-elevated)] hover:text-[var(--heading)]'
-              ]}
-            >
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
-
-      <!-- Right: Language Switcher, Theme Switcher, Create CV CTA -->
-      <div class="flex shrink-0 items-center gap-2">
+<header class="studio-header no-print">
+  <div class="pt-container header-inner">
+    <a class="brand" href={`/${lang}/`}>
+      <span class="brand-icon" aria-hidden="true"><i/><i/><i/><i/></span>
+      {dict.site.name}
+    </a>
+    <nav class="site-links" aria-label={lang === 'en' ? 'Main navigation' : 'ម៉ឺនុយចម្បង'}>
+      {items.map(item => (
+        <a href={item.href} aria-current={item.active ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <div class="top-actions">
         <div
           role="group"
           aria-label={dict.nav.languageLabel}
@@ -137,24 +81,15 @@ const createCvHref = `/${lang}/tools/cv-builder/`;
           />
         </div>
 
-        <a
-          href={createCvHref}
-          class="hidden min-h-[42px] items-center justify-center rounded-[10px] bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--on-primary)] shadow-xs transition-colors hover:bg-[var(--primary-hover)] lg:inline-flex"
-        >
-          {dict.nav.createCv}
-        </a>
-
         <MobileNav
           client:load
           lang={lang}
-          items={navItems}
+          items={items}
           enPath={enPath}
           kmPath={kmPath}
-          createCvHref={createCvHref}
           labels={{
             openMenu: dict.nav.openMenu,
             closeMenu: dict.nav.closeMenu,
-            createCv: dict.nav.createCv,
             languageLabel: dict.nav.languageLabel,
             themeLabel: dict.nav.themeLabel,
             themeLight: dict.nav.themeLight,
@@ -162,7 +97,6 @@ const createCvHref = `/${lang}/tools/cv-builder/`;
             themeSystem: dict.nav.themeSystem
           }}
         />
-      </div>
-    </div>
+  </div>
   </div>
 </header>

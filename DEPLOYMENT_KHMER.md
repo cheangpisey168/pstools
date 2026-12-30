@@ -5,7 +5,7 @@
 ---
 
 ## ១. ដំឡើងកម្មវិធីចាំបាច់លើ Windows
-1. **Node.js (ជំនាន់ 20 ឬ 22 LTS):** ទាញយក និងដំឡើងពី `https://nodejs.org/`។
+1. **Node.js (ជំនាន់ 24):** ទាញយក និងដំឡើងពី `https://nodejs.org/`។
    - ពិនិត្យក្នុង PowerShell៖ `node -v` និង `npm -v`
 2. **Git for Windows:** ទាញយកពី `https://git-scm.com/download/win`។
    - ពិនិត្យ៖ `git --version`
@@ -98,7 +98,7 @@ git push -u origin main
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
 5. ក្នុងផ្នែក **Environment variables** (ជាជម្រើស) បន្ថែម៖
-   - `NODE_VERSION` = `22`
+   - `NODE_VERSION` = `24`
    - `PUBLIC_SITE_URL` = `https://<project-name>.pages.dev`
 6. ចុច **Save and Deploy**។
 

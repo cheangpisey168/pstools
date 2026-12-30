@@ -2,8 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
 
-const SHOT_DIR =
-  'C:\\Users\\ASUS\\.gemini\\antigravity-cli\\brain\\de5f59ad-1ead-4721-8f84-cf8532479799\\screenshots\\v2';
+const SHOT_DIR = path.resolve('test-results', 'screenshots');
 fs.mkdirSync(SHOT_DIR, { recursive: true });
 
 const VIEWPORT_WIDTHS = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];

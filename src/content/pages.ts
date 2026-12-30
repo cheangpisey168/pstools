@@ -25,14 +25,14 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
     slug: 'about',
     pageType: 'about',
     en: {
-      title: 'About ProTools Studio',
+      title: 'About PS Tools',
       description:
-        'How ProTools Studio delivers free, browser-based bilingual document tools with local-first privacy.',
+        'How PS Tools delivers free, browser-based bilingual document tools with local-first privacy.',
       sections: [
         {
-          heading: 'What ProTools Studio Is',
+          heading: 'What PS Tools Is',
           paragraphs: [
-            'ProTools Studio is a static, browser-based productivity tools platform designed to make everyday document tasks—starting with professional CV creation—fast, clear, and free without mandatory registration.',
+            'PS Tools is a static, browser-based productivity tools platform designed to make everyday document tasks—starting with professional CV creation—fast, clear, and free without mandatory registration.',
             'Executive CV Studio provides 10 structured A4 layouts, English and Khmer Unicode typography pairings, real-time pagination, Print A4, PDF export, and editable Microsoft Word (.docx) export directly inside your browser.'
           ]
         },
@@ -51,14 +51,14 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
       ]
     },
     km: {
-      title: 'អំពី ProTools Studio',
+      title: 'អំពី PS Tools',
       description:
-        'ស្វែងយល់អំពី ProTools Studio គោលដៅឧបករណ៍ឯកសារឥតគិតថ្លៃលើកម្មវិធីរុករក ការគាំទ្រភាសាខ្មែរ-អង់គ្លេស និងភាពឯកជន។',
+        'ស្វែងយល់អំពី PS Tools គោលដៅឧបករណ៍ឯកសារឥតគិតថ្លៃលើកម្មវិធីរុករក ការគាំទ្រភាសាខ្មែរ-អង់គ្លេស និងភាពឯកជន។',
       sections: [
         {
-          heading: 'អ្វីទៅជា ProTools Studio',
+          heading: 'អ្វីទៅជា PS Tools',
           paragraphs: [
-            'ProTools Studio គឺជាវេទិកាឧបករណ៍ផលិតភាពលើកម្មវិធីរុករក ដែលផ្តល់ជូនឧបករណ៍រៀបចំឯកសារឥតគិតថ្លៃ ចាប់ផ្តើមពី Executive CV Studio ដែលមានគំរូខ្នាត A4 ចំនួន ១០ ពុម្ពអក្សរយូនីកូដខ្មែរ-អង់គ្លេស និងការទាញយកជា PDF និង Word (.docx)។'
+            'PS Tools គឺជាវេទិកាឧបករណ៍ផលិតភាពលើកម្មវិធីរុករក ដែលផ្តល់ជូនឧបករណ៍រៀបចំឯកសារឥតគិតថ្លៃ ចាប់ផ្តើមពី Executive CV Studio ដែលមានគំរូខ្នាត A4 ចំនួន ១០ ពុម្ពអក្សរយូនីកូដខ្មែរ-អង់គ្លេស និងការទាញយកជា PDF និង Word (.docx)។'
           ]
         },
         {
@@ -81,13 +81,13 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
     pageType: 'contact',
     en: {
       title: 'Contact Us',
-      description: 'How to share feedback, report formatting bugs, or suggest new tools for ProTools Studio.',
+      description: 'How to share feedback, report formatting bugs, or suggest new tools for PS Tools.',
       sections: [
         {
           heading: 'Feedback & Technical Reports',
           paragraphs: [
             'We welcome clear bug reports (such as Khmer rendering glitches, A4 pagination issues, or mobile layout problems) and practical suggestions for future browser-based tools.',
-            'Owner action before public launch: update this section in src/content/pages.ts with your verified contact email address or public issue tracker URL.'
+            import.meta.env.PUBLIC_CONTACT_EMAIL || 'A public contact address is not available yet.'
           ]
         },
         {
@@ -100,13 +100,13 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
     },
     km: {
       title: 'ទំនាក់ទំនងមកយើង',
-      description: 'របៀបផ្តល់មតិកែលម្អ រាយការណ៍បញ្ហាបច្ចេកទេស ឬស្នើឧបករណ៍ថ្មីៗសម្រាប់ ProTools Studio។',
+      description: 'របៀបផ្តល់មតិកែលម្អ រាយការណ៍បញ្ហាបច្ចេកទេស ឬស្នើឧបករណ៍ថ្មីៗសម្រាប់ PS Tools។',
       sections: [
         {
           heading: 'មតិកែលម្អ និងការរាយការណ៍បញ្ហា',
           paragraphs: [
             'យើងស្វាគមន៍រាល់មតិកែលម្អ ការរាយការណ៍បញ្ហាបង្ហាញអក្សរខ្មែរ ឬការទាញយកឯកសារ និងសំណើឧបករណ៍ថ្មីៗ។',
-            'កំណត់ចំណាំសម្រាប់ម្ចាស់គេហទំព័រ៖ សូមបញ្ចូលអ៊ីមែលផ្លូវការ ឬតំណទំនាក់ទំនងរបស់អ្នកនៅក្នុង src/content/pages.ts មុនពេលផ្សព្វផ្សាយជាសាធារណៈ។'
+            import.meta.env.PUBLIC_CONTACT_EMAIL || 'មិនទាន់មានអាសយដ្ឋានទំនាក់ទំនងសាធារណៈនៅឡើយទេ។'
           ]
         },
         {
@@ -124,13 +124,13 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
     en: {
       title: 'Privacy Policy',
       description:
-        'Transparent disclosure of how ProTools Studio handles IndexedDB local drafts, localStorage preferences, analytics, and future advertising.',
+        'Transparent disclosure of how PS Tools handles IndexedDB local drafts, localStorage preferences, analytics, and future advertising.',
       sections: [
         {
           heading: '1. Local-Only Document Processing',
           paragraphs: [
             'Executive CV Studio processes your CV text, profile photo, PDF exports, and Word (.docx) files strictly inside your web browser. Your drafts are stored locally on your device in IndexedDB (via Dexie.js) with safe automatic migration from earlier localStorage drafts.',
-            'ProTools Studio does not transmit your CV content, phone numbers, email addresses, home addresses, or uploaded photos to external backend servers, analytics tools, or advertising networks.'
+            'PS Tools does not transmit your CV content, phone numbers, email addresses, home addresses, or uploaded photos to external backend servers, analytics tools, or advertising networks.'
           ]
         },
         {
@@ -178,12 +178,12 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
     pageType: 'legal',
     en: {
       title: 'Terms of Use',
-      description: 'Terms governing use of ProTools Studio online tools and educational guides.',
+      description: 'Terms governing use of PS Tools online tools and educational guides.',
       sections: [
         {
           heading: '1. Ownership of Your Content',
           paragraphs: [
-            'You retain 100% ownership of all text, images, and exported documents created with ProTools Studio.'
+            'You retain 100% ownership of all text, images, and exported documents created with PS Tools.'
           ]
         },
         {
@@ -195,19 +195,19 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
         {
           heading: '3. Local Persistence & Availability',
           paragraphs: [
-            'Because ProTools Studio runs locally without cloud accounts, back up important drafts via Export JSON. The platform is provided on an "as available" basis.'
+            'Because PS Tools runs locally without cloud accounts, back up important drafts via Export JSON. The platform is provided on an "as available" basis.'
           ]
         }
       ]
     },
     km: {
       title: 'លក្ខខណ្ឌប្រើប្រាស់',
-      description: 'លក្ខខណ្ឌសម្រាប់ការប្រើប្រាស់ឧបករណ៍ និងអត្ថបទណែនាំរបស់ ProTools Studio។',
+      description: 'លក្ខខណ្ឌសម្រាប់ការប្រើប្រាស់ឧបករណ៍ និងអត្ថបទណែនាំរបស់ PS Tools។',
       sections: [
         {
           heading: '១. កម្មសិទ្ធិលើខ្លឹមសាររបស់អ្នក',
           paragraphs: [
-            'អ្នកជាម្ចាស់កម្មសិទ្ធិ ១០០% លើខ្លឹមសារ រូបថត និងឯកសារទាំងអស់ដែលអ្នកបង្កើតតាម ProTools Studio។'
+            'អ្នកជាម្ចាស់កម្មសិទ្ធិ ១០០% លើខ្លឹមសារ រូបថត និងឯកសារទាំងអស់ដែលអ្នកបង្កើតតាម PS Tools។'
           ]
         },
         {
@@ -230,7 +230,7 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
     pageType: 'legal',
     en: {
       title: 'Cookie & Browser Storage Policy',
-      description: 'How ProTools Studio uses IndexedDB, localStorage, and optional cookies.',
+      description: 'How PS Tools uses IndexedDB, localStorage, and optional cookies.',
       sections: [
         {
           heading: '1. Essential Browser Storage',
@@ -248,7 +248,7 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
     },
     km: {
       title: 'គោលការណ៍ខូឃី និងការរក្សាទុកក្នុងកម្មវិធីរុករក',
-      description: 'របៀបដែល ProTools Studio ប្រើប្រាស់ IndexedDB, localStorage និងខូឃី។',
+      description: 'របៀបដែល PS Tools ប្រើប្រាស់ IndexedDB, localStorage និងខូឃី។',
       sections: [
         {
           heading: '១. ការរក្សាទុកចាំបាច់ក្នុងកម្មវិធីរុករក',
@@ -270,24 +270,24 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
     pageType: 'legal',
     en: {
       title: 'Disclaimer',
-      description: 'General informational disclaimer for ProTools Studio tools and career guides.',
+      description: 'General informational disclaimer for PS Tools tools and career guides.',
       sections: [
         {
           heading: 'General Information & Utility Notice',
           paragraphs: [
-            'ProTools Studio tools and educational articles are provided for practical document preparation and general information. We do not guarantee job offers, interview invitations, or specific third-party software behavior.'
+            'PS Tools tools and educational articles are provided for practical document preparation and general information. We do not guarantee job offers, interview invitations, or specific third-party software behavior.'
           ]
         }
       ]
     },
     km: {
       title: 'ការបដិសេធការទទួលខុសត្រូវ',
-      description: 'ការបញ្ជាក់ទូទៅអំពីការប្រើប្រាស់ឧបករណ៍ និងអត្ថបទណែនាំរបស់ ProTools Studio។',
+      description: 'ការបញ្ជាក់ទូទៅអំពីការប្រើប្រាស់ឧបករណ៍ និងអត្ថបទណែនាំរបស់ PS Tools។',
       sections: [
         {
           heading: 'គោលបំណងជំនួយឯកសារ និងព័ត៌មានទូទៅ',
           paragraphs: [
-            'ឧបករណ៍ និងអត្ថបទណែនាំលើ ProTools Studio រៀបចំឡើងសម្រាប់ជួយរៀបចំឯកសារ និងផ្តល់ចំណេះដឹងទូទៅ ដោយមិនធានាលទ្ធផលការងារ ឬការសម្ភាសន៍ឡើយ។'
+            'ឧបករណ៍ និងអត្ថបទណែនាំលើ PS Tools រៀបចំឡើងសម្រាប់ជួយរៀបចំឯកសារ និងផ្តល់ចំណេះដឹងទូទៅ ដោយមិនធានាលទ្ធផលការងារ ឬការសម្ភាសន៍ឡើយ។'
           ]
         }
       ]

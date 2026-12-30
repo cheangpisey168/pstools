@@ -5,6 +5,9 @@
    ========================================================================== */
 
 .cv-sheet {
+  color-scheme: light;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
   --cv-primary: #1b365d;
   --cv-primary-dark: #112440;
   --cv-primary-soft: rgba(27, 54, 93, 0.08);
@@ -66,6 +69,7 @@
 
 /* Page Footer */
 .cv-page-footer {
+  gap: 4mm;
   margin-top: auto;
   padding: 2.8mm var(--cv-margin) 5mm;
   display: flex;
@@ -77,8 +81,24 @@
   flex-shrink: 0;
 }
 
-.cv-sheet.no-page-footer .cv-page-footer {
-  display: none;
+.cv-footer-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cv-page-count {
+  flex: none;
+  white-space: nowrap;
+}
+
+.cv-running-header, .etc-cont-header {
+  gap: 4mm;
+}
+
+.cv-running-name, .cv-running-role, .cv-sheet header {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Continuation Running Header (Pages 2+) */
@@ -247,6 +267,7 @@
 }
 
 .cv-bullets {
+  list-style: disc;
   margin: 0.8mm 0 0;
   padding-left: 4.5mm;
 }
@@ -1460,13 +1481,10 @@
 }
 
 .tpl-navy-sidebar .cv-page-footer {
-  padding: 3mm 11mm 5mm 9.5mm;
+  /* Keep wrapped text on the white side of the 65mm sidebar. */
+  padding: 3mm 11mm 5mm 70mm;
   background: linear-gradient(to right, var(--cv-primary) 65mm, #ffffff 65mm);
   border-top: none;
-}
-
-.tpl-navy-sidebar .cv-page-footer span:first-child {
-  color: rgba(255, 255, 255, 0.78);
 }
 
 /* ==========================================================================
@@ -1780,4 +1798,10 @@
   border-radius: 99px;
   padding: 1px 7px;
   line-height: 1.38;
+}
+
+/* Apply the uploaded face consistently, including templates with fixed heading fonts. */
+[data-custom-font] .cv-sheet,
+[data-custom-font] .cv-sheet * {
+  font-family: var(--cv-local), var(--cv-font-body) !important;
 }

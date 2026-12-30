@@ -52,7 +52,7 @@ const dict = getDictionary(lang);
   ogType={ogType}
   jsonLd={jsonLd}
 >
-  <section class="border-b border-[var(--border)] bg-[var(--surface)] py-12">
+  <section class="article-heading pt-10">
     <div class="pt-container">
       <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]">
         <a href={`/${lang}/`} class="hover:text-[var(--primary)]">{dict.nav.home}</a>
@@ -74,22 +74,22 @@ const dict = getDictionary(lang);
     </div>
   </section>
 
-  <section class="py-12 sm:py-16">
+  <section class="py-8">
     <div class="pt-container">
-      <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_310px]">
-        <article class="max-w-[760px] space-y-6 text-[var(--body)]">
+      <div class="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
+        <article class="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-8 space-y-6 text-[var(--body)]">
           <slot />
           <AdSlot client:visible language={lang} pageType={pageType} hasOriginalContent={true} />
         </article>
 
         <aside class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs lg:sticky lg:top-[92px]">
-          <h2 class="text-lg font-bold text-[var(--heading)]">{dict.guides.ctaTitle}</h2>
-          <p class="mt-2 text-sm text-[var(--body)]">{dict.guides.ctaDesc}</p>
+          <h2 class="text-lg font-bold text-[var(--heading)]">{dict.library.all}</h2>
+          <p class="mt-2 text-sm text-[var(--body)]">{dict.site.description}</p>
           <a
-            href={`/${lang}/tools/cv-builder/`}
+            href={`/${lang}/tools/`}
             class="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-[10px] bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-[var(--on-primary)] transition-colors hover:bg-[var(--primary-hover)]"
           >
-            {dict.featured.openCta}
+            {dict.nav.tools}
           </a>
 
           {

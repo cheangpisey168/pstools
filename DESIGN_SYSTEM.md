@@ -5,14 +5,14 @@ Implemented via CSS variables in `src/styles/theme.css`, `src/styles/typography.
 ## Color Tokens
 | Token | Light Theme (Default) | Dark Theme |
 |---|---|---|
-| `--bg` | `#F8FAFC` | `#0B1120` |
+| `--bg` | `#F6F8FA` | `#0B1120` |
 | `--surface` | `#FFFFFF` | `#151E30` |
 | `--surface-elevated` | `#F1F5F9` | `#1E293B` |
-| `--primary` | `#2563EB` | `#60A5FA` |
-| `--primary-hover` | `#1D4ED8` | `#93C5FD` |
-| `--heading` | `#0F172A` | `#F8FAFC` |
-| `--body` | `#475569` | `#CBD5E1` |
-| `--muted` | `#64748B` | `#94A3B8` |
+| `--primary` | `#087C70` | `#64E1C9` |
+| `--primary-hover` | `#066459` | `#95F4DD` |
+| `--heading` | `#172532` | `#F8FAFC` |
+| `--body` | `#485B6B` | `#CBD5E1` |
+| `--muted` | `#5F7080` | `#94A3B8` |
 | `--border` | `#E2E8F0` | `#293548` |
 | `--success` | `#15803D` | `#4ADE80` |
 | `--danger` | `#DC2626` | `#F87171` |

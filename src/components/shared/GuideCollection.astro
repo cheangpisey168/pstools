@@ -1,0 +1,48 @@
+---
+import { ArrowRight, BookOpen, ChevronRight, Search } from 'lucide-react';
+import { GUIDES } from '@/content/guides/data';
+import { getDictionary } from '@/i18n';
+import type { Locale } from '@/config/site';
+interface Props { lang: Locale; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const dict = getDictionary(lang);
+---
+<section id="guides">
+  {compact ? (
+    <div class="section-line">
+      <h2>{dict.library.tips}</h2>
+      <a href={`/${lang}/guides/`}>{dict.guides.viewAll}<ArrowRight size={16}/></a>
+    </div>
+  ) : (
+    <div class="library-heading mb-7">
+      <h1>{dict.library.tips}</h1>
+      <p>{dict.guides.description}</p>
+      <label class="search-field">
+        <Search size={20} aria-hidden="true" />
+        <input type="search" aria-label={dict.library.guideSearch} placeholder={dict.library.guideSearch} />
+      </label>
+    </div>
+  )}
+  <div class="guide-grid">
+    {GUIDES.slice(0,compact ? 4 : undefined).map(guide => (
+      <a href={`/${lang}/guides/${guide.slug}/`} style={`--accent:${guide.accent}`}>
+        <span class="guide-icon"><BookOpen size={20} aria-hidden="true"/></span>
+        <div>
+          <span>{guide.category[lang]}</span>
+          <h3>{guide[lang].title}</h3>
+          {!compact && <p>{guide[lang].excerpt}</p>}
+        </div>
+        <ChevronRight size={18} aria-hidden="true"/>
+      </a>
+    ))}
+  </div>
+  {!compact && <p hidden role="status">{lang==='km' ? 'រកមិនឃើញអត្ថបទទេ។' : 'No matching guides found.'}</p>}
+</section>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#guides input');
+  input?.addEventListener('input', () => {
+    const cards = [...document.querySelectorAll<HTMLAnchorElement>('.guide-grid a')];
+    cards.forEach(card => card.hidden = !card.textContent?.toLowerCase().includes(input.value.trim().toLowerCase()));
+    document.querySelector<HTMLElement>('#guides [role="status"]')!.hidden = cards.some(card => !card.hidden);
+  });
+</script>

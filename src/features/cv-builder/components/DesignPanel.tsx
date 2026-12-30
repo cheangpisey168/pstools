@@ -1,13 +1,10 @@
 import * as React from 'react';
+import { readCustomFont } from '../services/customFont';
 import { Copy, Download, FolderPlus, RotateCcw, Trash2, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { getDictionary } from '@/i18n';
 import { useCvStore } from '@/features/cv-builder/stores/useCvStore';
-import {
-  CV_TEMPLATES,
-  FONT_PRESETS,
-  THEME_PRESETS
-} from '@/features/cv-builder/utils/defaultData';
+import { CV_TEMPLATES, FONT_PRESETS, THEME_PRESETS } from '@/features/cv-builder/utils/defaultData';
 
 interface DesignPanelProps {
   lang: Locale;
@@ -70,32 +67,21 @@ export function DesignPanel({ lang, onToast }: DesignPanelProps) {
         <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
           {dict.templateHeading}
         </h3>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {CV_TEMPLATES.map((tpl) => {
-            const active = data.settings.template === tpl.id;
-            return (
-              <button
-                key={tpl.id}
-                type="button"
-                data-template-choice={tpl.id}
-                onClick={() => setTemplate(tpl.id)}
-                className={`rounded-xl border p-3 text-left transition-all cursor-pointer ${
-                  active
-                    ? 'border-[var(--primary)] bg-[var(--primary-soft)] shadow-xs'
-                    : 'border-[var(--border)] bg-[var(--bg)] hover:border-[var(--border-strong)]'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[var(--heading)]">{tpl.shortName}</span>
-                  <span className="rounded-full bg-[var(--surface)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted)]">
-                    {tpl.badge}
-                  </span>
-                </div>
-                <p className="mt-1 line-clamp-2 text-[11px] text-[var(--muted)]">{tpl.description}</p>
-              </button>
-            );
-          })}
-        </div>
+        <select
+          aria-label={dict.templateHeading}
+          value={data.settings.template}
+          onChange={(event) => setTemplate(event.target.value as typeof data.settings.template)}
+          className="w-full rounded-lg border border-[var(--border-strong)] px-3 py-2 text-sm"
+        >
+          {CV_TEMPLATES.map((tpl) => (
+            <option key={tpl.id} value={tpl.id}>
+              {tpl.name}
+            </option>
+          ))}
+        </select>
+        <p className="mt-2 text-xs text-[var(--muted)]">
+          {CV_TEMPLATES.find((tpl) => tpl.id === data.settings.template)?.description}
+        </p>
       </div>
 
       {/* Accent Color */}
@@ -105,7 +91,8 @@ export function DesignPanel({ lang, onToast }: DesignPanelProps) {
         </h3>
         <div className="flex flex-wrap items-center gap-2.5">
           {THEME_PRESETS.map((preset) => {
-            const selected = data.settings.themeColor.toLowerCase() === preset.primary.toLowerCase();
+            const selected =
+              data.settings.themeColor.toLowerCase() === preset.primary.toLowerCase();
             return (
               <button
                 key={preset.id}
@@ -147,26 +134,70 @@ export function DesignPanel({ lang, onToast }: DesignPanelProps) {
         </h3>
 
         <div>
-          <label htmlFor="cv-font-preset" className="mb-1 block text-xs font-semibold text-[var(--body)]">
+          <label
+            htmlFor="cv-font-preset"
+            className="mb-1 block text-xs font-semibold text-[var(--body)]"
+          >
             {dict.fontPreset}
           </label>
           <select
             id="cv-font-preset"
-            value={data.settings.fontPreset}
+            value={data.settings.customFont ? 'custom' : data.settings.fontPreset}
             onChange={(e) =>
               updateData((prev) => ({
                 ...prev,
-                settings: { ...prev.settings, fontPreset: e.target.value }
+                settings: { ...prev.settings, fontPreset: e.target.value, customFont: undefined }
               }))
             }
             className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--heading)]"
           >
+            {data.settings.customFont && (
+              <option value="custom">{data.settings.customFont.family}</option>
+            )}
             {FONT_PRESETS.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.label}
               </option>
             ))}
           </select>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <label className="relative cursor-pointer overflow-hidden rounded-lg border border-[var(--primary-border)] bg-[var(--primary-soft)] px-3 py-2 text-sm font-semibold text-[var(--primary)] focus-within:ring-2">
+              <Upload size={15} className="mr-2 inline" />
+              {dict.uploadFont}
+              <input
+                type="file"
+                id="cv-custom-font"
+                accept=".ttf,.otf"
+                className="absolute inset-0 w-full cursor-pointer opacity-0"
+                onChange={async (event) => {
+                  const file = event.target.files?.[0];
+                  event.target.value = '';
+                  if (!file) return;
+                  try {
+                    const customFont = await readCustomFont(file);
+                    if (activeDraftId !== useCvStore.getState().activeDraftId) return;
+                    updateData((prev) => ({ ...prev, settings: { ...prev.settings, customFont } }));
+                  } catch {
+                    onToast(dict.badFont);
+                  }
+                }}
+              />
+            </label>
+            {data.settings.customFont && (
+              <button
+                className="cursor-pointer text-xs font-semibold text-[var(--danger)]"
+                onClick={() =>
+                  updateData((prev) => ({
+                    ...prev,
+                    settings: { ...prev.settings, customFont: undefined }
+                  }))
+                }
+              >
+                {dict.removeFont}
+              </button>
+            )}
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">{dict.fontHint}</p>
         </div>
 
         <label className="block text-xs text-[var(--body)]">
@@ -235,7 +266,7 @@ export function DesignPanel({ lang, onToast }: DesignPanelProps) {
                 }))
               }
             />
-            <span>Language bars</span>
+            <span>{lang === 'km' ? 'របារកម្រិតភាសា' : 'Language bars'}</span>
           </label>
           <label className="inline-flex items-center gap-1.5 cursor-pointer">
             <input
@@ -248,16 +279,16 @@ export function DesignPanel({ lang, onToast }: DesignPanelProps) {
                 }))
               }
             />
-            <span>Page numbers</span>
+            <span>{lang === 'km' ? 'លេខទំព័រ' : 'Page numbers'}</span>
           </label>
         </div>
       </div>
 
       {/* Multi-Draft IndexedDB Management & JSON Backup */}
-      <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
+      <details className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+        <summary className="cursor-pointer font-semibold text-[var(--heading)]">
           {dict.backupHeading}
-        </h3>
+        </summary>
 
         <div className="space-y-2">
           <div className="flex items-center gap-2">
@@ -359,7 +390,11 @@ export function DesignPanel({ lang, onToast }: DesignPanelProps) {
             onClick={async () => {
               if (window.confirm(dict.confirmClearAll)) {
                 await clearAllLocalData();
-                onToast(lang === 'km' ? 'បានសម្អាតទិន្នន័យក្នុងឧបករណ៍ទាំងអស់។' : 'Cleared all local browser CV data.');
+                onToast(
+                  lang === 'km'
+                    ? 'បានសម្អាតទិន្នន័យក្នុងឧបករណ៍ទាំងអស់។'
+                    : 'Cleared all local browser CV data.'
+                );
               }
             }}
             className="inline-flex min-h-[34px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold text-[var(--danger)] hover:bg-[var(--danger-soft)] cursor-pointer"
@@ -376,7 +411,7 @@ export function DesignPanel({ lang, onToast }: DesignPanelProps) {
           onChange={handleImportJson}
           className="hidden"
         />
-      </div>
+      </details>
     </div>
   );
 }

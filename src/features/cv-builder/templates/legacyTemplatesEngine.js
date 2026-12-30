@@ -463,12 +463,23 @@
 
   function renderFooterHtml(data, pageNum, totalPages) {
     if (!data.settings.showPageNumbers || totalPages <= 1) return '';
+    const identity = [data.personal.fullName, data.personal.jobTitle].filter(Boolean).join(' — ');
     return `
       <footer class="cv-page-footer">
-        <span>${esc(data.personal.fullName)} — ${esc(data.personal.jobTitle)}</span>
-        <span>Page ${pageNum} of ${totalPages}</span>
-      </footer>
-    `;
+        <span class="cv-footer-title">${esc(identity)}</span>
+        <span class="cv-page-count">Page ${pageNum} of ${totalPages}</span>
+      </footer>`;
+  }
+
+  // Measure with the same font, margins and column layout as the finished page.
+  function measureFooter(sheet, data, minimumMm) {
+    const html = renderFooterHtml(data, 99, 99);
+    if (!html) return 7 * MM_TO_PX;
+    sheet.insertAdjacentHTML('beforeend', html);
+    const footer = sheet.lastElementChild;
+    const height = footer.getBoundingClientRect().height;
+    footer.remove();
+    return Math.max(minimumMm * MM_TO_PX, Math.ceil(height) + 2);
   }
 
   /* ------------------------------------------------------------------------
@@ -481,13 +492,10 @@
       units.push(...buildSectionUnits(sec, data, templateId));
     });
 
-    const footerReservePx = data.settings.showPageNumbers ? 16 * MM_TO_PX : 7 * MM_TO_PX;
 
     function createSheetShell(isContinuation) {
       const sheet = document.createElement('article');
-      sheet.className = `cv-sheet tpl-${templateId}${isContinuation ? ' is-continuation' : ''}${
-        data.settings.showPageNumbers ? '' : ' no-page-footer'
-      }`;
+      sheet.className = `cv-sheet tpl-${templateId}${isContinuation ? ' is-continuation' : ''}`;
       applySheetStyleVars(sheet, data);
 
       if (templateId === 'software-engineer') {
@@ -522,6 +530,7 @@
     let current = createSheetShell(false);
     current.sheet.classList.add('cv-measure-sheet');
     sandbox.appendChild(current.sheet);
+    const footerReservePx = measureFooter(current.sheet, data, 16);
     let hasAddedBodyUnit = false;
 
     for (let i = 0; i < units.length; i++) {
@@ -584,13 +593,10 @@
     });
 
     const contacts = getContactList(data.personal);
-    const footerReservePx = data.settings.showPageNumbers ? 17 * MM_TO_PX : 7 * MM_TO_PX;
 
     function createTwoColShell(isContinuation) {
       const sheet = document.createElement('article');
-      sheet.className = `cv-sheet tpl-${templateId}${isContinuation ? ' is-continuation' : ''}${
-        data.settings.showPageNumbers ? '' : ' no-page-footer'
-      }`;
+      sheet.className = `cv-sheet tpl-${templateId}${isContinuation ? ' is-continuation' : ''}`;
       applySheetStyleVars(sheet, data);
 
       const shell = document.createElement('div');
@@ -638,11 +644,13 @@
     // Measure sidebar pages independently & main pages independently
     sandbox.innerHTML = '';
 
+    let footerReservePx;
     function paginateColumn(units, colKey) {
       const colPages = [];
       let shellObj = createTwoColShell(false);
       shellObj.sheet.classList.add('cv-measure-sheet');
       sandbox.appendChild(shellObj.sheet);
+      footerReservePx ??= measureFooter(shellObj.sheet, data, 17);
       let colEl = shellObj[colKey];
       let currentNodes = [];
       let added = false;

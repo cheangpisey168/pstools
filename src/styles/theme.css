@@ -1,19 +1,19 @@
 /* ==========================================================================
-   ProTools Studio V2.0 — Semantic Design Tokens (Light Default + Dark)
+   PS Tools V2.0 — Semantic Design Tokens (Light Default + Dark)
    ========================================================================== */
 
 :root {
-  --bg: #F8FAFC;
+  --bg: #F6F8FA;
   --surface: #FFFFFF;
   --surface-elevated: #F1F5F9;
-  --primary: #2563EB;
-  --primary-hover: #1D4ED8;
-  --primary-soft: #EFF6FF;
-  --primary-border: #BFDBFE;
+  --primary: #087C70;
+  --primary-hover: #066459;
+  --primary-soft: #E2F6F0;
+  --primary-border: #ADE2D7;
   --on-primary: #FFFFFF;
-  --heading: #0F172A;
-  --body: #475569;
-  --muted: #64748B;
+  --heading: #172532;
+  --body: #485B6B;
+  --muted: #5F7080;
   --border: #E2E8F0;
   --border-strong: #CBD5E1;
   --success: #15803D;
@@ -21,7 +21,7 @@
   --success-border: #BBF7D0;
   --danger: #DC2626;
   --danger-soft: #FEF2F2;
-  --focus-ring: rgba(37, 99, 235, 0.32);
+  --focus-ring: rgba(8, 124, 112, 0.32);
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
@@ -34,10 +34,10 @@
   --bg: #0B1120;
   --surface: #151E30;
   --surface-elevated: #1E293B;
-  --primary: #60A5FA;
-  --primary-hover: #93C5FD;
-  --primary-soft: rgba(96, 165, 250, 0.14);
-  --primary-border: rgba(96, 165, 250, 0.32);
+  --primary: #64E1C9;
+  --primary-hover: #95F4DD;
+  --primary-soft: rgba(100, 225, 201, 0.14);
+  --primary-border: rgba(100, 225, 201, 0.32);
   --on-primary: #0B1120;
   --heading: #F8FAFC;
   --body: #CBD5E1;
@@ -49,7 +49,7 @@
   --success-border: rgba(74, 222, 128, 0.32);
   --danger: #F87171;
   --danger-soft: rgba(248, 113, 113, 0.14);
-  --focus-ring: rgba(96, 165, 250, 0.42);
+  --focus-ring: rgba(100, 225, 201, 0.42);
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
   --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);

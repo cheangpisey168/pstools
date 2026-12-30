@@ -31,48 +31,37 @@ export function A4PreviewStage({
     if (!vp) return;
     const availW = Math.max(280, vp.clientWidth - 40);
     const a4Px = 794;
-    const next = Math.max(0.42, Math.min(1.05, Math.round((availW / a4Px) * 100) / 100));
+    const next = Math.max(0.3, Math.min(1.05, Math.floor((availW / a4Px) * 100) / 100));
     setZoom(next);
   }, []);
 
   React.useEffect(() => {
-    fitToViewport();
-    const onResize = () => fitToViewport();
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, [fitToViewport, sidebarCollapsed]);
-
-  React.useEffect(() => {
-    let cancelled = false;
-    const timer = setTimeout(async () => {
-      if (!pagesRef.current || !sandboxRef.current) return;
-      try {
-        const count = await renderCvPagesToDom(data, pagesRef.current, sandboxRef.current);
-        if (!cancelled) setPageCount(count);
-      } catch (err) {
-        console.error('CV render error:', err);
-      }
-    }, 80);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [data, pagesRef]);
-
-  // Re-paginate once web fonts finish loading so A4 heights stay pixel-accurate
-  React.useEffect(() => {
-    if (typeof document === 'undefined' || !document.fonts?.ready) return;
-    let active = true;
-    document.fonts.ready.then(async () => {
-      if (!active || !pagesRef.current || !sandboxRef.current) return;
-      const count = await renderCvPagesToDom(data, pagesRef.current, sandboxRef.current);
-      if (active) setPageCount(count);
+    const vp = viewportRef.current;
+    if (!vp) return;
+    const observer = new ResizeObserver(() => {
+      if (vp.clientWidth) fitToViewport();
     });
+    observer.observe(vp);
+    return () => observer.disconnect();
+  }, [fitToViewport]);
+
+  React.useEffect(() => {
+    let current = true;
+    const pages = pagesRef.current;
+    const sandbox = sandboxRef.current;
+    if (!pages || !sandbox) return;
+    const timer = window.setTimeout(() => {
+      renderCvPagesToDom(data, pages, sandbox, () => current)
+        .then((count) => {
+          if (current) setPageCount(count);
+        })
+        .catch((err) => console.error('CV render error:', err));
+    }, 45);
     return () => {
-      active = false;
+      current = false;
+      window.clearTimeout(timer);
     };
-  }, [data, pagesRef]);
+  }, [data, lang, pagesRef]);
 
   return (
     <section
@@ -85,6 +74,7 @@ export function A4PreviewStage({
           <button
             type="button"
             onClick={onToggleSidebar}
+            aria-pressed={!sidebarCollapsed}
             aria-label="Toggle editor sidebar"
             title="Toggle editor sidebar"
             className="hidden h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--heading)] hover:bg-[var(--surface-elevated)] lg:inline-flex cursor-pointer"
@@ -92,10 +82,10 @@ export function A4PreviewStage({
             <PanelLeft className="h-4 w-4" aria-hidden="true" />
           </button>
           <span className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs font-medium text-[var(--body)]">
-            A4 (210 × 297 mm) • {pageCount} {pageCount === 1 ? dict.pageLabel : dict.pagesLabel}
+            A4 · {pageCount} {pageCount === 1 ? dict.pageLabel : dict.pagesLabel}
           </span>
           <span className="hidden rounded-full border border-[var(--success-border)] bg-[var(--success-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--success)] sm:inline-block">
-            {dict.atsReady}
+            {dict.mobilePreview}
           </span>
         </div>
 
@@ -103,7 +93,7 @@ export function A4PreviewStage({
           <button
             type="button"
             aria-label="Zoom Out"
-            onClick={() => setZoom((z) => Math.max(0.42, Math.round((z - 0.1) * 100) / 100))}
+            onClick={() => setZoom((z) => Math.max(0.3, Math.round((z - 0.1) * 100) / 100))}
             className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--heading)] hover:bg-[var(--surface-elevated)] cursor-pointer"
           >
             <Minus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -130,21 +120,18 @@ export function A4PreviewStage({
       </div>
 
       {/* Scrollable Scaled A4 Viewport */}
-      <div
-        ref={viewportRef}
-        className="preview-viewport flex-1 overflow-auto p-5"
-      >
+      <div ref={viewportRef} className="preview-viewport flex-1 overflow-auto p-5">
         <div
-          className="preview-scale-wrapper mx-auto origin-top"
+          className="preview-scale-wrapper mx-auto overflow-clip"
           style={{
-            width: '210mm',
-            transform: `scale(${zoom})`,
-            transformOrigin: 'top center'
+            width: `calc(210mm * ${zoom})`,
+            height: `calc((297mm * ${pageCount} + ${24 * (pageCount - 1)}px) * ${zoom})`
           }}
         >
           <div
             ref={pagesRef}
             id="cv-pages-stack"
+            style={{ width: '210mm', transform: `scale(${zoom})`, transformOrigin: 'top left' }}
             className="cv-pages-stack flex flex-col items-center gap-6"
             aria-live="polite"
           />

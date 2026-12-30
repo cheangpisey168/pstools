@@ -32,3 +32,10 @@ export async function exportCvToDocx(data: CvData): Promise<string> {
   const engine = await loadDocxEngine();
   return engine.exportToDocx(data);
 }
+
+export async function createCvWordFile(data: CvData): Promise<File> {
+  const blob = await generateCvDocxBlob(data);
+  const name = (data.personal.fullName || 'CV').trim().replace(/[^a-zA-Z0-9\u1780-\u17FF]+/g, '_');
+  const template = data.settings.template.replace(/-/g, '_');
+  return new File([blob], name + '_CV_' + template + '.docx', { type: blob.type });
+}

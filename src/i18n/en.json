@@ -1,10 +1,10 @@
 {
   "site": {
-    "name": "ProTools Studio",
+    "name": "PS Tools",
     "tagline": "Free Online Document & Productivity Tools",
-    "description": "Create your CV and prepare professional documents directly in your browser, in English or Khmer.",
+    "description": "Free tools for everyday work, in English and Khmer.",
     "skipToContent": "Skip to main content",
-    "copyright": "ProTools Studio. All rights reserved."
+    "copyright": "PS Tools. All rights reserved."
   },
   "nav": {
     "home": "Home",
@@ -20,20 +20,6 @@
     "themeDark": "Dark",
     "themeSystem": "System"
   },
-  "hero": {
-    "eyebrow": "Browser-Based Productivity Platform",
-    "title": "Create professional documents with ease.",
-    "description": "Create your CV and prepare professional documents directly in your browser, in English or Khmer—free with no account required.",
-    "primaryCta": "Create My CV",
-    "secondaryCta": "Explore Tools",
-    "highlights": [
-      "Free to use with no registration",
-      "English & Khmer Unicode ready",
-      "Saved privately in your browser"
-    ],
-    "previewTitle": "Executive CV Studio — A4 Live Preview",
-    "previewBadge": "A4 (210 × 297 mm) • PDF & Word (.docx)"
-  },
   "featured": {
     "eyebrow": "Available Now",
     "heading": "Featured Productivity Tool",
@@ -45,10 +31,10 @@
   "tools": {
     "cvBuilder": {
       "name": "Executive CV Studio",
-      "description": "Build polished A4 resumes in English or Khmer Unicode with 10 executive and ATS-friendly templates, live auto-pagination, Print A4, high-resolution PDF export, and editable Microsoft Word (.docx) export."
+      "description": "Build a CV in English or Khmer and export to PDF or Word."
     },
-    "directoryTitle": "All Productivity Tools",
-    "directoryDesc": "Browser-based document tools designed for clean formatting, bilingual typography, and private local processing.",
+    "directoryTitle": "All tools",
+    "directoryDesc": "Browse by category or search for a task. Choose Available now to see tools you can use today.",
     "availableHeading": "Available Tools",
     "openTool": "Open Tool"
   },
@@ -59,38 +45,38 @@
     "badge": "Planned",
     "coverLetter": {
       "name": "Cover Letter Builder",
-      "description": "Write structured cover letters matched to your CV template with clean A4 PDF and Word export."
+      "description": "Write a cover letter that matches your CV."
     },
     "invoiceMaker": {
       "name": "Invoice & Quotation Maker",
-      "description": "Generate multi-currency USD and KHR invoices, quotations, and receipts locally in your browser."
+      "description": "Create invoices and quotes in USD or KHR."
     },
     "pdfTools": {
       "name": "PDF & Image Tools",
-      "description": "Fast, private browser utilities for everyday PDF and image preparation without uploading files."
+      "description": "Prepare PDFs and images in your browser."
     }
   },
   "howItWorks": {
     "eyebrow": "Simple Workflow",
-    "heading": "Three steps from draft to finished document",
+    "heading": "How it works",
     "description": "Start right away on desktop or mobile—no software installation or sign-up required.",
     "steps": [
       {
-        "title": "Choose a template.",
-        "description": "Select from 10 clean corporate, technical, executive, or ATS-friendly A4 layouts."
+        "title": "Choose a template",
+        "description": "Pick a layout in Design. You can switch templates anytime."
       },
       {
-        "title": "Enter your information.",
-        "description": "Edit your profile, experience, skills, and education live in English or Khmer."
+        "title": "Add your details",
+        "description": "Fill in your profile, experience and skills as you preview your CV."
       },
       {
-        "title": "Download your document.",
-        "description": "Export a crisp A4 PDF, an editable Word (.docx) file, or print directly from your browser."
+        "title": "Download your CV",
+        "description": "Save a PDF, download an editable Word file or print on A4 paper."
       }
     ]
   },
   "benefits": {
-    "eyebrow": "Why ProTools Studio",
+    "eyebrow": "Why PS Tools",
     "heading": "Built for clarity, speed, and privacy",
     "description": "Practical document tools engineered around verified browser capabilities.",
     "items": [
@@ -136,7 +122,7 @@
     "description": "Straightforward answers about pricing, data storage, Khmer Unicode, and exports.",
     "items": [
       {
-        "q": "Is ProTools Studio free to use?",
+        "q": "Is PS Tools free to use?",
         "a": "Yes. Executive CV Studio and all educational guides are free to use without mandatory registration or paid plans."
       },
       {
@@ -153,7 +139,7 @@
       },
       {
         "q": "Can I export both PDF and editable Microsoft Word (.docx)?",
-        "a": "Yes. You can export high-resolution multi-page A4 PDFs, editable Microsoft Word (.docx) documents, or use Print A4 to save selectable vector text PDFs for ATS portals."
+        "a": "Yes. Export PDF saves each A4 page as a fixed image. Choose Word for editable text, or Print A4 and Save as PDF if you need selectable text."
       },
       {
         "q": "Does it work on mobile devices?",
@@ -166,7 +152,7 @@
     "resources": "Resources",
     "company": "Company",
     "legal": "Legal",
-    "allTools": "Available Tools",
+    "allTools": "All tools",
     "cvBuilder": "CV Builder",
     "guides": "Guides",
     "faq": "FAQ",
@@ -190,7 +176,7 @@
     "saveSnapshot": "Save",
     "printA4": "Print A4",
     "exportPdf": "Export PDF",
-    "exportDocx": "Export Word (.docx)",
+    "exportDocx": "Export Word",
     "exportingPdf": "Generating PDF…",
     "exportingDocx": "Generating Word…",
     "tabProfile": "Profile",
@@ -202,14 +188,14 @@
     "fit": "Fit",
     "pageLabel": "Page",
     "pagesLabel": "Pages",
-    "personalHeading": "Personal & Contact Information",
-    "photoHeading": "Profile Photo",
+    "personalHeading": "Personal details",
+    "photoHeading": "Profile photo",
     "uploadPhoto": "Upload Photo",
     "restorePhoto": "Default",
     "removePhoto": "Remove",
     "showPhoto": "Show Photo",
-    "fullName": "Full Name (English or Khmer)",
-    "jobTitle": "Target Job Title",
+    "fullName": "Full name",
+    "jobTitle": "Job title",
     "phone": "Phone Number",
     "email": "Email Address",
     "location": "Location",
@@ -228,14 +214,14 @@
     "addCustomSection": "+ Add Custom Section",
     "addItem": "+ Add Entry",
     "remove": "Remove",
-    "templateHeading": "CV Template (10 Layouts)",
+    "templateHeading": "Template",
     "colorHeading": "Accent Color",
-    "typographyHeading": "Typography & Spacing",
-    "fontPreset": "Font Pairing (English + Khmer)",
+    "typographyHeading": "Fonts & spacing",
+    "fontPreset": "Font pairing",
     "fontSize": "Font Size",
     "lineHeight": "Line Height",
     "pageMargin": "Page Margin",
-    "backupHeading": "Local Drafts & Backup",
+    "backupHeading": "Drafts & backups",
     "exportJson": "Export JSON",
     "importJson": "Import JSON",
     "resetDefault": "Reset Sample CV",
@@ -243,6 +229,43 @@
     "confirmReset": "Reset the active CV back to the default sample profile?",
     "confirmClearAll": "Delete all locally saved CV drafts from this browser? Export JSON first if you want to keep a copy.",
     "validationEmail": "Please enter a valid email address.",
-    "validationRequired": "This field is required."
+    "validationRequired": "This field is required.",
+    "uploadFont": "Upload font",
+    "fontHint": "TTF or OTF, up to 5 MB. Saved in this draft and its JSON backup. Install the same font on any computer editing the Word file.",
+    "badFont": "Choose a valid TTF or OTF file up to 5 MB.",
+    "removeFont": "Remove font",
+    "pdfLabel": "Fixed layout",
+    "wordLabel": "Editable",
+    "unsaved": "Save failed",
+    "links": "Social profiles & website",
+    "next": "Next"
+  },
+  "library": {
+    "headline": "Free online tools",
+    "intro": "Create documents and get things done in English or Khmer. No sign-up or installation needed.",
+    "search": "Search tools",
+    "all": "All tools",
+    "categories": "Categories",
+    "saved": "Favorites",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "clear": "Reset filters",
+    "empty": "No matching tools found.",
+    "noSaved": "Use the star on a tool to save it here.",
+    "live": "Available",
+    "available": "Available now",
+    "guideSearch": "Search guides",
+    "tips": "Guides & tips",
+    "category": {
+      "career": "Career",
+      "business": "Business",
+      "pdf": "PDF & images",
+      "image": "Images",
+      "utilities": "Utilities"
+    },
+    "accent": "for everyday work.",
+    "browse": "Explore tools",
+    "viewAll": "View all tools",
+    "searchAction": "Search"
   }
 }

@@ -44,6 +44,7 @@ export interface CvSettings {
   template: TemplateId;
   themeColor: string;
   fontPreset: string;
+  customFont?: { family: string; source: string };
   fontSize: number;
   lineHeight: number;
   pageMargin: number;
