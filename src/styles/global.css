@@ -69,3 +69,5 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+html:not([data-analytics]) [data-manage-analytics] { display: none; }

@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import Analytics from '@/components/Analytics.astro';
 import SEOHead from '@/components/shared/SEOHead.astro';
 import type { Locale } from '@/config/site';
 import { ADS_ENABLED, evaluateAdEligibility, type PageType } from '@/config/advertising';
@@ -101,5 +102,6 @@ const pageAllowsAds =
   </head>
   <body class:list={['flex min-h-screen flex-col', bodyClass]}>
     <slot />
+    {import.meta.env.PROD && pageType !== "404" && <Analytics path={canonicalPath} />}
   </body>
 </html>

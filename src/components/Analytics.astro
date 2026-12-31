@@ -1,0 +1,53 @@
+---
+import { CV_TEMPLATES } from '@/features/cv-builder/utils/defaultData';
+interface Props { path: string }
+const id = import.meta.env.PUBLIC_GA4_ID ?? '';
+---
+<aside hidden id="analytics-consent" class="no-print" tabindex="-1"
+  data-measurement={id} data-path={Astro.props.path}
+  data-templates={Astro.props.path.endsWith('/cv-builder/') ? CV_TEMPLATES.map(t=>t.id).join(',') : undefined}>
+  <button hidden data-close><span lang="en">Close</span><span lang="km">បិទ</span></button>
+  <h2>
+    <span lang="en">Allow analytics?</span>
+    <span lang="km">អនុញ្ញាតឱ្យវិភាគការប្រើប្រាស់?</span>
+  </h2>
+  <p>
+    <span lang="en">With your permission, Google Analytics uses cookies to measure page visits and tool use. Your CV stays on this device.</span>
+    <span lang="km">បើអ្នកយល់ព្រម Google Analytics នឹងប្រើខូឃីដើម្បីវាស់ចំនួនទស្សនាទំព័រ និងការប្រើឧបករណ៍។ CV របស់អ្នកនៅលើឧបករណ៍នេះ។</span>
+  </p>
+  <div class="choices">
+    <button data-choice="yes"><span lang="en">Accept Analytics</span><span lang="km">យល់ព្រមឱ្យវិភាគ</span></button>
+    <button data-choice="no"><span lang="en">Reject Analytics</span><span lang="km">បដិសេធការវិភាគ</span></button>
+  </div>
+  <details>
+    <summary><span lang="en">Manage Preferences</span><span lang="km">គ្រប់គ្រងជម្រើស</span></summary>
+    <p>
+      <span lang="en">Analytics is optional. Both choices keep local drafts and settings available. <a href="/en/cookie-policy/">Cookie Policy</a></span>
+      <span lang="km">ការវិភាគជាជម្រើស។ អ្នកអាចរក្សាទុកសេចក្តីព្រាង និងការកំណត់បានទោះជ្រើសរើសមួយណាក៏ដោយ។ <a href="/km/cookie-policy/">គោលការណ៍ខូឃី</a></span>
+    </p>
+    <button hidden data-withdraw data-choice="no"><span lang="en">Withdraw consent</span><span lang="km">ដកការយល់ព្រម</span></button>
+  </details>
+  <p role="status" hidden><span lang="en">Could not save your choice. Analytics is off.</span><span lang="km">មិនអាចរក្សាទុកជម្រើសបានទេ។ ការវិភាគត្រូវបានបិទ។</span></p>
+</aside>
+<script>
+  import { initAnalytics } from '@/lib/analytics';
+  const panel = document.getElementById('analytics-consent');
+  if (panel) initAnalytics(panel);
+</script>
+<style>
+  :global(html[lang=en]) [lang=km], :global(html[lang=km]) [lang=en] { display:none }
+  aside {
+    position:fixed; inset:auto 1rem 1rem auto; z-index:1000; width:min(28rem,calc(100% - 2rem));
+    max-height:85dvh; overflow:auto; padding:1rem; border-radius:1rem;
+    background:var(--surface); color:var(--body); box-shadow:var(--shadow-md);
+    border:1px solid var(--border-strong); font-size:.9rem;
+  }
+  h2 { font-size:1.1rem; font-weight:700; color:var(--heading) }
+  .choices { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin:.8rem 0 }
+  button { cursor:pointer; padding:.4rem; min-height:44px; background:var(--surface-elevated);
+    border:1px solid var(--border-strong); border-radius:.6rem; color:var(--heading); font-weight:600 }
+  [data-close] { float:right; margin-left:.5rem }
+  button:hover { border-color:var(--primary) }
+  summary,a { cursor:pointer; color:var(--primary); text-decoration:underline }
+  @media print { aside {display:none} }
+</style>

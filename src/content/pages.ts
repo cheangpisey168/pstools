@@ -5,6 +5,27 @@ export interface InfoSection {
   paragraphs: string[];
 }
 
+const analyticsInfo = {
+  en: {
+    heading: 'Optional Google Analytics 4',
+    paragraphs: [
+      'Only after you accept, Google receives page and guide visits, tool openings, template IDs, print requests, export formats, language and theme changes. We use these counts to improve PS Tools. Google also receives browser and device information and your IP address when connecting. Advertising features are off.',
+      'We use predefined page paths without queries, fragments or referring URLs. We exclude form values, searches, CV contents, photos, filenames, custom font names and draft data.',
+      'This browser remembers your choice in localStorage (pt-analytics-v1) until you change it or clear storage. If accepted, first-party _ga and _ga_* cookies distinguish visits and sessions for up to one year, renewed on use. Rejecting keeps all tools available.',
+      'Use Manage Preferences in the footer or the CV Design tab to withdraw consent. This stops future measurement and clears our analytics cookies in this browser. It does not erase data already sent to Google.'
+    ]
+  },
+  km: {
+    heading: 'ការវិភាគតាម Google Analytics 4 តាមជម្រើស',
+    paragraphs: [
+      'លុះត្រាតែអ្នកយល់ព្រម ទើប Google ទទួលព័ត៌មានអំពីការចូលមើលទំព័រ និងអត្ថបទ ការបើកឧបករណ៍ លេខសម្គាល់គំរូ សំណើបោះពុម្ព ទម្រង់នាំចេញ ការប្ដូរភាសា និងពណ៌ផ្ទៃ។ យើងប្រើស្ថិតិនេះដើម្បីកែលម្អ PS Tools។ Google ក៏ទទួលព័ត៌មានអំពីកម្មវិធីរុករក ឧបករណ៍ និងអាសយដ្ឋាន IP ពេលភ្ជាប់។ មុខងារផ្សាយពាណិជ្ជកម្មត្រូវបានបិទ។',
+      'យើងប្រើតែផ្លូវទំព័រដែលកំណត់ជាមុន ដោយមិនផ្ញើប៉ារ៉ាម៉ែត្រ URL ផ្នែកក្រោយសញ្ញា # ឬតំណយោង។ យើងមិនផ្ញើទិន្នន័យសំណុំបែបបទ ពាក្យស្វែងរក ខ្លឹមសារ CV រូបថត ឈ្មោះឯកសារ ឈ្មោះពុម្ពអក្សរផ្ទាល់ខ្លួន ឬទិន្នន័យសេចក្ដីព្រាងទេ។',
+      'កម្មវិធីរុករកចងចាំជម្រើសក្នុង localStorage (pt-analytics-v1) រហូតដល់អ្នកប្ដូរ ឬលុបទិន្នន័យ។ បើអ្នកយល់ព្រម ខូឃី _ga និង _ga_* របស់គេហទំព័រនេះសម្គាល់ការចូលមើល និងវគ្គប្រើប្រាស់រហូតដល់មួយឆ្នាំ ហើយបន្តសុពលភាពពេលប្រើ។ ការបដិសេធមិនប៉ះពាល់ដល់ឧបករណ៍ទេ។',
+      'ជ្រើស «គ្រប់គ្រងជម្រើស» នៅបាតទំព័រ ឬក្នុងផ្ទាំងរចនា CV ដើម្បីដកការយល់ព្រម។ វាបញ្ឈប់ការវិភាគបន្ត និងលុបខូឃីវិភាគក្នុងកម្មវិធីរុករកនេះ ប៉ុន្តែមិនលុបទិន្នន័យដែលបានផ្ញើទៅ Google រួចទេ។'
+    ]
+  }
+};
+
 export interface StaticPageEntry {
   slug: 'about' | 'contact' | 'privacy-policy' | 'terms-of-use' | 'cookie-policy' | 'disclaimer';
   pageType: PageType;
@@ -144,7 +165,8 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
           paragraphs: [
             'Advertising is currently disabled (`ADS_ENABLED = false`). If Google AdSense is enabled in the future on eligible English editorial pages, Google and its partners may use cookies subject to applicable regional consent requirements. Ads will never appear inside the CV editor, personal data forms, document previews, export flows, or Khmer-language pages.'
           ]
-        }
+        },
+        analyticsInfo.en
       ]
     },
     km: {
@@ -169,7 +191,8 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
           paragraphs: [
             'បច្ចុប្បន្នការផ្សាយពាណិជ្ជកម្មត្រូវបានបិទទាំងស្រុង។ ប្រសិនបើបើក Google AdSense នាពេលអនាគត វានឹងពិចារណាតែលើទំព័រអត្ថបទភាសាអង់គ្លេសដែលស្របគោលការណ៍ប៉ុណ្ណោះ ហើយនឹងបិទជានិច្ចលើទំព័រភាសាខ្មែរ និងផ្ទាំងកែសម្រួល CV។'
           ]
-        }
+        },
+        analyticsInfo.km
       ]
     }
   },
@@ -243,7 +266,8 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
           paragraphs: [
             'No advertising scripts or advertising cookies are active. Any future Google AdSense activation on eligible English pages will honor required regional consent frameworks.'
           ]
-        }
+        },
+        analyticsInfo.en
       ]
     },
     km: {
@@ -261,7 +285,8 @@ export const STATIC_PAGES: Record<StaticPageEntry['slug'], StaticPageEntry> = {
           paragraphs: [
             'បច្ចុប្បន្នមិនមានស្គ្រីប ឬខូឃីផ្សាយពាណិជ្ជកម្មណាមួយដំណើរការលើគេហទំព័រនេះឡើយ។'
           ]
-        }
+        },
+        analyticsInfo.km
       ]
     }
   },

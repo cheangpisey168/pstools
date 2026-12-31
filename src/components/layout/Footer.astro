@@ -22,7 +22,8 @@ const year = new Date().getFullYear();
       {[...links.company, ...links.legal].map(item =>
         <a class="hover:text-[var(--primary)]" href={item.href}>{t(lang,item.labelKey)}</a>
       )}
+      <button data-manage-analytics class="cursor-pointer hover:text-[var(--primary)]">{lang==='en' ? 'Manage Preferences' : 'គ្រប់គ្រងជម្រើស'}</button>
     </nav>
-    <a href={lang==='en' ? kmPath : enPath}>{lang==='en' ? 'ខ្មែរ' : 'English'}</a>
+    <a lang={lang==="en" ? "km" : "en"} href={lang==='en' ? kmPath : enPath}>{lang==='en' ? 'ខ្មែរ' : 'English'}</a>
   </div>
 </footer>

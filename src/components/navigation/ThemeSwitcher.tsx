@@ -1,3 +1,4 @@
+import { track } from '@/lib/analytics';
 import * as React from 'react';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import {
@@ -57,6 +58,7 @@ export function ThemeSwitcher({ labels, compact = false }: ThemeSwitcherProps) {
   }, [open]);
 
   function select(next: ThemeMode) {
+    if (next !== mode) track('theme_change', next);
     setMode(next);
     setResolved(applyThemeMode(next, true));
     setOpen(false);

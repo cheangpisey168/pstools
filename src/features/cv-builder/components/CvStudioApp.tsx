@@ -1,3 +1,4 @@
+import { track } from '@/lib/analytics';
 import * as React from 'react';
 import {
   ChevronLeft,
@@ -71,6 +72,7 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
     setLang(nextLang);
     persistLanguage(nextLang);
     document.documentElement.setAttribute('lang', nextLang);
+    if (nextLang !== lang) track('language_change', nextLang);
     try {
       const targetUrl = `/${nextLang}/tools/cv-builder/`;
       if (window.location.pathname !== targetUrl) {
@@ -119,6 +121,7 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
         return;
       }
       const file = await exportCvToPdf(data, pagesRef.current);
+      track('cv_pdf_export');
       showToast(`${lang === 'km' ? 'បានទាញយក' : 'Exported'} ${file}`);
     } catch (err) {
       console.error(err);
@@ -144,6 +147,7 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
         return;
       }
       const file = await exportCvToDocx(data);
+      track('cv_word_export');
       showToast(`${lang === 'km' ? 'បានទាញយក' : 'Exported'} ${file}`);
     } catch (err) {
       console.error(err);
@@ -249,7 +253,10 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
 
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => {
+              track('cv_print');
+              window.print();
+            }}
             className="hidden min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--heading)] hover:bg-[var(--surface-elevated)] md:inline-flex cursor-pointer"
           >
             <Printer className="h-3.5 w-3.5" aria-hidden="true" />

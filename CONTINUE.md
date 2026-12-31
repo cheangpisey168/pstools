@@ -4,9 +4,16 @@
 **ProTools Studio V2.0** is a $0/month static bilingual (**English `/en/`** & **Khmer `/km/`**) productivity platform built with **Astro 7 + React 19 + TypeScript (strict) + Tailwind CSS v4 + Zustand + React Hook Form + Zod + Dexie.js (IndexedDB)**. Currently ships **Executive CV Studio** (10 templates, A4 live pagination, PDF & editable `.docx` export) and **8 bilingual educational guides**.
 
 ## 2. Current Branch & Phase
-- **Git Branch:** `feature/protools-v2-migration` (safe recovery tags: `checkpoint/pre-redesign`, `checkpoint/v1-before-astro-migration`, and untouched V1 on `main`).
-- **Completed:** Phases 0–12 complete; all automated checks green (`astro check`, `eslint`, `vitest`, `astro build`, `playwright`).
-- **Remaining:** Owner review, add verified contact info in `src/content/pages.ts`, set `PUBLIC_SITE_URL`, merge to `main`, push to GitHub, and connect Cloudflare Pages (`DEPLOYMENT_KHMER.md`).
+- The local branch is `main`. Cloudflare Pages builds the static site from GitHub. The GA4 work is local and uncommitted.
+- Production uses `https://pstools.pages.dev`. Set `PUBLIC_GA4_ID` only in the Production build environment. No API secret is needed. Leave Preview unset. A build is required after changing the ID.
+- Keep Google AdSense disabled. Do not add another Google tag through a layout, Cloudflare or Tag Manager.
+
+### Analytics handoff
+- `src/components/Analytics.astro` supplies localized consent controls. The footer and editor Design tab reopen preferences. Only `pt-analytics-v1=yes` enables the asynchronous tag. Withdrawal removes the frame and expires the two host-only GA cookies.
+- `src/lib/analytics.ts` uses one manual page view per document and fixed event fields. The editor changes language in place. Keep `public/metrics/index.html` empty of forms, links and user data. Its no-referrer frame separates automatic measurement from the application DOM but shares the site origin.
+- In GA4 Admin → Data streams → Web stream, switch off Enhanced measurement, including form interactions and browser history views. Check that automatic user-provided data collection and Google signals are off. These remote settings were not inspected.
+- After a separately authorized release, verify with a fresh browser on the production host. Check Network for no tag or collect requests until acceptance, then one page view and the expected custom events in Reports → Realtime. Check withdrawal and an EN/KM visit. Do not use real CV content for testing.
+- `tests/e2e/analytics.spec.ts` serves dist from disk under intercepted HTTPS URLs, applies the built CSP and mocks the tag and collector. Run the build before Playwright.
 
 ## 3. Important File Locations
 - `astro.config.mjs` — Astro static build + React + Tailwind v4 + Sitemap config
@@ -20,11 +27,11 @@
 - `tests/unit/` & `tests/e2e/` — Vitest unit tests & Playwright E2E/9-viewport tests
 
 ## 4. Latest Verified Test Results
-- `npm run check`: 59 files, 0 errors, 0 warnings
+- `npm run check`: 70 files, 0 errors, 0 warnings
 - `npm run lint`: 0 errors, 0 warnings
-- `npm run test`: 10/10 Vitest unit tests passed
+- `npm run test`: 13/13 Vitest unit tests passed
 - `npm run build`: 38 static pages + `sitemap-index.xml` built
-- `npm run test:e2e`: 4/4 Playwright suites passed (9 viewports × EN/KM, 0 overflows, 0 console errors, 0 ad requests, V1 migration + 10 templates + PDF & DOCX export verified)
+- `npm run test:e2e`: 19/19 Playwright tests including seven mocked analytics cases passed (9 viewports × EN/KM, 0 overflows, 0 console errors, 0 ad requests, V1 migration + 10 templates + PDF & DOCX export verified)
 
 ## 5. Commands to Run
 ```powershell
@@ -38,7 +45,7 @@ npm run test:e2e   # Playwright E2E suite
 ```
 
 ## 6. Exact Next Implementation Steps
-1. To launch live: follow `DEPLOYMENT_KHMER.md` (merge `feature/protools-v2-migration` → `main`, push to GitHub, connect Cloudflare Pages: Build `npm run build`, Output `dist`).
+1. Review the production GA4 stream settings and release checks above.
 2. To build Tool #2 (Cover Letter Builder): create `src/features/cover-letter/`, add routes `src/pages/{en,km}/tools/cover-letter.astro`, and update `src/config/tools.ts`.
 
 ## 7. Recovery Instructions

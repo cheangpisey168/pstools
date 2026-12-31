@@ -1,8 +1,13 @@
 # PROGRESS.md — ProTools Studio V2.0
 
 ## Current Status
-**Branch:** `feature/protools-v2-migration`  
-**Phase:** All 12 migration phases completed and verified locally (not pushed or deployed).
+The local branch is `main`. GA4 integration is verified locally. No commit, push or deployment was made.
+
+### GA4 integration
+- The audit found an unused environment placeholder and no existing site tag. Added production-only bilingual opt-in, rejection and withdrawal, localized policies and a no-referrer measurement frame. Approved tag and collection endpoints in the Cloudflare CSP. AdSense stays disabled.
+- Added `tool_open`, `guide_view`, `cv_template_select`, `cv_pdf_export`, `cv_word_export`, `cv_print`, `language_change` and `theme_change`. Downloads count at browser handoff or successful sharing. Printing counts a print request.
+- Astro check passed for 70 files. ESLint passed. Vitest passed 13/13. Astro built 38 pages and the sitemap. Playwright passed 19/19, including seven mocked analytics tests, touch exports, custom font loading, photo processing, migration and all 10 templates. The print test stubs the native print dialog.
+- Production stream configuration and live delivery remain unverified. See CONTINUE.md for the owner checks.
 
 ## Completed Phases
 - [x] **Phase 0:** Audited V1, tagged `checkpoint/v1-before-astro-migration`, branched `feature/protools-v2-migration`, documented `MIGRATION_PLAN.md`.
@@ -19,5 +24,5 @@
 ## Remaining User-Controlled Tasks
 - [ ] Review V2.0 locally (`npm run dev` or `npm run preview`).
 - [ ] Fill in verified contact details in `src/content/pages.ts`.
-- [ ] Merge `feature/protools-v2-migration` to `main`, push to GitHub, and connect Cloudflare Pages following `DEPLOYMENT_KHMER.md`.
+- [ ] Review the GA4 stream settings before release and confirm Realtime after release.
 - [ ] Run live Lighthouse & Core Web Vitals checks against the deployed HTTPS domain.

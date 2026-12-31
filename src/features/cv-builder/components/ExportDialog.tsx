@@ -1,3 +1,4 @@
+import { track } from '@/lib/analytics';
 import { useEffect, useRef, useState } from 'react';
 import { Download, Share2, X } from 'lucide-react';
 import type { Locale } from '@/config/site';
@@ -28,9 +29,17 @@ export function ExportDialog({
     };
   }, [file]);
 
+  const measured = useRef(false);
+  function recordDelivery() {
+    if (measured.current) return;
+    measured.current = true;
+    track(file.type === 'application/pdf' ? 'cv_pdf_export' : 'cv_word_export');
+  }
+
   async function share() {
     try {
       await navigator.share({ files: [file] });
+      recordDelivery();
       close();
     } catch (error) {
       if (!(error instanceof DOMException && error.name === 'AbortError')) setFailed(true);
@@ -72,6 +81,7 @@ export function ExportDialog({
         {url && (
           <a
             href={url}
+            onClick={recordDelivery}
             download={file.name}
             className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--primary)] font-semibold text-[var(--on-primary)]"
           >

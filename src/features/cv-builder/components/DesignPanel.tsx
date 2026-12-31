@@ -1,3 +1,4 @@
+import { track } from '@/lib/analytics';
 import * as React from 'react';
 import { readCustomFont } from '../services/customFont';
 import { Copy, Download, FolderPlus, RotateCcw, Trash2, Upload } from 'lucide-react';
@@ -70,7 +71,11 @@ export function DesignPanel({ lang, onToast }: DesignPanelProps) {
         <select
           aria-label={dict.templateHeading}
           value={data.settings.template}
-          onChange={(event) => setTemplate(event.target.value as typeof data.settings.template)}
+          onChange={(event) => {
+            const id = event.target.value as typeof data.settings.template;
+            setTemplate(id);
+            if (id !== data.settings.template) track('cv_template_select', id);
+          }}
           className="w-full rounded-lg border border-[var(--border-strong)] px-3 py-2 text-sm"
         >
           {CV_TEMPLATES.map((tpl) => (
@@ -412,6 +417,9 @@ export function DesignPanel({ lang, onToast }: DesignPanelProps) {
           className="hidden"
         />
       </details>
+      <button data-manage-analytics className="cursor-pointer text-sm underline">
+        {lang === 'en' ? 'Manage Preferences' : 'គ្រប់គ្រងជម្រើស'}
+      </button>
     </div>
   );
 }
