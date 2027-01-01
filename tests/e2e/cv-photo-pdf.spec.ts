@@ -528,6 +528,10 @@ test.describe('PDF Profile Photo Visual Regression Suite', () => {
       mimeType: 'image/png',
       buffer: portrait
     });
+    await expect(page.locator('#cv-pages-stack .cv-photo-frame img').first()).toHaveAttribute(
+      'src',
+      /^data:image\/(jpeg|png);base64,/
+    );
     await expect(page.locator('[data-save]')).toHaveAttribute('data-save', 'saved');
 
     // 1. Corrupt file upload must show actionable error and NOT wipe existing valid photo

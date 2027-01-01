@@ -59,13 +59,25 @@ test('no tag before consent or after rejection, persistent choice, withdrawal an
 }) => {
   const { requests, events, errors } = await mockSite(page);
   await page.goto(host + '/en/?search=private#private');
-  await page.getByRole('button', { name: 'Reject Analytics' }).click();
+  await expect(page.locator('#analytics-consent')).toBeVisible();
+  // Clicking the × dismiss button rejects analytics and persists the choice across reloads.
+  await page.locator('#analytics-consent [data-close]').click();
+  await expect(page.locator('#analytics-consent')).toBeHidden();
   await page.reload();
   await expect(page.locator('#analytics-consent')).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem('pt-analytics-v1'))).toBe('no');
   expect(requests).toEqual([]);
+  await page.locator('[data-manage-analytics]').click();
+  await page.getByRole('button', { name: 'Reject Analytics' }).click();
+  await expect(page.locator('#analytics-consent')).toBeHidden();
   await page.locator('[data-manage-analytics]').click();
   await page.getByRole('button', { name: 'Accept Analytics' }).click();
   await expect.poll(() => events).toEqual(['page_view']);
+  // Reopening Manage Preferences and clicking × keeps the existing accepted choice intact.
+  await page.locator('[data-manage-analytics]').click();
+  await page.locator('#analytics-consent [data-close]').click();
+  await expect(page.locator('#analytics-consent')).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem('pt-analytics-v1'))).toBe('yes');
   await page.locator('[data-manage-analytics]').click();
   await page.getByRole('button', { name: 'Withdraw consent' }).click();
   await expect(page.locator('iframe')).toHaveCount(0);
@@ -112,10 +124,17 @@ test('editor events under CSP exclude document, upload, URL and referrer data', 
   await page.goto(host + '/en/tools/cv-builder/?email=private#private', {
     referer: host + '/private?q=private'
   });
+  // Consent banner must never auto-popup inside the CV Builder editor.
+  await expect(page.locator('#analytics-consent')).toBeHidden();
   await page.locator('#f-fullName').fill('private name');
   expect(requests).toEqual([]);
+  // Manage Preferences in the Design tab remains accessible to opt in.
+  await page.getByRole('tab', { name: 'Design' }).click();
+  await page.locator('[data-manage-analytics]').click();
+  await expect(page.locator('#analytics-consent')).toBeVisible();
   await page.locator('[data-choice=yes]').click();
   await expect.poll(() => events.length).toBe(2);
+  await page.getByRole('tab', { name: 'Profile' }).click();
   await page.locator('#f-email').fill('private@example.org');
   await page.locator('input[accept="image/*"]').setInputFiles({
     name: 'private.png',
@@ -160,6 +179,9 @@ test.describe('touch export', () => {
   test('closing a ready file sends nothing and repeated taps count once', async ({ page }) => {
     const { events } = await mockSite(page);
     await page.goto(host + '/en/tools/cv-builder/');
+    await expect(page.locator('#analytics-consent')).toBeHidden();
+    await page.getByRole('tab', { name: 'Design' }).tap();
+    await page.locator('[data-manage-analytics]').tap();
     await page.locator('[data-choice=yes]').tap();
     await expect.poll(() => events.length).toBe(2);
     await page.locator('#btn-export-docx').tap();

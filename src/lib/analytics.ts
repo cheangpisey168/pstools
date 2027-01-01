@@ -161,13 +161,43 @@ export function initAnalytics(panel: HTMLElement) {
   const details = panel.querySelector('details')!;
   const withdraw = panel.querySelector<HTMLElement>('[data-withdraw]')!;
   const close = panel.querySelector<HTMLButtonElement>('[data-close]')!;
+  const status = panel.querySelector<HTMLElement>('[role=status]')!;
+
+  function saveChoice(choice: 'yes' | 'no', hideOnError = false) {
+    try {
+      localStorage.setItem(key, choice);
+      status.hidden = true;
+    } catch {
+      stop();
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        /* Storage blocked */
+      }
+      if (hideOnError) {
+        panel.hidden = true;
+      } else {
+        status.hidden = false;
+      }
+      return;
+    }
+    sync();
+  }
+
   close.onclick = () => {
+    const current = preference();
+    if (current !== 'yes' && current !== 'no') {
+      // Dismissing an undecided banner keeps analytics off and remembers the choice.
+      saveChoice('no', true);
+      return;
+    }
     panel.hidden = true;
   };
+
   function sync() {
     const choice = preference();
-    panel.hidden = choice === 'yes' || choice === 'no';
-    close.hidden = !panel.hidden;
+    // Never interrupt the CV Builder editor automatically; Manage Preferences stays accessible in Design.
+    panel.hidden = editor || choice === 'yes' || choice === 'no';
     withdraw.hidden = choice !== 'yes';
     if (choice === 'yes') start();
     else stop();
@@ -175,20 +205,8 @@ export function initAnalytics(panel: HTMLElement) {
 
   panel.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((button) => {
     button.onclick = () => {
-      const choice = button.dataset.choice!;
-      try {
-        localStorage.setItem(key, choice);
-      } catch {
-        stop();
-        try {
-          localStorage.removeItem(key);
-        } catch {
-          /* Storage blocked */
-        }
-        panel.querySelector<HTMLElement>('[role=status]')!.hidden = false;
-        return;
-      }
-      sync();
+      const choice = button.dataset.choice === 'yes' ? 'yes' : 'no';
+      saveChoice(choice);
     };
   });
   document.addEventListener('click', (event) => {
