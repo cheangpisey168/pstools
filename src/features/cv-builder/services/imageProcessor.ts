@@ -224,6 +224,75 @@ export function rasterizeSvgToPngDataUrl(img: HTMLImageElement, targetMaxDim = 6
   }
 }
 
+export interface BakedExportBitmap {
+  canvas: HTMLCanvasElement;
+  width: number;
+  height: number;
+  release: () => void;
+}
+
+/**
+ * Decodes any stored or imported image source (JPEG, PNG, WebP, SVG placeholder,
+ * EXIF-oriented or oversized photo) and bakes it into an upright, EXIF-free,
+ * uncompressed RGBA canvas bitmap ready for reliable 5-argument drawImage()
+ * compositing on iOS Safari CoreGraphics and all desktop/mobile browsers.
+ */
+export async function bakeImageForCanvasExport(
+  src: string,
+  maxDim = 1200
+): Promise<BakedExportBitmap> {
+  const decoded = await decodeImageWithTimeout(src);
+
+  const natW = decoded.naturalWidth;
+  const natH = decoded.naturalHeight;
+  if (natW <= 0 || natH <= 0) {
+    throw new ImageProcessingError('INVALID_DIMENSIONS', 'Decoded image has invalid dimensions.');
+  }
+
+  let targetW: number;
+  let targetH: number;
+  if (isSvgSource(src)) {
+    const svgTarget = Math.min(maxDim, 640);
+    const scale = Math.max(1, svgTarget / Math.max(natW, natH));
+    targetW = Math.max(1, Math.round(natW * scale));
+    targetH = Math.max(1, Math.round(natH * scale));
+  } else {
+    const scale = Math.min(1, maxDim / Math.max(natW, natH));
+    targetW = Math.max(1, Math.round(natW * scale));
+    targetH = Math.max(1, Math.round(natH * scale));
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = targetW;
+  canvas.height = targetH;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) {
+    releaseCanvas(canvas);
+    throw new ImageProcessingError('CANVAS_UNAVAILABLE', 'Canvas 2D context unavailable.');
+  }
+
+  try {
+    ctx.clearRect(0, 0, targetW, targetH);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    // Always use 5-argument drawImage on the full source to bake orientation & pixels cleanly.
+    ctx.drawImage(decoded, 0, 0, targetW, targetH);
+  } catch (err) {
+    releaseCanvas(canvas);
+    throw new ImageProcessingError(
+      'DECODE_FAILED',
+      err instanceof Error ? err.message : 'Failed to bake photo bitmap.'
+    );
+  }
+
+  return {
+    canvas,
+    width: targetW,
+    height: targetH,
+    release: () => releaseCanvas(canvas)
+  };
+}
+
 /**
  * Prepares any stored or imported image source (JPEG, PNG, WebP, SVG placeholder,
  * or oversized raster) into a decoded, verified raster HTMLImageElement ready for

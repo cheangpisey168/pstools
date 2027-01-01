@@ -184,6 +184,41 @@ function expectFourColorPortrait(q: QuadrantRgb, label: string): void {
 }
 
 /**
+ * Verifies the photo fills all four edges of its frame completely (no dark/empty
+ * strip on the right, left, top, or bottom of the inner frame box).
+ */
+function expectEdgeToEdgeFill(img: DecodedPdfPage, box: RelativeBox, label: string): void {
+  // Right edge inside top-right (green) and bottom-right (yellow) quadrants: x = 0.88..0.95
+  const rightTop = sampleAvgRgb(
+    img,
+    box.x + box.w * 0.88,
+    box.y + box.h * 0.2,
+    box.x + box.w * 0.95,
+    box.y + box.h * 0.42
+  );
+  const rightBottom = sampleAvgRgb(
+    img,
+    box.x + box.w * 0.88,
+    box.y + box.h * 0.58,
+    box.x + box.w * 0.95,
+    box.y + box.h * 0.8
+  );
+  // Left edge inside top-left (red) and bottom-left (blue) quadrants: x = 0.05..0.12
+  const leftTop = sampleAvgRgb(
+    img,
+    box.x + box.w * 0.05,
+    box.y + box.h * 0.2,
+    box.x + box.w * 0.12,
+    box.y + box.h * 0.42
+  );
+  expect(rightTop[1], `${label} right-top edge must be green (no dark right strip)`).toBeGreaterThan(130);
+  expect(rightTop[0], `${label} right-top edge red channel`).toBeLessThan(95);
+  expect(rightBottom[0], `${label} right-bottom edge must be yellow (R)`).toBeGreaterThan(195);
+  expect(rightBottom[1], `${label} right-bottom edge must be yellow (G)`).toBeGreaterThan(160);
+  expect(leftTop[0], `${label} left-top edge must be red (R)`).toBeGreaterThan(170);
+}
+
+/**
  * Inserts a valid EXIF APP1 header with Orientation tag (0x0112) right after JPEG SOI (FF D8).
  */
 function injectExifOrientation(jpeg: Buffer, orientation: number): Buffer {
@@ -310,6 +345,7 @@ test.describe('PDF Profile Photo Visual Regression Suite', () => {
       expect(pages.length, `${tpl} page count`).toBeGreaterThanOrEqual(1);
       const q = inspectPhotoQuadrants(pages[0]!, box);
       expectFourColorPortrait(q, tpl);
+      expectEdgeToEdgeFill(pages[0]!, box, tpl);
     }
   });
 
@@ -729,11 +765,74 @@ test.describe('PDF Profile Photo Visual Regression Suite', () => {
           expect(pages.length, `${profile.name} ${tpl} page count`).toBeGreaterThanOrEqual(1);
           const q = inspectPhotoQuadrants(pages[0]!, box);
           expectFourColorPortrait(q, `${profile.name} | ${tpl}`);
+          expectEdgeToEdgeFill(pages[0]!, box, `${profile.name} | ${tpl}`);
         }
+
+        // Also test a wide 16:9 landscape photo cropped into the portrait frame (edge-to-edge, no dark right strip)
+        if (profile.isTouch) {
+          await page.getByRole('tab', { name: 'Profile' }).tap();
+        } else {
+          await page.getByRole('tab', { name: 'Profile' }).click();
+        }
+        const landscape = await generatePortraitBuffer(page, 'image/jpeg', 1200, 675);
+        await page.locator('input[type="file"][accept*="image/"]').setInputFiles({
+          name: 'wide-landscape.jpg',
+          mimeType: 'image/jpeg',
+          buffer: landscape
+        });
+        await page.waitForTimeout(200);
+        const wideBox = await measurePreviewPhotoBox(page, profile.isTouch);
+        const widePdf = profile.isTouch
+          ? await exportPdfBytesTouch(page)
+          : await exportPdfBytesDesktop(page);
+        const widePages = extractAllPdfPageImages(widePdf);
+        expectFourColorPortrait(
+          inspectPhotoQuadrants(widePages[0]!, wideBox),
+          `${profile.name} | 16:9 landscape`
+        );
+        expectEdgeToEdgeFill(widePages[0]!, wideBox, `${profile.name} | 16:9 landscape`);
       } finally {
         await page.close();
         if (launched) await launched.close();
       }
     });
   }
+
+  test('iPhone 15 (WebKit) html2canvas fallback aligns photo frame edge-to-edge without dark strip', async ({
+    baseURL
+  }) => {
+    test.setTimeout(60_000);
+    test.skip(!existsSync(webkit.executablePath()), 'Playwright WebKit is not installed');
+    const wk = await webkit.launch({ channel: 'webkit' });
+    const page = await wk.newPage({ ...devices['iPhone 15'], baseURL });
+    try {
+      await page.goto('/en/tools/cv-builder/', { waitUntil: 'networkidle' });
+      // Force snapshotFonts() to fail so pdfExporter exercises the html2canvas fallback path
+      await page.evaluate(() => {
+        const origFetch = window.fetch;
+        window.fetch = (input, init) => {
+          if (String(input).includes('fonts.gstatic.com')) {
+            return Promise.reject(new Error('Forced font snapshot failure'));
+          }
+          return origFetch(input, init);
+        };
+      });
+      const portrait = await generatePortraitBuffer(page, 'image/jpeg', 600, 450);
+      await page.locator('input[type="file"][accept*="image/"]').setInputFiles({
+        name: 'fallback-portrait.jpg',
+        mimeType: 'image/jpeg',
+        buffer: portrait
+      });
+      await page.waitForTimeout(250);
+      const box = await measurePreviewPhotoBox(page, true);
+      const pdfBytes = await exportPdfBytesTouch(page);
+      const pages = extractAllPdfPageImages(pdfBytes);
+      expect(pages.length).toBeGreaterThanOrEqual(1);
+      expectFourColorPortrait(inspectPhotoQuadrants(pages[0]!, box), 'iPhone 15 html2canvas fallback');
+      expectEdgeToEdgeFill(pages[0]!, box, 'iPhone 15 html2canvas fallback');
+    } finally {
+      await page.close();
+      await wk.close();
+    }
+  });
 });

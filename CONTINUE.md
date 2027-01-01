@@ -10,7 +10,7 @@
 
 ### iOS PDF Profile Photo Fix Handoff
 - `src/features/cv-builder/services/imageProcessor.ts` normalizes uploaded photos via memory-safe Blob URLs (with `FileReader` fallback), preserves EXIF orientation and PNG transparency, rasterizes SVG placeholders to PNG for canvas export, and returns actionable bilingual errors for corrupt/unsupported formats (including HEIC on non-Safari browsers).
-- `src/features/cv-builder/services/pdfExporter.ts` strips `<img>` tags inside `<foreignObject>` / `html2canvas` clones and composites pre-decoded photos directly onto the export `<canvas>` using exact computed clip geometry (`border-radius`, circle/rounded/square, padding, `object-fit: cover`, `object-position`), with pixel verification, a secondary `jsPDF` `addImage` fallback, adaptive iOS canvas scaling, and bilingual `PHOTO_RENDER_FAILED` errors.
+- `src/features/cv-builder/services/pdfExporter.ts` hides `.cv-photo-frame` visually inside `<foreignObject>` / `html2canvas` clones (keeping exact layout space + `-webkit-text-size-adjust: 100%`), bakes photos into upright EXIF-free RGBA canvases (`bakeImageForCanvasExport`), resets canvas transforms (`setTransform(1,0,0,1,0,0)`), uses actual canvas `scaleX`/`scaleY`, and draws the unified photo frame atomically (shadow, background/mat, clipped 5-arg `drawImage` `object-fit: cover` without CoreGraphics 9-arg sub-rect bugs, and crisp border), with pixel verification, a secondary `jsPDF` `addImage` fallback, adaptive iOS canvas scaling, and bilingual `PHOTO_RENDER_FAILED` errors.
 - `tests/e2e/cv-photo-pdf.spec.ts` decodes embedded PDF FlateDecode image streams and verifies real photo pixels across all 10 templates, image formats, EXIF rotation, multi-page/no-photo CVs, EN/KM, Chrome, Android Pixel 5, WebKit Desktop, iPhone 13, and iPhone 15 emulation.
 - Physical iPhone Safari testing is still required on a real device after deploying to confirm camera-roll JPEG/HEIC uploads, Share → Save to Files, and Apple Files PDF viewer rendering.
 
@@ -35,9 +35,9 @@
 ## 4. Latest Verified Test Results
 - `npm run check`: 72 files, 0 errors, 0 warnings, 0 hints
 - `npm run lint`: 0 errors, 0 warnings
-- `npm run test`: 18/18 Vitest unit tests passed (including `tests/unit/photo-and-pdf.test.ts`)
+- `npm run test`: 19/19 Vitest unit tests passed (including `tests/unit/photo-and-pdf.test.ts`)
 - `npm run build`: 38 static pages + `sitemap-index.xml` built
-- `npm run test:e2e`: 26/27 Playwright tests passed (1 skipped: Playwright Firefox binary not installed locally), including pixel-verified PDF photo regression tests across all 10 templates, image formats, EXIF rotation, EN/KM, Chrome, Pixel 5, WebKit Desktop, iPhone 13, and iPhone 15 emulation
+- `npm run test:e2e`: 27/28 Playwright tests passed (1 skipped: Playwright Firefox binary not installed locally), including edge-to-edge photo fill, 16:9 landscape cropping, and iPhone 15 `html2canvas` fallback checks across all 10 templates, image formats, EXIF rotation, EN/KM, Chrome, Pixel 5, WebKit Desktop, iPhone 13, and iPhone 15 emulation
 
 ## 5. Commands to Run
 ```powershell
