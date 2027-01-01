@@ -4,9 +4,15 @@
 **ProTools Studio V2.0** is a $0/month static bilingual (**English `/en/`** & **Khmer `/km/`**) productivity platform built with **Astro 7 + React 19 + TypeScript (strict) + Tailwind CSS v4 + Zustand + React Hook Form + Zod + Dexie.js (IndexedDB)**. Currently ships **Executive CV Studio** (10 templates, A4 live pagination, PDF & editable `.docx` export) and **8 bilingual educational guides**.
 
 ## 2. Current Branch & Phase
-- The local branch is `main`. Cloudflare Pages builds the static site from GitHub. The GA4 work is local and uncommitted.
+- The local branch is `main`. Cloudflare Pages builds the static site from GitHub. The GA4 work and the iOS Safari / WebKit PDF profile photo fix are local and uncommitted.
 - Production uses `https://pstools.pages.dev`. Set `PUBLIC_GA4_ID` only in the Production build environment. No API secret is needed. Leave Preview unset. A build is required after changing the ID.
 - Keep Google AdSense disabled. Do not add another Google tag through a layout, Cloudflare or Tag Manager.
+
+### iOS PDF Profile Photo Fix Handoff
+- `src/features/cv-builder/services/imageProcessor.ts` normalizes uploaded photos via memory-safe Blob URLs (with `FileReader` fallback), preserves EXIF orientation and PNG transparency, rasterizes SVG placeholders to PNG for canvas export, and returns actionable bilingual errors for corrupt/unsupported formats (including HEIC on non-Safari browsers).
+- `src/features/cv-builder/services/pdfExporter.ts` strips `<img>` tags inside `<foreignObject>` / `html2canvas` clones and composites pre-decoded photos directly onto the export `<canvas>` using exact computed clip geometry (`border-radius`, circle/rounded/square, padding, `object-fit: cover`, `object-position`), with pixel verification, a secondary `jsPDF` `addImage` fallback, adaptive iOS canvas scaling, and bilingual `PHOTO_RENDER_FAILED` errors.
+- `tests/e2e/cv-photo-pdf.spec.ts` decodes embedded PDF FlateDecode image streams and verifies real photo pixels across all 10 templates, image formats, EXIF rotation, multi-page/no-photo CVs, EN/KM, Chrome, Android Pixel 5, WebKit Desktop, iPhone 13, and iPhone 15 emulation.
+- Physical iPhone Safari testing is still required on a real device after deploying to confirm camera-roll JPEG/HEIC uploads, Share → Save to Files, and Apple Files PDF viewer rendering.
 
 ### Analytics handoff
 - `src/components/Analytics.astro` supplies localized consent controls. The footer and editor Design tab reopen preferences. Only `pt-analytics-v1=yes` enables the asynchronous tag. Withdrawal removes the frame and expires the two host-only GA cookies.
@@ -27,11 +33,11 @@
 - `tests/unit/` & `tests/e2e/` — Vitest unit tests & Playwright E2E/9-viewport tests
 
 ## 4. Latest Verified Test Results
-- `npm run check`: 70 files, 0 errors, 0 warnings
+- `npm run check`: 72 files, 0 errors, 0 warnings, 0 hints
 - `npm run lint`: 0 errors, 0 warnings
-- `npm run test`: 13/13 Vitest unit tests passed
+- `npm run test`: 18/18 Vitest unit tests passed (including `tests/unit/photo-and-pdf.test.ts`)
 - `npm run build`: 38 static pages + `sitemap-index.xml` built
-- `npm run test:e2e`: 19/19 Playwright tests including seven mocked analytics cases passed (9 viewports × EN/KM, 0 overflows, 0 console errors, 0 ad requests, V1 migration + 10 templates + PDF & DOCX export verified)
+- `npm run test:e2e`: 26/27 Playwright tests passed (1 skipped: Playwright Firefox binary not installed locally), including pixel-verified PDF photo regression tests across all 10 templates, image formats, EXIF rotation, EN/KM, Chrome, Pixel 5, WebKit Desktop, iPhone 13, and iPhone 15 emulation
 
 ## 5. Commands to Run
 ```powershell

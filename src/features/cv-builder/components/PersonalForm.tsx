@@ -6,7 +6,10 @@ import type { Locale } from '@/config/site';
 import { getDictionary } from '@/i18n';
 import { useCvStore } from '@/features/cv-builder/stores/useCvStore';
 import { DEFAULT_PROFILE_PHOTO } from '@/features/cv-builder/utils/defaultData';
-import { compressProfilePhoto } from '@/features/cv-builder/services/imageProcessor';
+import {
+  compressProfilePhoto,
+  getPhotoUploadErrorMessage
+} from '@/features/cv-builder/services/imageProcessor';
 import { personalFormSchema, type PersonalFormValues } from '@/lib/validation/cvSchema';
 import type { PhotoShape } from '@/features/cv-builder/types/cv';
 
@@ -89,8 +92,8 @@ export function PersonalForm({ lang, onToast }: PersonalFormProps) {
         settings: { ...prev.settings, showPhoto: true }
       }));
       onToast(lang === 'km' ? 'បានធ្វើបច្ចុប្បន្នភាពរូបថតរួចរាល់។' : 'Profile photo updated.');
-    } catch {
-      onToast(lang === 'km' ? 'មិនអាចអានរូបថតបានទេ។' : 'Unable to process image file.');
+    } catch (err) {
+      onToast(getPhotoUploadErrorMessage(err, lang));
     } finally {
       e.target.value = '';
     }

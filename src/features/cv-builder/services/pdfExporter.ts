@@ -1,6 +1,537 @@
+import type { Locale } from '@/config/site';
 import type { CvData } from '../types/cv';
 import { isCurrentPreview, renderCvPagesToDom } from '../templates/renderTemplates';
 import templateCss from '../templates/templates.css?inline';
+import { decodeImageWithTimeout, prepareImageForCanvasExport } from './imageProcessor';
+
+export type PdfExportErrorCode =
+  | 'NO_PAGES'
+  | 'PHOTO_RENDER_FAILED'
+  | 'CANVAS_UNAVAILABLE'
+  | 'PAGE_RENDER_FAILED';
+
+export class PdfExportError extends Error {
+  readonly code: PdfExportErrorCode;
+
+  constructor(code: PdfExportErrorCode, message: string) {
+    super(message);
+    this.name = 'PdfExportError';
+    this.code = code;
+  }
+}
+
+export function getPdfExportErrorMessage(error: unknown, lang: Locale): string {
+  const km = lang === 'km';
+  if (error instanceof PdfExportError && error.code === 'PHOTO_RENDER_FAILED') {
+    return km
+      ? 'មិនអាចបង្ហាញរូបថតប្រវត្តិរូបក្នុងឯកសារ PDF បានទេ។ សូមបញ្ចូលរូបថត JPG ឬ PNG ម្តងទៀត ឬដករូបថតចេញ រួចសាកល្បងម្តងទៀត។'
+      : 'Could not render your profile photo for PDF export. Please re-upload a JPG or PNG photo, or remove the photo and try again.';
+  }
+  return km
+    ? 'ការទាញយក PDF បរាជ័យ។ សូមសាកល្បង បោះពុម្ព A4។'
+    : 'PDF export failed. Try Print A4 -> Save as PDF.';
+}
+
+interface Rect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+interface CornerRadii {
+  tl: [number, number];
+  tr: [number, number];
+  br: [number, number];
+  bl: [number, number];
+}
+
+interface PhotoSlot {
+  image: HTMLImageElement;
+  imgBox: Rect;
+  clipBox: Rect;
+  radii: CornerRadii;
+  isCircle: boolean;
+  objectFit: string;
+  objectPosition: string;
+  sheetWidth: number;
+  sheetHeight: number;
+}
+
+interface PdfPhotoOverlay {
+  png: string;
+  xMm: number;
+  yMm: number;
+  wMm: number;
+  hMm: number;
+}
+
+interface SourceCropRect {
+  sx: number;
+  sy: number;
+  sw: number;
+  sh: number;
+}
+
+const FONT_READY_TIMEOUT_MS = 5000;
+const SVG_DECODE_TIMEOUT_MS = 12_000;
+
+function isTouchOrIosDevice(): { isTouch: boolean; isIOS: boolean } {
+  const isTouch =
+    window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints ?? 0) > 0;
+  const ua = navigator.userAgent || '';
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (/Macintosh/i.test(ua) && (navigator.maxTouchPoints ?? 0) > 1);
+  return { isTouch, isIOS };
+}
+
+/**
+ * Computes an adaptive export scale that preserves sharp 2.5x desktop quality
+ * while protecting iOS Safari / memory-constrained phones from oversized canvases.
+ */
+export function computeAdaptiveExportScale(
+  sheetWidthPx: number,
+  sheetHeightPx: number,
+  pageCount: number,
+  isTouch: boolean,
+  isIOS: boolean
+): number {
+  let scale: number;
+  if (isIOS || isTouch) {
+    if (pageCount <= 2) scale = 2.0;
+    else if (pageCount <= 4) scale = 1.75;
+    else scale = 1.5;
+  } else {
+    scale = 2.5;
+  }
+
+  const safeWidth = Math.max(1, sheetWidthPx);
+  const safeHeight = Math.max(1, sheetHeightPx);
+  const maxPixels = isIOS || isTouch ? 4_200_000 : 8_000_000;
+  const maxSide = isIOS || isTouch ? 3200 : 4096;
+
+  const pixelCapScale = Math.sqrt(maxPixels / (safeWidth * safeHeight));
+  const sideCapScale = maxSide / Math.max(safeWidth, safeHeight);
+  return Math.max(0.5, Math.min(scale, pixelCapScale, sideCapScale));
+}
+
+function parsePositionAxis(token: string | undefined, defaultFraction: number): {
+  mode: 'percent' | 'px';
+  value: number;
+} {
+  if (!token) return { mode: 'percent', value: defaultFraction };
+  const t = token.trim().toLowerCase();
+  if (t === 'left' || t === 'top') return { mode: 'percent', value: 0 };
+  if (t === 'center') return { mode: 'percent', value: 0.5 };
+  if (t === 'right' || t === 'bottom') return { mode: 'percent', value: 1 };
+  if (t.endsWith('%')) {
+    const n = parseFloat(t);
+    return Number.isFinite(n)
+      ? { mode: 'percent', value: Math.max(0, Math.min(1, n / 100)) }
+      : { mode: 'percent', value: defaultFraction };
+  }
+  const px = parseFloat(t);
+  return Number.isFinite(px)
+    ? { mode: 'px', value: px }
+    : { mode: 'percent', value: defaultFraction };
+}
+
+/**
+ * Computes exact source crop coordinates for CSS object-fit: cover and object-position.
+ */
+export function computeObjectFitCoverRect(
+  naturalWidth: number,
+  naturalHeight: number,
+  destWidth: number,
+  destHeight: number,
+  objectPosition = '50% 15%'
+): SourceCropRect {
+  const sw = Math.max(1, naturalWidth);
+  const sh = Math.max(1, naturalHeight);
+  const dw = Math.max(1, destWidth);
+  const dh = Math.max(1, destHeight);
+
+  const tokens = objectPosition.trim().split(/\s+/);
+  const posX = parsePositionAxis(tokens[0], 0.5);
+  const posY = parsePositionAxis(tokens[1], 0.15);
+
+  const srcRatio = sw / sh;
+  const dstRatio = dw / dh;
+
+  if (srcRatio > dstRatio) {
+    // Source is wider than box: crop horizontally
+    const cropH = sh;
+    const cropW = sh * dstRatio;
+    const maxOffset = Math.max(0, sw - cropW);
+    const sx =
+      posX.mode === 'percent'
+        ? maxOffset * posX.value
+        : Math.max(0, Math.min(maxOffset, (-posX.value * sh) / dh));
+    return { sx, sy: 0, sw: cropW, sh: cropH };
+  }
+
+  // Source is taller than or equal to box: crop vertically
+  const cropW = sw;
+  const cropH = sw / dstRatio;
+  const maxOffset = Math.max(0, sh - cropH);
+  const sy =
+    posY.mode === 'percent'
+      ? maxOffset * posY.value
+      : Math.max(0, Math.min(maxOffset, (-posY.value * sw) / dw));
+  return { sx: 0, sy, sw: cropW, sh: cropH };
+}
+
+function parseRadiusPair(
+  raw: string,
+  refW: number,
+  refH: number,
+  borderH: number,
+  borderV: number
+): [number, number] {
+  const parts = (raw || '0px').trim().split(/\s+/);
+  const xTok = parts[0] || '0px';
+  const yTok = parts[1] || xTok;
+
+  const toPx = (tok: string, ref: number) => {
+    if (tok.endsWith('%')) {
+      const pct = parseFloat(tok);
+      return Number.isFinite(pct) ? (pct / 100) * ref : 0;
+    }
+    const px = parseFloat(tok);
+    return Number.isFinite(px) ? px : 0;
+  };
+
+  const rx = Math.max(0, toPx(xTok, refW) - borderH);
+  const ry = Math.max(0, toPx(yTok, refH) - borderV);
+  return [rx, ry];
+}
+
+function traceRoundedRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  radii: CornerRadii,
+  isCircle: boolean
+): void {
+  ctx.beginPath();
+  if (isCircle) {
+    ctx.ellipse(x + w / 2, y + h / 2, Math.max(0.5, w / 2), Math.max(0.5, h / 2), 0, 0, Math.PI * 2);
+    ctx.closePath();
+    return;
+  }
+
+  let [tlX, tlY] = radii.tl;
+  let [trX, trY] = radii.tr;
+  let [brX, brY] = radii.br;
+  let [blX, blY] = radii.bl;
+
+  // CSS Backgrounds & Borders Level 3 corner overlap reduction
+  const f = Math.min(
+    1,
+    tlX + trX > 0 ? w / (tlX + trX) : 1,
+    blX + brX > 0 ? w / (blX + brX) : 1,
+    tlY + blY > 0 ? h / (tlY + blY) : 1,
+    trY + brY > 0 ? h / (trY + brY) : 1
+  );
+  tlX *= f;
+  tlY *= f;
+  trX *= f;
+  trY *= f;
+  brX *= f;
+  brY *= f;
+  blX *= f;
+  blY *= f;
+
+  ctx.moveTo(x + tlX, y);
+  ctx.lineTo(x + w - trX, y);
+  if (trX > 0 && trY > 0) {
+    ctx.ellipse(x + w - trX, y + trY, trX, trY, 0, -Math.PI / 2, 0);
+  }
+  ctx.lineTo(x + w, y + h - brY);
+  if (brX > 0 && brY > 0) {
+    ctx.ellipse(x + w - brX, y + h - brY, brX, brY, 0, 0, Math.PI / 2);
+  }
+  ctx.lineTo(x + blX, y + h);
+  if (blX > 0 && blY > 0) {
+    ctx.ellipse(x + blX, y + h - blY, blX, blY, 0, Math.PI / 2, Math.PI);
+  }
+  ctx.lineTo(x, y + tlY);
+  if (tlX > 0 && tlY > 0) {
+    ctx.ellipse(x + tlX, y + tlY, tlX, tlY, 0, Math.PI, Math.PI * 1.5);
+  }
+  ctx.closePath();
+}
+
+function measurePhotoSlots(
+  sheet: HTMLElement,
+  resolvedImages: Map<string, HTMLImageElement>
+): PhotoSlot[] {
+  const sheetRect = sheet.getBoundingClientRect();
+  if (sheetRect.width <= 0 || sheetRect.height <= 0) return [];
+
+  const slots: PhotoSlot[] = [];
+  for (const img of Array.from(sheet.querySelectorAll<HTMLImageElement>('img'))) {
+    const src = (img.getAttribute('src') || '').trim();
+    if (!src) continue;
+    const imgStyle = getComputedStyle(img);
+    if (imgStyle.display === 'none' || imgStyle.visibility === 'hidden') continue;
+    const imgRect = img.getBoundingClientRect();
+    if (imgRect.width < 1 || imgRect.height < 1) continue;
+
+    const decoded = resolvedImages.get(src);
+    if (!decoded) {
+      throw new PdfExportError('PHOTO_RENDER_FAILED', 'Profile photo could not be decoded.');
+    }
+
+    const frame = img.closest<HTMLElement>('.cv-photo-frame') ?? img.parentElement ?? img;
+    const frameRect = frame.getBoundingClientRect();
+    const frameStyle = getComputedStyle(frame);
+
+    const borderTop = parseFloat(frameStyle.borderTopWidth) || 0;
+    const borderRight = parseFloat(frameStyle.borderRightWidth) || 0;
+    const borderBottom = parseFloat(frameStyle.borderBottomWidth) || 0;
+    const borderLeft = parseFloat(frameStyle.borderLeftWidth) || 0;
+
+    const clipBox: Rect = {
+      x: frameRect.left + borderLeft - sheetRect.left,
+      y: frameRect.top + borderTop - sheetRect.top,
+      width: Math.max(1, frameRect.width - borderLeft - borderRight),
+      height: Math.max(1, frameRect.height - borderTop - borderBottom)
+    };
+
+    const imgBox: Rect = {
+      x: imgRect.left - sheetRect.left,
+      y: imgRect.top - sheetRect.top,
+      width: imgRect.width,
+      height: imgRect.height
+    };
+
+    const radii: CornerRadii = {
+      tl: parseRadiusPair(
+        frameStyle.borderTopLeftRadius,
+        frameRect.width,
+        frameRect.height,
+        borderLeft,
+        borderTop
+      ),
+      tr: parseRadiusPair(
+        frameStyle.borderTopRightRadius,
+        frameRect.width,
+        frameRect.height,
+        borderRight,
+        borderTop
+      ),
+      br: parseRadiusPair(
+        frameStyle.borderBottomRightRadius,
+        frameRect.width,
+        frameRect.height,
+        borderRight,
+        borderBottom
+      ),
+      bl: parseRadiusPair(
+        frameStyle.borderBottomLeftRadius,
+        frameRect.width,
+        frameRect.height,
+        borderLeft,
+        borderBottom
+      )
+    };
+
+    const isCircle =
+      frame.classList.contains('shape-circle') ||
+      (radii.tl[0] >= clipBox.width * 0.49 && radii.tl[1] >= clipBox.height * 0.49);
+
+    slots.push({
+      image: decoded,
+      imgBox,
+      clipBox,
+      radii,
+      isCircle,
+      objectFit: imgStyle.objectFit || 'cover',
+      objectPosition: imgStyle.objectPosition || '50% 15%',
+      sheetWidth: sheetRect.width,
+      sheetHeight: sheetRect.height
+    });
+  }
+  return slots;
+}
+
+function drawPhotoSlotOnCanvas(
+  ctx: CanvasRenderingContext2D,
+  slot: PhotoSlot,
+  scale: number,
+  offsetX = 0,
+  offsetY = 0
+): void {
+  const cx = (slot.clipBox.x - offsetX) * scale;
+  const cy = (slot.clipBox.y - offsetY) * scale;
+  const cw = slot.clipBox.width * scale;
+  const ch = slot.clipBox.height * scale;
+
+  const dx = (slot.imgBox.x - offsetX) * scale;
+  const dy = (slot.imgBox.y - offsetY) * scale;
+  const dw = slot.imgBox.width * scale;
+  const dh = slot.imgBox.height * scale;
+
+  const scaledRadii: CornerRadii = {
+    tl: [slot.radii.tl[0] * scale, slot.radii.tl[1] * scale],
+    tr: [slot.radii.tr[0] * scale, slot.radii.tr[1] * scale],
+    br: [slot.radii.br[0] * scale, slot.radii.br[1] * scale],
+    bl: [slot.radii.bl[0] * scale, slot.radii.bl[1] * scale]
+  };
+
+  ctx.save();
+  try {
+    // 1. Clip to the frame's rounded/circular padding edge (matches CSS overflow: hidden)
+    traceRoundedRectPath(ctx, cx, cy, cw, ch, scaledRadii, slot.isCircle);
+    ctx.clip();
+
+    // 2. If the frame has inner padding (e.g. Executive template 2px mat), clip to the content box too
+    if (
+      Math.abs(dx - cx) > 0.5 ||
+      Math.abs(dy - cy) > 0.5 ||
+      Math.abs(dw - cw) > 0.5 ||
+      Math.abs(dh - ch) > 0.5
+    ) {
+      ctx.beginPath();
+      ctx.rect(dx, dy, dw, dh);
+      ctx.clip();
+    }
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    if (slot.objectFit === 'fill') {
+      ctx.drawImage(slot.image, dx, dy, dw, dh);
+    } else {
+      const crop = computeObjectFitCoverRect(
+        slot.image.naturalWidth,
+        slot.image.naturalHeight,
+        dw,
+        dh,
+        slot.objectPosition
+      );
+      ctx.drawImage(slot.image, crop.sx, crop.sy, crop.sw, crop.sh, dx, dy, dw, dh);
+    }
+  } finally {
+    ctx.restore();
+  }
+}
+
+function sampleRegionSignature(
+  ctx: CanvasRenderingContext2D,
+  box: Rect,
+  scale: number,
+  canvasWidth: number,
+  canvasHeight: number
+): Uint8Array | null {
+  try {
+    const x0 = Math.max(0, Math.floor((box.x + box.width * 0.2) * scale));
+    const y0 = Math.max(0, Math.floor((box.y + box.height * 0.2) * scale));
+    const x1 = Math.min(canvasWidth - 1, Math.floor((box.x + box.width * 0.8) * scale));
+    const y1 = Math.min(canvasHeight - 1, Math.floor((box.y + box.height * 0.8) * scale));
+    const rw = x1 - x0 + 1;
+    const rh = y1 - y0 + 1;
+    if (rw <= 1 || rh <= 1) return null;
+
+    const imgData = ctx.getImageData(x0, y0, rw, rh).data;
+    const samples = new Uint8Array(9 * 4);
+    let idx = 0;
+    for (let gy = 0; gy < 3; gy++) {
+      const ly = Math.min(rh - 1, Math.round(((rh - 1) * gy) / 2));
+      for (let gx = 0; gx < 3; gx++) {
+        const lx = Math.min(rw - 1, Math.round(((rw - 1) * gx) / 2));
+        const off = (ly * rw + lx) * 4;
+        samples[idx++] = imgData[off]!;
+        samples[idx++] = imgData[off + 1]!;
+        samples[idx++] = imgData[off + 2]!;
+        samples[idx++] = imgData[off + 3]!;
+      }
+    }
+    return samples;
+  } catch {
+    return null;
+  }
+}
+
+function signaturesDiffer(a: Uint8Array | null, b: Uint8Array | null): boolean {
+  if (!a || !b || a.length !== b.length) return true;
+  for (let i = 0; i < a.length; i++) {
+    if (Math.abs(a[i]! - b[i]!) > 2) return true;
+  }
+  return false;
+}
+
+function sourceHasNonMatchingPixels(
+  slot: PhotoSlot,
+  backgroundSample: Uint8Array | null
+): boolean {
+  if (!backgroundSample) return true;
+  const probe = document.createElement('canvas');
+  probe.width = 16;
+  probe.height = 16;
+  try {
+    const pctx = probe.getContext('2d', { willReadFrequently: true });
+    if (!pctx) return true;
+    pctx.drawImage(slot.image, 0, 0, 16, 16);
+    const data = pctx.getImageData(0, 0, 16, 16).data;
+    const bgR = backgroundSample[0]!;
+    const bgG = backgroundSample[1]!;
+    const bgB = backgroundSample[2]!;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3]! < 10) continue;
+      if (
+        Math.abs(data[i]! - bgR) > 6 ||
+        Math.abs(data[i + 1]! - bgG) > 6 ||
+        Math.abs(data[i + 2]! - bgB) > 6
+      ) {
+        return true;
+      }
+    }
+    return false;
+  } catch {
+    return true;
+  } finally {
+    probe.width = 0;
+    probe.height = 0;
+  }
+}
+
+/**
+ * Secondary fallback: renders a single cropped/rounded photo slot onto a small
+ * standalone PNG canvas for direct insertion into jsPDF via pdf.addImage().
+ */
+function renderPhotoSlotToJsPdfOverlay(slot: PhotoSlot, scale: number): PdfPhotoOverlay {
+  const width = Math.max(1, Math.round(slot.clipBox.width * scale));
+  const height = Math.max(1, Math.round(slot.clipBox.height * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  try {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      throw new PdfExportError('PHOTO_RENDER_FAILED', 'Canvas unavailable for photo fallback.');
+    }
+    drawPhotoSlotOnCanvas(ctx, slot, scale, slot.clipBox.x, slot.clipBox.y);
+    const png = canvas.toDataURL('image/png');
+    if (!png.startsWith('data:image/png;base64,')) {
+      throw new PdfExportError('PHOTO_RENDER_FAILED', 'Invalid PNG from photo fallback.');
+    }
+    return {
+      png,
+      xMm: (slot.clipBox.x / slot.sheetWidth) * 210,
+      yMm: (slot.clipBox.y / slot.sheetHeight) * 297,
+      wMm: (slot.clipBox.width / slot.sheetWidth) * 210,
+      hMm: (slot.clipBox.height / slot.sheetHeight) * 297
+    };
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}
 
 // SVG images cannot load remote fonts. Inline only the static font files already
 // requested by this page. No CV fields or uploaded files are sent anywhere.
@@ -39,6 +570,22 @@ async function fontData(url: string) {
   });
 }
 
+async function waitForFontsReady(): Promise<void> {
+  if (!document.fonts || document.fonts.status === 'loaded') return;
+  try {
+    await Promise.race([
+      document.fonts.ready,
+      new Promise<void>((resolve) => window.setTimeout(resolve, FONT_READY_TIMEOUT_MS))
+    ]);
+  } catch {
+    // Proceed with currently available fonts
+  }
+}
+
+function waitNextFrame(): Promise<void> {
+  return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+}
+
 // Freeze resolved colors before detaching the A4 sheets from the preview.
 // Both native SVG and the canvas fallback receive the same backgrounds and ink.
 function cloneWithColors(sheet: HTMLElement) {
@@ -69,9 +616,27 @@ function cloneWithColors(sheet: HTMLElement) {
   return copy;
 }
 
+// Replace <img> elements inside the serialized clone with inert layout placeholders
+// so WebKit's SVGImage foreignObject never drops async raster <img> subresources and
+// html2canvas never draws stretched object-fit duplicates. The decoded photos are
+// composited directly onto the export canvas with exact border-radius and object-fit.
+function stripImagesToPlaceholders(root: HTMLElement): void {
+  for (const img of Array.from(root.querySelectorAll('img'))) {
+    const placeholder = root.ownerDocument.createElement('span');
+    placeholder.setAttribute('aria-hidden', 'true');
+    placeholder.style.cssText = 'display:block;width:100%;height:100%;visibility:hidden';
+    img.replaceWith(placeholder);
+  }
+}
+
 // Use the browser's own text shaping, layout and SVG renderer for Khmer,
-// template decorations and cropped portraits. Never capture toolbar or zoom.
-async function rasterize(sheet: HTMLElement, fonts: string, scale: number) {
+// template decorations and borders. Never capture toolbar or zoom.
+async function rasterizeSheetToCanvas(
+  sheet: HTMLElement,
+  fonts: string,
+  scale: number,
+  stripPhotos: boolean
+): Promise<HTMLCanvasElement> {
   const copy = sheet.cloneNode(true) as HTMLElement;
   copy.style.boxShadow = 'none';
   copy.style.borderRadius = '0';
@@ -95,6 +660,10 @@ async function rasterize(sheet: HTMLElement, fonts: string, scale: number) {
     const target = copies[i]!;
     for (const key of properties) target.style.setProperty(key, style.getPropertyValue(key));
   });
+  if (stripPhotos) {
+    stripImagesToPlaceholders(copy);
+  }
+
   const css = document.createElement('style');
   css.textContent =
     fonts +
@@ -103,42 +672,115 @@ async function rasterize(sheet: HTMLElement, fonts: string, scale: number) {
   const wrapper = document.createElement('div');
   wrapper.lang = document.documentElement.lang;
   wrapper.append(css, copy);
+
   const { width, height } = sheet.getBoundingClientRect();
+  if (width <= 0 || height <= 0) {
+    throw new PdfExportError('PAGE_RENDER_FAILED', 'Invalid sheet layout dimensions.');
+  }
+
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(width * scale);
   canvas.height = Math.round(height * scale);
+
   const markup = new XMLSerializer().serializeToString(wrapper);
   // Keep the foreignObject at CSS page size. WebKit can ignore SVG viewBox
   // scaling for HTML content, so apply the output scale only in drawImage.
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><foreignObject width="100%" height="100%">${markup}</foreignObject></svg>`;
-  const image = new Image();
-  image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  await image.decode();
-  await new Promise(requestAnimationFrame);
-  return encodePage(canvas, image);
+  const svgSrc = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+
+  try {
+    const image = await decodeImageWithTimeout(svgSrc, SVG_DECODE_TIMEOUT_MS);
+    await waitNextFrame();
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) throw new PdfExportError('CANVAS_UNAVAILABLE', 'Canvas unavailable');
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    // Verify the rendered page actually painted non-transparent pixels.
+    const probePoints: [number, number][] = [
+      [Math.min(10, canvas.width - 1), Math.min(10, canvas.height - 1)],
+      [Math.floor(canvas.width / 2), Math.floor(canvas.height / 2)]
+    ];
+    const hasPixels = probePoints.some(([px, py]) => ctx.getImageData(px, py, 1, 1).data[3]! > 0);
+    if (!hasPixels) throw new Error('Empty page');
+    return canvas;
+  } catch (err) {
+    canvas.width = 0;
+    canvas.height = 0;
+    throw err;
+  }
 }
 
-// Free each backing store before allocating the next page on memory-limited phones.
-function encodePage(canvas: HTMLCanvasElement, image?: HTMLImageElement) {
+async function renderSheetViaHtml2Canvas(
+  sheet: HTMLElement,
+  scale: number,
+  stripPhotos: boolean
+): Promise<HTMLCanvasElement> {
+  const { default: html2canvas } = await import('html2canvas');
+  return html2canvas(sheet, {
+    scale,
+    logging: false,
+    backgroundColor: '#ffffff',
+    onclone: stripPhotos
+      ? (clonedDoc) => {
+          for (const clonedSheet of Array.from(clonedDoc.querySelectorAll<HTMLElement>('.cv-sheet'))) {
+            stripImagesToPlaceholders(clonedSheet);
+          }
+        }
+      : undefined
+  });
+}
+
+function compositeAndEncodePage(
+  canvas: HTMLCanvasElement,
+  slots: PhotoSlot[],
+  scale: number
+): { png: string; overlays: PdfPhotoOverlay[] } {
+  const overlays: PdfPhotoOverlay[] = [];
   try {
-    if (image) {
-      const ctx = canvas.getContext('2d');
-      if (!ctx) throw new Error('Canvas unavailable');
-      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-      if (!ctx.getImageData(10, 10, 1, 1).data[3]) throw new Error('Empty page');
+    if (slots.length > 0) {
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) {
+        throw new PdfExportError('CANVAS_UNAVAILABLE', 'Canvas context unavailable for photo.');
+      }
+
+      for (const slot of slots) {
+        const before = sampleRegionSignature(ctx, slot.imgBox, scale, canvas.width, canvas.height);
+        let compositedOk = false;
+        try {
+          drawPhotoSlotOnCanvas(ctx, slot, scale);
+          const after = sampleRegionSignature(ctx, slot.imgBox, scale, canvas.width, canvas.height);
+          compositedOk =
+            signaturesDiffer(before, after) || !sourceHasNonMatchingPixels(slot, before);
+        } catch {
+          compositedOk = false;
+        }
+
+        if (!compositedOk) {
+          // Reliable jsPDF direct image overlay fallback if page canvas compositing failed
+          overlays.push(renderPhotoSlotToJsPdfOverlay(slot, scale));
+        }
+      }
     }
+
     const png = canvas.toDataURL('image/png');
-    if (!png.startsWith('data:image/png')) throw new Error('Invalid page');
-    return png;
+    if (!png.startsWith('data:image/png;base64,')) {
+      throw new PdfExportError('PAGE_RENDER_FAILED', 'Invalid encoded page PNG.');
+    }
+    return { png, overlays };
   } finally {
-    canvas.width = canvas.height = 0;
+    // Free each backing store before allocating the next page on memory-limited phones.
+    canvas.width = 0;
+    canvas.height = 0;
   }
 }
 
 export async function createCvPdf(data: CvData, pagesContainer: HTMLElement): Promise<File> {
-  const scale = window.matchMedia('(pointer: coarse)').matches ? 2 : 2.5;
+  const { isTouch, isIOS } = isTouchOrIosDevice();
   const { jsPDF } = await import('jspdf');
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+
+  await waitForFontsReady();
+
   // Keep zoom, scroll offsets and editor chrome out of the full-size A4 snapshot.
   const host = document.createElement('div');
   host.style.cssText = 'position:fixed;left:-10000px;top:0;width:210mm;pointer-events:none';
@@ -147,19 +789,68 @@ export async function createCvPdf(data: CvData, pagesContainer: HTMLElement): Pr
   const sandbox = document.createElement('div');
   host.append(stack, sandbox);
   pagesContainer.ownerDocument.body.append(host);
+
   try {
     const ready = isCurrentPreview(pagesContainer, data) && document.fonts.status === 'loaded';
     const source = ready ? pagesContainer : stack;
     if (!ready) {
       // A click immediately after editing can beat the debounced preview.
       await renderCvPagesToDom(data, stack, sandbox);
+      await waitForFontsReady();
     }
     const sheets = Array.from(source.querySelectorAll<HTMLElement>('.cv-sheet'), cloneWithColors);
-    if (!sheets.length) throw new Error('No CV pages available');
+    if (!sheets.length) throw new PdfExportError('NO_PAGES', 'No CV pages available');
+
     stack.style.setProperty('--cv-local', source.style.getPropertyValue('--cv-local'));
     stack.toggleAttribute('data-custom-font', source.hasAttribute('data-custom-font'));
     stack.replaceChildren(...sheets);
-    await Promise.all(Array.from(stack.querySelectorAll('img'), (img) => img.decode()));
+
+    // Wait for final layout inside the offscreen A4 container before measuring geometry.
+    await waitNextFrame();
+
+    // Resolve, decode, and verify every required image in the export DOM before rendering.
+    const uniqueSources = new Set<string>();
+    for (const img of Array.from(stack.querySelectorAll<HTMLImageElement>('img'))) {
+      const src = (img.getAttribute('src') || '').trim();
+      if (src) uniqueSources.add(src);
+    }
+
+    const photoRequired = Boolean(
+      data.settings.showPhoto && data.personal.photo && data.personal.photo.trim()
+    );
+    const maxPhotoDim = isIOS || isTouch ? 1000 : 1400;
+    const resolvedImages = new Map<string, HTMLImageElement>();
+
+    for (const src of uniqueSources) {
+      try {
+        const prepared = await prepareImageForCanvasExport(src, maxPhotoDim);
+        if (!prepared.complete || prepared.naturalWidth <= 0 || prepared.naturalHeight <= 0) {
+          throw new Error('Image natural dimensions invalid');
+        }
+        resolvedImages.set(src, prepared);
+      } catch (err) {
+        if (photoRequired) {
+          throw new PdfExportError(
+            'PHOTO_RENDER_FAILED',
+            err instanceof Error ? err.message : 'Failed to decode required profile photo.'
+          );
+        }
+      }
+    }
+
+    if (photoRequired && uniqueSources.size > 0 && resolvedImages.size === 0) {
+      throw new PdfExportError('PHOTO_RENDER_FAILED', 'Required profile photo could not be loaded.');
+    }
+
+    const firstRect = sheets[0]!.getBoundingClientRect();
+    const scale = computeAdaptiveExportScale(
+      firstRect.width || 794,
+      firstRect.height || 1123,
+      sheets.length,
+      isTouch,
+      isIOS
+    );
+
     let fonts: string | undefined;
     try {
       fonts = await snapshotFonts();
@@ -170,23 +861,36 @@ export async function createCvPdf(data: CvData, pagesContainer: HTMLElement): Pr
     } catch {
       fonts = undefined;
     }
+
     for (const [i, sheet] of sheets.entries()) {
-      let image: string;
+      const slots = measurePhotoSlots(sheet, resolvedImages);
+      const hasSlots = slots.length > 0;
+
+      let canvas: HTMLCanvasElement;
       try {
         if (fonts === undefined) throw new Error('Cannot embed fonts');
-        image = await rasterize(sheet, fonts, scale);
+        canvas = await rasterizeSheetToCanvas(sheet, fonts, scale, hasSlots);
       } catch {
         // Some browsers restrict drawing foreignObject images into a canvas.
-        const { default: html2canvas } = await import('html2canvas');
-        const canvas = await html2canvas(sheet, {
-          scale,
-          logging: false,
-          backgroundColor: '#ffffff'
-        });
-        image = encodePage(canvas);
+        canvas = await renderSheetViaHtml2Canvas(sheet, scale, hasSlots);
       }
+
+      const { png, overlays } = compositeAndEncodePage(canvas, slots, scale);
+
       if (i) pdf.addPage('a4', 'portrait');
-      pdf.addImage(image, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
+      pdf.addImage(png, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
+      for (const overlay of overlays) {
+        pdf.addImage(
+          overlay.png,
+          'PNG',
+          overlay.xMm,
+          overlay.yMm,
+          overlay.wMm,
+          overlay.hMm,
+          undefined,
+          'FAST'
+        );
+      }
     }
   } finally {
     host.remove();

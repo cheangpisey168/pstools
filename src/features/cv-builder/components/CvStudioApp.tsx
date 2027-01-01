@@ -57,10 +57,10 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
   const dict = getDictionary(lang);
   const cv = dict.cv;
 
-  const showToast = React.useCallback((message: string) => {
+  const showToast = React.useCallback((message: string, durationMs = 3000) => {
     setToast(message);
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = setTimeout(() => setToast(''), 3000);
+    toastTimerRef.current = setTimeout(() => setToast(''), durationMs);
   }, []);
 
   React.useEffect(() => {
@@ -112,24 +112,28 @@ export function CvStudioApp({ initialLang }: CvStudioAppProps) {
   async function handleExportPdf() {
     if (!pagesRef.current || exportingPdf) return;
     setExportingPdf(true);
+    let getPdfExportErrorMessage:
+      | ((error: unknown, locale: Locale) => string)
+      | undefined;
     try {
       // Lazy-load html2canvas + jsPDF on demand
-      const { exportCvToPdf, createCvPdf } =
-        await import('@/features/cv-builder/services/pdfExporter');
+      const pdfMod = await import('@/features/cv-builder/services/pdfExporter');
+      getPdfExportErrorMessage = pdfMod.getPdfExportErrorMessage;
       if (window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0) {
-        setReadyFile(await createCvPdf(data, pagesRef.current));
+        setReadyFile(await pdfMod.createCvPdf(data, pagesRef.current));
         return;
       }
-      const file = await exportCvToPdf(data, pagesRef.current);
+      const file = await pdfMod.exportCvToPdf(data, pagesRef.current);
       track('cv_pdf_export');
       showToast(`${lang === 'km' ? 'បានទាញយក' : 'Exported'} ${file}`);
     } catch (err) {
       console.error(err);
-      showToast(
-        lang === 'km'
+      const message = getPdfExportErrorMessage
+        ? getPdfExportErrorMessage(err, lang)
+        : lang === 'km'
           ? 'ការទាញយក PDF បរាជ័យ។ សូមសាកល្បង បោះពុម្ព A4។'
-          : 'PDF export failed. Try Print A4 -> Save as PDF.'
-      );
+          : 'PDF export failed. Try Print A4 -> Save as PDF.';
+      showToast(message, 6000);
     } finally {
       setExportingPdf(false);
     }
